@@ -1,0 +1,294 @@
+/* ==========================================================================
+   Erick Navarrete — Brand Design System (Encode Sans + Violet & Yellow)
+   Semantic CSS Custom Properties + Light/Dark Theme Tokens
+   ========================================================================== */
+
+:root,
+:root[data-theme='light'] {
+  /* Brand Core Palette — Light */
+  --bg: #FFFFFF;
+  --surface: #F7F5F9;
+  --surface-elevated: #EFEAF3;
+  --text-primary: #212121;
+  --text-secondary: #55505C;
+  --text-muted: #6E6876;
+
+  /* Brand Accents */
+  --accent: #663785;
+  --accent-hover: #532B6E;
+  --accent-secondary: #FFEC66;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: rgba(102, 55, 133, 0.10);
+  --accent-border: rgba(102, 55, 133, 0.30);
+  --accent-secondary-soft: rgba(255, 236, 102, 0.36);
+
+  /* Glassmorphism & Surfaces */
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-surface-glass: rgba(247, 245, 249, 0.84);
+  --bg-surface-solid: #FFFFFF;
+
+  /* Hairlines & Structural Borders */
+  --border-hairline: rgba(33, 33, 33, 0.10);
+  --border-strong: rgba(102, 55, 133, 0.28);
+
+  /* Shadows & Elevation (Stroke-free Depth) */
+  --shadow-card: 0 24px 56px -18px rgba(56, 31, 78, 0.14), 0 6px 18px -6px rgba(33, 33, 33, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-card-lg: 0 34px 72px -20px rgba(56, 31, 78, 0.18), 0 12px 28px -10px rgba(33, 33, 33, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-drawer: -18px 0 52px rgba(33, 33, 33, 0.16);
+
+  /* Film Grain */
+  --grain-opacity: 0.03;
+
+  /* Typography */
+  --font-sans: "Encode Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout & Motion */
+  --header-height: 64px;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme='dark'] {
+  /* Brand Core Palette — Dark */
+  --bg: #212121;
+  --surface: #28252D;
+  --surface-elevated: #322E39;
+  --text-primary: #FFFFFF;
+  --text-secondary: #C9C4D0;
+  --text-muted: #9D96A8;
+
+  /* Brand Accents */
+  --accent: #8652A8;
+  --accent-hover: #9A66BD;
+  --accent-secondary: #FFEC66;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: rgba(134, 82, 168, 0.18);
+  --accent-border: rgba(134, 82, 168, 0.44);
+  --accent-secondary-soft: rgba(255, 236, 102, 0.16);
+
+  /* Glassmorphism & Surfaces */
+  --bg-glass: rgba(33, 33, 33, 0.80);
+  --bg-surface-glass: rgba(40, 37, 45, 0.92);
+  --bg-surface-solid: #28252D;
+
+  /* Hairlines & Structural Dividers */
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.20);
+
+  /* Shadows & Elevation (Stroke-free Depth) */
+  --shadow-card: 0 26px 60px -16px rgba(0, 0, 0, 0.72), 0 8px 24px -8px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-card-lg: 0 36px 84px -18px rgba(0, 0, 0, 0.82), 0 14px 34px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-drawer: -20px 0 60px rgba(0, 0, 0, 0.7);
+
+  /* Film Grain */
+  --grain-opacity: 0.04;
+}
+
+/* Base Document Styling */
+html {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  overflow-x: hidden;
+  transition: background-color 280ms var(--ease-editorial), color 280ms var(--ease-editorial);
+}
+
+[data-theme='dark'] body {
+  letter-spacing: 0.005em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Depth-Driven Surfaces (Zero Outer Strokes) */
+.glass-surface {
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-card,
+.depth-card {
+  background: var(--bg-surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+}
+
+.depth-card-lg {
+  background: var(--surface);
+  box-shadow: var(--shadow-card-lg);
+}
+
+.depth-subsurface {
+  background: var(--surface-elevated);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* Fixed Cinematic Film Grain Overlay */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Typographic Discipline */
+.display-headline {
+  font-family: var(--font-sans);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.section-heading {
+  font-family: var(--font-sans);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* Nav Link Underline */
+.editorial-link {
+  position: relative;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: var(--accent-secondary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms var(--ease-editorial);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* 3D Interactive Card Perspective */
+.tilt-stage {
+  perspective: 1200px;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 220ms var(--ease-editorial), box-shadow 220ms var(--ease-editorial);
+  will-change: transform;
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Interactive Motion Keyframes (GPU-composited) */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes orbitSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes caretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ripplePing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes cursorDesignWander {
+  0%   { transform: translate(18px, 34px); }
+  25%  { transform: translate(168px, 22px); }
+  50%  { transform: translate(196px, 142px); }
+  75%  { transform: translate(48px, 162px); }
+  100% { transform: translate(18px, 34px); }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 28s linear infinite;
+}
+
+.animate-caret {
+  animation: caretBlink 0.9s step-end infinite;
+}
+
+.animate-ripple-ping {
+  animation: ripplePing 1.6s ease-out infinite;
+}
+
+.animate-cursor-design {
+  animation: cursorDesignWander 8.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .tilt-card {
+    transform: none !important;
+  }
+}
