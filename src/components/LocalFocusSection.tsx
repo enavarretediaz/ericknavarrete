@@ -151,7 +151,10 @@ export function LocalFocusSection({
 
                 {/* Top Device Switcher (Hover or Click to Morph Viewport) */}
                 <div className="relative z-10 flex items-center justify-between gap-2 mb-5">
-                  <div className="flex items-center gap-1.5 rounded-full p-1 bg-black/25">
+                  <div
+                    className="flex items-center gap-1.5 rounded-full p-1"
+                    style={{ backgroundColor: 'var(--bg)' }}
+                  >
                     {VIEWPORT_MODES.map((mode) => {
                       const active = viewport === mode.id;
                       const Icon =

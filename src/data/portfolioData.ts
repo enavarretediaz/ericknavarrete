@@ -150,7 +150,10 @@ export interface PortfolioCopy {
     };
     sentTitle: string;
     sentSubtitle: string;
+    sendingBtn: string;
+    submitError: string;
     openMailBtn: string;
+    openWhatsappBtn: string;
     resetBtn: string;
   };
   footer: {
@@ -161,7 +164,11 @@ export interface PortfolioCopy {
 
 export const CONTACT_INFO = {
   name: 'Erick Navarrete',
+  legalName: 'Enrique Navarrete Díaz',
+  nif: 'Z3620217E',
+  location: 'Oliva, Valencia',
   email: 'enavarretediaz@gmail.com',
+  publicEmail: 'info@ericknavarrete.com',
   whatsappUrl: 'https://wa.me/34672959785',
   behanceUrl: 'https://www.behance.net/enavarrete',
   linkedinUrl: 'https://www.linkedin.com/in/enavarretediaz',
@@ -377,21 +384,21 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioCopy> = {
       eyebrow: 'Propuesta directa · Sin compromiso',
       title: '¿Hablamos de tu proyecto?',
       subtitle:
-        'Tanto si buscas un diseñador web o diseñador gráfico en Oliva, Gandía, La Safor o Valencia como si necesitas un diseñador UX/UI freelance o una propuesta de equipo, cuéntame tu caso y te respondo directo.',
-      includesTitle: 'QUÉ INCLUYE',
+        'Si buscas un diseñador gráfico o diseñador web en Valencia o desde cualquier lugar de España, cuéntame sobre tu proyecto y te responderé directo.',
+      includesTitle: 'Qué incluye',
       includesItems: [
-        'Revisión inicial de tu web o identidad de marca actual.',
-        'Enfoque claro adaptado a tu negocio en Oliva, Gandía, Valencia o remoto.',
-        'Propuesta económica y plazos detallados sin intermediarios.',
+        'Revisión y análisis de tu proyecto',
+        'Elaboración de una propuesta con un enfoque claro, adaptado a tu negocio o proyecto.',
+        'Propuesta clara y plazos detallados sin intermediarios.',
       ],
-      includesFooter: 'Tardas un minuto · Sin intermediarios · Respuesta directa',
+      includesFooter: 'Diseño gráfico profesional para tu negocio.',
       stepOf: (step, total) => `Paso ${step} de ${total}`,
       backBtn: 'Atrás',
       nextBtn: 'Siguiente',
       submitBtn: 'Enviar solicitud',
       dataToggle: 'Cómo tratamos tus datos',
       dataNotice:
-        'Responsable: Erick Navarrete (enavarretediaz@gmail.com). Uso exclusivo para responder a tu consulta y preparar tu propuesta. Sin cesión de datos a terceros.',
+        'Protección de datos. Responsable: Enrique Navarrete (Erick) / Z3620217E. Finalidad: atender tu consulta, responder a tu solicitud y elaborar, en su caso, un presupuesto. Legitimación: tu consentimiento al enviar el formulario. Destinatarios: no se ceden datos a terceros salvo obligación legal. Derechos: puedes ejercer los derechos de acceso, rectificación, supresión, limitación, oposición y portabilidad escribiendo a info@ericknavarrete.com. Más información en la Política de Privacidad.',
       step1: {
         question: '¿Cómo te llamas?',
         helper: 'Son cuatro preguntas. Tardas menos de un minuto.',
@@ -427,14 +434,18 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioCopy> = {
           { id: 'instagram', label: 'Instagram' },
         ],
         channelNote: '(Si no marcas ninguna, te respondo por email.)',
-        privacyLabel: 'Acepto que uses estos datos únicamente para responder a mi solicitud.',
-        errorPrivacyRequired: 'Marca la casilla para confirmar el envío de tu consulta.',
+        privacyLabel: 'He leído y acepto la Política de Privacidad',
+        errorPrivacyRequired: 'Marca la casilla de Política de Privacidad para continuar.',
       },
-      sentTitle: '¡Solicitud lista para enviar!',
+      sentTitle: '¡Consulta enviada correctamente!',
       sentSubtitle:
-        'Pulsa abajo para abrir tu gestor de correo con todos los datos listos, o escríbeme directo por WhatsApp.',
-      openMailBtn: 'Enviar por email ahora ↗',
-      resetBtn: 'Volver a editar',
+        'He recibido tu mensaje en mi correo. Te responderé directamente muy pronto. Si prefieres agilizarlo, también puedes escribirme por WhatsApp.',
+      sendingBtn: 'Enviando...',
+      submitError:
+        'No se pudo enviar automáticamente en este momento. Puedes reintentar o enviármelo directo por email o WhatsApp.',
+      openMailBtn: 'Abrir en email ↗',
+      openWhatsappBtn: 'Escribir por WhatsApp ↗',
+      resetBtn: 'Enviar otra consulta',
     },
     footer: {
       line: 'Erick Navarrete · Diseñador gráfico, web y UX/UI en Oliva, Gandía y Valencia · © 2026',
@@ -664,7 +675,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioCopy> = {
       submitBtn: 'Send request',
       dataToggle: 'How we handle your data',
       dataNotice:
-        'Controller: Erick Navarrete (enavarretediaz@gmail.com). Used solely to reply to your inquiry and prepare your proposal. No third-party sharing.',
+        'Data Protection. Controller: Enrique Navarrete (Erick) / Z3620217E. Purpose: handle your inquiry, reply to your request, and prepare a quote where applicable. Legal basis: your consent upon submitting the form. Recipients: no data shared with third parties unless legally required. Rights: access, rectification, erasure, restriction, objection, and portability by writing to info@ericknavarrete.com. More info in our Privacy Policy.',
       step1: {
         question: "What's your name?",
         helper: 'Four quick questions. Takes less than a minute.',
@@ -700,14 +711,18 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioCopy> = {
           { id: 'instagram', label: 'Instagram' },
         ],
         channelNote: '(If none is selected, I will reply by email.)',
-        privacyLabel: 'I agree that you use these details solely to reply to my inquiry.',
-        errorPrivacyRequired: 'Please check the box to confirm your inquiry.',
+        privacyLabel: 'I have read and accept the Privacy Policy',
+        errorPrivacyRequired: 'Please accept the Privacy Policy to continue.',
       },
-      sentTitle: 'Inquiry ready to send!',
+      sentTitle: 'Inquiry sent successfully!',
       sentSubtitle:
-        'Click below to open your email client with everything pre-filled, or message me directly on WhatsApp.',
-      openMailBtn: 'Send via email now ↗',
-      resetBtn: 'Edit inquiry',
+        'I have received your message in my inbox and will reply directly soon. You can also reach out on WhatsApp if you prefer.',
+      sendingBtn: 'Sending...',
+      submitError:
+        'Could not send automatically right now. Please try again or reach me directly via email or WhatsApp.',
+      openMailBtn: 'Open in email ↗',
+      openWhatsappBtn: 'Message on WhatsApp ↗',
+      resetBtn: 'Send another inquiry',
     },
     footer: {
       line: 'Erick Navarrete · Graphic, Web & UX/UI Designer in Oliva, Gandia & Valencia · © 2026',
@@ -937,7 +952,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioCopy> = {
       submitBtn: 'Enviar sol·licitud',
       dataToggle: 'Com tractem les teues dades',
       dataNotice:
-        'Responsable: Erick Navarrete (enavarretediaz@gmail.com). Ús exclusiu per a respondre a la teua consulta i preparar la teua proposta. Sense cessió de dades a tercers.',
+        'Protecció de dades. Responsable: Enrique Navarrete (Erick) / Z3620217E. Finalitat: atendre la teua consulta, respondre a la sol·licitud i elaborar, si escau, un pressupost. Legitimació: el teu consentiment en enviar el formulari. Destinataris: no se cedeixen dades a tercers llevat d’obligació legal. Drets: accés, rectificació, supressió, limitació, oposició i portabilitat escrivint a info@ericknavarrete.com. Més informació en la Política de Privacitat.',
       step1: {
         question: 'Com et dius?',
         helper: 'Són quatre preguntes. Tardes menys d’un minut.',
@@ -973,14 +988,18 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioCopy> = {
           { id: 'instagram', label: 'Instagram' },
         ],
         channelNote: '(Si no en marques cap, et responga per email.)',
-        privacyLabel: 'Accepte que uses aquestes dades únicament per a respondre a la meua sol·licitud.',
-        errorPrivacyRequired: 'Marca la casella per a confirmar l’enviament de la consulta.',
+        privacyLabel: 'He llegit i accepte la Política de Privacitat',
+        errorPrivacyRequired: 'Marca la casella de Política de Privacitat per a continuar.',
       },
-      sentTitle: 'Sol·licitud llesta per a enviar!',
+      sentTitle: 'Consulta enviada correctament!',
       sentSubtitle:
-        'Prem avall per a obrir el teu gestor de correu amb totes les dades llestes, o escriu-me directe per WhatsApp.',
-      openMailBtn: 'Enviar per email ara ↗',
-      resetBtn: 'Tornar a editar',
+        'He rebut el teu missatge al meu correu i et respondré directament molt prompte. També em pots escriure per WhatsApp si ho preferixes.',
+      sendingBtn: 'Enviant...',
+      submitError:
+        'No s’ha pogut enviar automàticament en aquest moment. Pots reintentar-ho o escriure’m directe per email o WhatsApp.',
+      openMailBtn: 'Obrir en email ↗',
+      openWhatsappBtn: 'Escriure per WhatsApp ↗',
+      resetBtn: 'Enviar una altra consulta',
     },
     footer: {
       line: 'Erick Navarrete · Dissenyador gràfic, web i UX/UI a Oliva, Gandia i València · © 2026',

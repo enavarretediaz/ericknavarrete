@@ -700,24 +700,47 @@ export function CaseStudyPage({ data, reducedMotion, onNavigateRoute }: CaseStud
                         >
                           {atomIdx === 0 && (
                             <div className="flex items-center gap-3">
-                              <span className="h-8 w-8 rounded-full bg-[#FFEC66]" />
+                              <span
+                                className="h-8 w-8 rounded-full"
+                                style={{ backgroundColor: 'var(--accent-secondary)' }}
+                              />
                               <span className="h-8 w-20 rounded-lg bg-[#8652A8]" />
-                              <span className="font-mono-tech text-xs text-white">Aa · Tokens</span>
+                              <span
+                                className="font-mono-tech text-xs"
+                                style={{ color: 'var(--text-primary)' }}
+                              >
+                                Aa · Tokens
+                              </span>
                             </div>
                           )}
                           {atomIdx === 1 && (
                             <div className="w-52 space-y-2.5 text-left">
-                              <div className="h-2.5 w-24 rounded bg-[#FFEC66]" />
-                              <div className="h-2 w-44 rounded bg-white/75" />
+                              <div
+                                className="h-2.5 w-24 rounded"
+                                style={{ backgroundColor: 'var(--accent-secondary)' }}
+                              />
+                              <div
+                                className="h-2 w-44 rounded"
+                                style={{ backgroundColor: 'var(--text-muted)' }}
+                              />
                               <div className="h-7 w-28 rounded-md bg-[#8652A8]" />
                             </div>
                           )}
                           {atomIdx === 2 && (
                             <div className="grid grid-cols-3 gap-2 w-56">
                               <div className="col-span-3 h-5 rounded bg-[#8652A8]/80" />
-                              <div className="h-12 rounded bg-white/15" />
-                              <div className="h-12 rounded bg-white/15" />
-                              <div className="h-12 rounded bg-[#FFEC66]/35" />
+                              <div
+                                className="h-12 rounded"
+                                style={{ backgroundColor: 'var(--border-hairline)' }}
+                              />
+                              <div
+                                className="h-12 rounded"
+                                style={{ backgroundColor: 'var(--border-hairline)' }}
+                              />
+                              <div
+                                className="h-12 rounded"
+                                style={{ backgroundColor: 'var(--accent-secondary-soft)' }}
+                              />
                             </div>
                           )}
                         </div>

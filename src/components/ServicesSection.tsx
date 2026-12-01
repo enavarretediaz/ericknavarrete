@@ -110,7 +110,6 @@ export function ServicesSection({
                     }}
                   >
                     <span style={{ color: 'var(--accent-secondary)' }}>{serviceWeb.index}</span>
-                    <span>{serviceWeb.deliverables}</span>
                   </div>
 
                   <h3
@@ -304,7 +303,6 @@ export function ServicesSection({
                 }}
               >
                 <span style={{ color: 'var(--accent-secondary)' }}>{serviceBrand.index}</span>
-                <span>{serviceBrand.deliverables}</span>
               </div>
 
               <h3
@@ -403,7 +401,6 @@ export function ServicesSection({
                   }}
                 >
                   <span style={{ color: 'var(--accent-secondary)' }}>{serviceUi.index}</span>
-                  <span>{serviceUi.deliverables}</span>
                 </div>
 
                 <h3

@@ -7,13 +7,18 @@ import {
   ChevronDown,
   Globe,
   Laptop,
+  Loader2,
   Lock,
   Mail,
+  MessageCircle,
 } from 'lucide-react';
-import { CONTACT_INFO, type PortfolioCopy } from '../data/portfolioData';
+import { CONTACT_INFO, type Lang, type PortfolioCopy } from '../data/portfolioData';
 import type { AppRoute, ContactPageCopy } from '../data/internalPagesData';
+import { submitWeb3Form } from '../utils/submitWeb3Form';
+import { FirstLayerRgpd, PrivacyCheckbox } from './PrivacyNoticeBox';
 
 interface ContactPageProps {
+  lang: Lang;
   pageCopy: ContactPageCopy;
   formCopy: PortfolioCopy['contact'];
   reducedMotion: boolean;
@@ -21,6 +26,7 @@ interface ContactPageProps {
 }
 
 export function ContactPage({
+  lang,
   pageCopy,
   formCopy,
   reducedMotion,
@@ -36,6 +42,8 @@ export function ContactPage({
   const [channel, setChannel] = useState('');
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [dataOpen, setDataOpen] = useState(false);
+  const [botcheck, setBotcheck] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [glowPos, setGlowPos] = useState({ x: 50, y: 35, active: false });
@@ -120,14 +128,38 @@ export function ContactPage({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     if (!privacyAccepted) {
       setErrorMsg(formCopy.step4.errorPrivacyRequired);
       return;
     }
-    setSubmitted(true);
+
+    setSubmitting(true);
+    try {
+      await submitWeb3Form({
+        subject: `[Contacto Web] ${selectedTypeLabel} · ${name.trim()}`,
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        projectType: selectedTypeLabel,
+        preferredChannel: selectedChannelLabel,
+        sourcePage: '/contacto',
+        message: [
+          `Tipo: ${selectedTypeLabel}`,
+          `Proyecto / necesidad: ${need.trim()}`,
+          `Teléfono: ${phone.trim() || '-'}`,
+          `Canal preferido: ${selectedChannelLabel}`,
+        ].join('\n'),
+        botcheck,
+      });
+      setSubmitted(true);
+    } catch {
+      setErrorMsg(formCopy.submitError);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -152,6 +184,9 @@ export function ContactPage({
   const mailtoHref = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(
     mailtoSubject
   )}&body=${encodeURIComponent(mailtoBody)}`;
+  const whatsappHref = `${CONTACT_INFO.whatsappUrl}?text=${encodeURIComponent(
+    `Hola Erick, ${mailtoSubject}\n\n${mailtoBody}`
+  )}`;
 
   const formContent = submitted ? (
     <div className="py-6 sm:py-8">
@@ -178,12 +213,22 @@ export function ContactPage({
       </p>
       <div className="flex flex-wrap items-center gap-3">
         <a
-          href={mailtoHref}
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
           style={{
             backgroundColor: 'var(--accent)',
             color: 'var(--accent-contrast)',
           }}
+        >
+          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          <span>{formCopy.openWhatsappBtn}</span>
+        </a>
+        <a
+          href={mailtoHref}
+          className="depth-subsurface inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium"
+          style={{ color: 'var(--text-primary)' }}
         >
           <Mail className="h-4 w-4" aria-hidden="true" />
           <span>{formCopy.openMailBtn}</span>
@@ -193,9 +238,16 @@ export function ContactPage({
           onClick={() => {
             setSubmitted(false);
             setStep(1);
+            setName('');
+            setNeed('');
+            setEmail('');
+            setPhone('');
+            setChannel('');
+            setPrivacyAccepted(false);
+            setErrorMsg(null);
           }}
           className="depth-subsurface rounded-full px-5 py-3 text-sm font-medium cursor-pointer"
-          style={{ color: 'var(--text-primary)' }}
+          style={{ color: 'var(--text-secondary)' }}
         >
           {formCopy.resetBtn}
         </button>
@@ -203,6 +255,15 @@ export function ContactPage({
     </div>
   ) : (
     <form onSubmit={handleSubmit} noValidate>
+      <input
+        type="checkbox"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        checked={Boolean(botcheck)}
+        onChange={(e) => setBotcheck(e.target.checked ? '1' : '')}
+        className="hidden"
+      />
       {/* Step Header & Progress Bar */}
       <div className="mb-8">
         <div className="flex items-center justify-between font-mono-tech text-xs mb-2.5">
@@ -457,21 +518,17 @@ export function ContactPage({
             </p>
           </div>
 
-          <label
-            className="depth-subsurface flex items-start gap-3 rounded-xl p-3.5 text-xs sm:text-sm cursor-pointer"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            <input
-              type="checkbox"
-              checked={privacyAccepted}
-              onChange={(e) => {
-                setPrivacyAccepted(e.target.checked);
-                if (errorMsg) setErrorMsg(null);
-              }}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)] cursor-pointer"
-            />
-            <span>{formCopy.step4.privacyLabel}</span>
-          </label>
+          <PrivacyCheckbox
+            lang={lang}
+            checked={privacyAccepted}
+            onChange={(checked) => {
+              setPrivacyAccepted(checked);
+              if (errorMsg) setErrorMsg(null);
+            }}
+            id="contact-page-privacy"
+          />
+
+          <FirstLayerRgpd lang={lang} />
         </div>
       )}
 
@@ -480,7 +537,7 @@ export function ContactPage({
           role="alert"
           className="mt-4 rounded-lg px-3.5 py-2.5 text-xs font-semibold"
           style={{
-            backgroundColor: 'var(--accent-secondary)',
+            backgroundColor: '#FFEC66',
             color: '#212121',
           }}
         >
@@ -521,15 +578,20 @@ export function ContactPage({
         ) : (
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+            disabled={submitting}
+            className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer disabled:opacity-65 disabled:cursor-wait"
             style={{
               backgroundColor: 'var(--accent)',
               color: 'var(--accent-contrast)',
               boxShadow: '0 14px 28px -10px rgba(102, 55, 133, 0.75)',
             }}
           >
-            <span>{formCopy.submitBtn}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span>{submitting ? formCopy.sendingBtn : formCopy.submitBtn}</span>
+            {submitting ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            )}
           </button>
         )}
       </div>
@@ -554,14 +616,7 @@ export function ContactPage({
             aria-hidden="true"
           />
         </button>
-        {dataOpen && (
-          <p
-            className="mt-2.5 text-xs leading-relaxed"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            {formCopy.dataNotice}
-          </p>
-        )}
+        {dataOpen && <FirstLayerRgpd lang={lang} className="mt-2.5" />}
       </div>
     </form>
   );

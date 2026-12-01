@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -23,6 +24,9 @@ import { QuickContactSection } from './components/QuickContactSection';
 import { CaseStudyPage } from './components/CaseStudyPage';
 import { TrajectoryPage } from './components/TrajectoryPage';
 import { ContactPage } from './components/ContactPage';
+import { WebsLanding } from './pages/WebsLanding';
+import { LegalNoticePage } from './pages/LegalNoticePage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { Footer } from './components/Footer';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -35,10 +39,13 @@ export const BRAND_LOGOS: BrandLogosConfig = {
 function parseRoute(pathname: string): AppRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (
+    clean === '/webs' ||
     clean === '/caso-docpath' ||
     clean === '/caso-zrsoc' ||
     clean === '/trayectoria' ||
-    clean === '/contacto'
+    clean === '/contacto' ||
+    clean === '/aviso-legal' ||
+    clean === '/politica-privacidad'
   ) {
     return clean;
   }
@@ -46,9 +53,10 @@ function parseRoute(pathname: string): AppRoute {
 }
 
 export default function App() {
-  const [route, setRoute] = useState<AppRoute>(() =>
-    typeof window !== 'undefined' ? parseRoute(window.location.pathname) : '/'
-  );
+  const location = useLocation();
+  const navigate = useNavigate();
+  const route = parseRoute(location.pathname);
+
   const [lang, setLang] = useState<Lang>('es');
   const [theme, setTheme] = useState<Theme>('dark');
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -76,15 +84,21 @@ export default function App() {
   // Sync <title> and <meta name="description"> dynamically per route and language
   useEffect(() => {
     const seo =
-      route === '/caso-docpath'
-        ? internalCopy.docpath.seo
-        : route === '/caso-zrsoc'
-          ? internalCopy.zrsoc.seo
-          : route === '/trayectoria'
-            ? internalCopy.trajectoryPage.seo
-            : route === '/contacto'
-              ? internalCopy.contactPage.seo
-              : HOME_SEO[lang];
+      route === '/webs'
+        ? internalCopy.websPage.seo
+        : route === '/caso-docpath'
+          ? internalCopy.docpath.seo
+          : route === '/caso-zrsoc'
+            ? internalCopy.zrsoc.seo
+            : route === '/trayectoria'
+              ? internalCopy.trajectoryPage.seo
+              : route === '/contacto'
+                ? internalCopy.contactPage.seo
+                : route === '/aviso-legal'
+                  ? internalCopy.legalNoticePage.seo
+                  : route === '/politica-privacidad'
+                    ? internalCopy.privacyPolicyPage.seo
+                    : HOME_SEO[lang];
 
     document.title = seo.title;
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -100,15 +114,6 @@ export default function App() {
       ogDesc.setAttribute('content', seo.description);
     }
   }, [route, lang, internalCopy]);
-
-  // Browser back/forward button listener
-  useEffect(() => {
-    const onPopState = () => {
-      setRoute(parseRoute(window.location.pathname));
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
 
   useEffect(() => {
     if (reducedMotion) {
@@ -164,38 +169,44 @@ export default function App() {
     [reducedMotion]
   );
 
+  // Scroll to top or anchor smoothly on route changes (including Footer <Link> clicks)
+  useEffect(() => {
+    if (location.hash) {
+      const anchorId = location.hash.replace(/^#/, '');
+      const timer = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+        scrollToElementId(anchorId);
+      }, 90);
+      return () => window.clearTimeout(timer);
+    }
+
+    if (lenisRef.current && !reducedMotion) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [location.pathname, location.hash, reducedMotion, scrollToElementId]);
+
   const handleNavigateRoute = useCallback(
     (nextRoute: AppRoute, anchorId?: string) => {
       const targetUrl = anchorId && nextRoute === '/' ? `/#${anchorId}` : nextRoute;
-      if (window.location.pathname + window.location.hash !== targetUrl) {
-        window.history.pushState({}, '', targetUrl);
-      }
-
-      const routeChanged = nextRoute !== route;
-      setRoute(nextRoute);
-
-      if (anchorId && nextRoute === '/') {
-        window.setTimeout(
-          () => {
-            ScrollTrigger.refresh();
-            scrollToElementId(anchorId);
-          },
-          routeChanged ? 90 : 10
-        );
+      if (location.pathname + location.hash !== targetUrl) {
+        navigate(targetUrl);
         return;
       }
-
-      if (lenisRef.current && !reducedMotion) {
-        lenisRef.current.scrollTo(0, { immediate: true });
-      } else {
-        window.scrollTo(0, 0);
-      }
-
-      window.setTimeout(() => {
+      if (anchorId && nextRoute === '/') {
         ScrollTrigger.refresh();
-      }, 80);
+        scrollToElementId(anchorId);
+      } else {
+        scrollToElementId('top');
+      }
     },
-    [route, reducedMotion, scrollToElementId]
+    [location.pathname, location.hash, navigate, scrollToElementId]
   );
 
   const handleScrollToPosition = useCallback(
@@ -212,6 +223,58 @@ export default function App() {
   const handleToggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
+
+  const homeElement = (
+    <>
+      {/* Sección 1: Hero con Mockup 3D */}
+      <HeroSection
+        copy={copy.hero}
+        brandLogos={BRAND_LOGOS}
+        theme={theme}
+        reducedMotion={reducedMotion}
+        onRequestProposal={() => scrollToElementId('contacto')}
+        onViewProjects={() => scrollToElementId('proyectos')}
+      />
+
+      {/* Sección 2: Proyectos / Casos (Pinned GSAP Slides + Links a /caso-docpath y /caso-zrsoc) */}
+      <ProjectsSection
+        copy={copy.projects}
+        caseLabels={{
+          docpath: internalCopy.homeLinks.viewCaseDocpath,
+          zrsoc: internalCopy.homeLinks.viewCaseZrsoc,
+        }}
+        reducedMotion={reducedMotion}
+        onScrollToPosition={handleScrollToPosition}
+        onOpenCase={(caseRoute) => handleNavigateRoute(caseRoute)}
+      />
+
+      {/* Sección 3: Servicios */}
+      <ServicesSection
+        copy={copy.services}
+        theme={theme}
+        reducedMotion={reducedMotion}
+        onRequestProposal={() => scrollToElementId('contacto')}
+      />
+
+      {/* Sección 4: Trayectoria (con acceso a /trayectoria) */}
+      <TrajectorySection
+        copy={copy.trajectory}
+        fullTrajectoryLabel={internalCopy.homeLinks.viewFullTrajectory}
+        reducedMotion={reducedMotion}
+        onOpenFullTrajectory={() => handleNavigateRoute('/trayectoria')}
+      />
+
+      {/* Sección 5: Zona y Enfoque Local */}
+      <LocalFocusSection
+        copy={copy.zone}
+        onRequestWebQuote={() => scrollToElementId('contacto')}
+        onViewProjects={() => scrollToElementId('proyectos')}
+      />
+
+      {/* Sección 6: Contacto Rápido */}
+      <QuickContactSection lang={lang} copy={copy.contact} />
+    </>
+  );
 
   return (
     <div className="relative min-h-screen">
@@ -232,94 +295,77 @@ export default function App() {
       />
 
       <main>
-        {route === '/' && (
-          <>
-            {/* Sección 1: Hero con Mockup 3D */}
-            <HeroSection
-              copy={copy.hero}
-              brandLogos={BRAND_LOGOS}
-              theme={theme}
-              reducedMotion={reducedMotion}
-              onRequestProposal={() => scrollToElementId('contacto')}
-              onViewProjects={() => scrollToElementId('proyectos')}
-            />
-
-            {/* Sección 2: Proyectos / Casos (Pinned GSAP Slides + Links a /caso-docpath y /caso-zrsoc) */}
-            <ProjectsSection
-              copy={copy.projects}
-              caseLabels={{
-                docpath: internalCopy.homeLinks.viewCaseDocpath,
-                zrsoc: internalCopy.homeLinks.viewCaseZrsoc,
-              }}
-              reducedMotion={reducedMotion}
-              onScrollToPosition={handleScrollToPosition}
-              onOpenCase={(caseRoute) => handleNavigateRoute(caseRoute)}
-            />
-
-            {/* Sección 3: Servicios */}
-            <ServicesSection
-              copy={copy.services}
-              theme={theme}
-              reducedMotion={reducedMotion}
-              onRequestProposal={() => scrollToElementId('contacto')}
-            />
-
-            {/* Sección 4: Trayectoria (con acceso a /trayectoria) */}
-            <TrajectorySection
-              copy={copy.trajectory}
-              fullTrajectoryLabel={internalCopy.homeLinks.viewFullTrajectory}
-              reducedMotion={reducedMotion}
-              onOpenFullTrajectory={() => handleNavigateRoute('/trayectoria')}
-            />
-
-            {/* Sección 5: Zona y Enfoque Local */}
-            <LocalFocusSection
-              copy={copy.zone}
-              onRequestWebQuote={() => scrollToElementId('contacto')}
-              onViewProjects={() => scrollToElementId('proyectos')}
-            />
-
-            {/* Sección 6: Contacto Rápido */}
-            <QuickContactSection copy={copy.contact} />
-          </>
-        )}
-
-        {route === '/caso-docpath' && (
-          <CaseStudyPage
-            key="docpath"
-            data={internalCopy.docpath}
-            reducedMotion={reducedMotion}
-            onNavigateRoute={handleNavigateRoute}
+        <Routes>
+          <Route path="/" element={homeElement} />
+          <Route
+            path="/webs"
+            element={
+              <WebsLanding
+                key={`webs-${lang}`}
+                lang={lang}
+                data={internalCopy.websPage}
+                formCopy={copy.contact}
+                reducedMotion={reducedMotion}
+                onNavigateRoute={handleNavigateRoute}
+              />
+            }
           />
-        )}
-
-        {route === '/caso-zrsoc' && (
-          <CaseStudyPage
-            key="zrsoc"
-            data={internalCopy.zrsoc}
-            reducedMotion={reducedMotion}
-            onNavigateRoute={handleNavigateRoute}
+          <Route
+            path="/caso-docpath"
+            element={
+              <CaseStudyPage
+                key="docpath"
+                data={internalCopy.docpath}
+                reducedMotion={reducedMotion}
+                onNavigateRoute={handleNavigateRoute}
+              />
+            }
           />
-        )}
-
-        {route === '/trayectoria' && (
-          <TrajectoryPage
-            key="trayectoria"
-            data={internalCopy.trajectoryPage}
-            reducedMotion={reducedMotion}
-            onNavigateRoute={handleNavigateRoute}
+          <Route
+            path="/caso-zrsoc"
+            element={
+              <CaseStudyPage
+                key="zrsoc"
+                data={internalCopy.zrsoc}
+                reducedMotion={reducedMotion}
+                onNavigateRoute={handleNavigateRoute}
+              />
+            }
           />
-        )}
-
-        {route === '/contacto' && (
-          <ContactPage
-            key="contacto"
-            pageCopy={internalCopy.contactPage}
-            formCopy={copy.contact}
-            reducedMotion={reducedMotion}
-            onNavigateRoute={handleNavigateRoute}
+          <Route
+            path="/trayectoria"
+            element={
+              <TrajectoryPage
+                key="trayectoria"
+                data={internalCopy.trajectoryPage}
+                reducedMotion={reducedMotion}
+                onNavigateRoute={handleNavigateRoute}
+              />
+            }
           />
-        )}
+          <Route
+            path="/contacto"
+            element={
+              <ContactPage
+                key="contacto"
+                lang={lang}
+                pageCopy={internalCopy.contactPage}
+                formCopy={copy.contact}
+                reducedMotion={reducedMotion}
+                onNavigateRoute={handleNavigateRoute}
+              />
+            }
+          />
+          <Route
+            path="/aviso-legal"
+            element={<LegalNoticePage data={internalCopy.legalNoticePage} />}
+          />
+          <Route
+            path="/politica-privacidad"
+            element={<PrivacyPolicyPage data={internalCopy.privacyPolicyPage} />}
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       {/* Footer */}
@@ -327,6 +373,7 @@ export default function App() {
         brandLogos={BRAND_LOGOS}
         theme={theme}
         footerCopy={copy.footer}
+        legalLinks={internalCopy.footerLegal}
         onNavigateTop={() => handleNavigateRoute('/', 'top')}
       />
     </div>

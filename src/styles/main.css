@@ -16,11 +16,12 @@
   /* Brand Accents */
   --accent: #663785;
   --accent-hover: #532B6E;
-  --accent-secondary: #FFEC66;
+  --accent-secondary: #663785;
+  --accent-highlight: #FFEC66;
   --accent-contrast: #FFFFFF;
   --accent-soft: rgba(102, 55, 133, 0.10);
   --accent-border: rgba(102, 55, 133, 0.30);
-  --accent-secondary-soft: rgba(255, 236, 102, 0.36);
+  --accent-secondary-soft: rgba(102, 55, 133, 0.12);
 
   /* Glassmorphism & Surfaces */
   --bg-glass: rgba(255, 255, 255, 0.78);
@@ -34,6 +35,7 @@
   /* Shadows & Elevation (Stroke-free Depth) */
   --shadow-card: 0 24px 56px -18px rgba(56, 31, 78, 0.14), 0 6px 18px -6px rgba(33, 33, 33, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
   --shadow-card-lg: 0 34px 72px -20px rgba(56, 31, 78, 0.18), 0 12px 28px -10px rgba(33, 33, 33, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-subsurface: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 10px 24px -12px rgba(56, 31, 78, 0.16);
   --shadow-drawer: -18px 0 52px rgba(33, 33, 33, 0.16);
 
   /* Film Grain */
@@ -61,6 +63,7 @@
   --accent: #8652A8;
   --accent-hover: #9A66BD;
   --accent-secondary: #FFEC66;
+  --accent-highlight: #FFEC66;
   --accent-contrast: #FFFFFF;
   --accent-soft: rgba(134, 82, 168, 0.18);
   --accent-border: rgba(134, 82, 168, 0.44);
@@ -78,6 +81,7 @@
   /* Shadows & Elevation (Stroke-free Depth) */
   --shadow-card: 0 26px 60px -16px rgba(0, 0, 0, 0.72), 0 8px 24px -8px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --shadow-card-lg: 0 36px 84px -18px rgba(0, 0, 0, 0.82), 0 14px 34px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-subsurface: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 28px -12px rgba(0, 0, 0, 0.45);
   --shadow-drawer: -20px 0 60px rgba(0, 0, 0, 0.7);
 
   /* Film Grain */
@@ -134,7 +138,7 @@ body {
 
 .depth-subsurface {
   background: var(--surface-elevated);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-subsurface);
 }
 
 /* Fixed Cinematic Film Grain Overlay */
@@ -257,6 +261,15 @@ body {
   100% { transform: translate(18px, 34px); }
 }
 
+@keyframes subtleSheen {
+  0%, 72% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
 .animate-float-gentle {
   animation: floatGentle 5.5s ease-in-out infinite;
 }
@@ -275,6 +288,27 @@ body {
 
 .animate-cursor-design {
   animation: cursorDesignWander 8.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.micro-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  animation: subtleSheen 4.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hazard-stripe-bar {
+  background-image: repeating-linear-gradient(
+    -52deg,
+    #FFEC66 0px,
+    #FFEC66 8px,
+    #121215 8px,
+    #121215 16px
+  );
 }
 
 /* Reduced Motion Compliance */

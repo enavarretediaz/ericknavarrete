@@ -1,15 +1,24 @@
+import { Link } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 import { type BrandLogosConfig, type PortfolioCopy, type Theme } from '../data/portfolioData';
+import type { InternalPagesLanguageCopy } from '../data/internalPagesData';
 import { BrandMark } from './BrandLogo';
 
 interface FooterProps {
   brandLogos: BrandLogosConfig;
   theme: Theme;
   footerCopy: PortfolioCopy['footer'];
+  legalLinks: InternalPagesLanguageCopy['footerLegal'];
   onNavigateTop: () => void;
 }
 
-export function Footer({ brandLogos, theme, footerCopy, onNavigateTop }: FooterProps) {
+export function Footer({
+  brandLogos,
+  theme,
+  footerCopy,
+  legalLinks,
+  onNavigateTop,
+}: FooterProps) {
   return (
     <footer
       className="py-10 sm:py-12"
@@ -28,9 +37,30 @@ export function Footer({ brandLogos, theme, footerCopy, onNavigateTop }: FooterP
           >
             <BrandMark brandLogos={brandLogos} theme={theme} size="footer" />
           </a>
-          <p className="font-mono-tech text-xs" style={{ color: 'var(--text-secondary)' }}>
-            {footerCopy.line}
-          </p>
+          <div className="flex flex-col gap-1.5">
+            <p className="font-mono-tech text-xs" style={{ color: 'var(--text-secondary)' }}>
+              {footerCopy.line}
+            </p>
+            <nav
+              aria-label="Legal"
+              className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-tech text-[11px]"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              <Link
+                to="/aviso-legal"
+                className="transition-colors hover:text-[var(--accent-secondary)] underline underline-offset-2"
+              >
+                {legalLinks.legalNotice}
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link
+                to="/politica-privacidad"
+                className="transition-colors hover:text-[var(--accent-secondary)] underline underline-offset-2"
+              >
+                {legalLinks.privacyPolicy}
+              </Link>
+            </nav>
+          </div>
         </div>
 
         <button

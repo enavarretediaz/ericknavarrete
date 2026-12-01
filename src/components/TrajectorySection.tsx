@@ -376,7 +376,12 @@ export function TrajectorySection({
                         zIndex: activeLayer === 0 ? 25 : 10,
                       }}
                     >
-                      <span className="font-mono-tech text-[10px] text-[#FFEC66]">01 / TOKENS</span>
+                      <span
+                        className="font-mono-tech text-[10px]"
+                        style={{ color: 'var(--accent-secondary)' }}
+                      >
+                        01 / TOKENS
+                      </span>
                       <div className="flex gap-2">
                         <span className="h-3 w-14 rounded-full bg-[#8652A8]" />
                         <span className="h-3 w-9 rounded-full bg-[#FFEC66]" />
@@ -402,15 +407,27 @@ export function TrajectorySection({
                       }}
                     >
                       <div className="flex items-center justify-between w-full">
-                        <span className="font-mono-tech text-[10px] text-white/80">
+                        <span
+                          className="font-mono-tech text-[10px]"
+                          style={{ color: 'var(--text-primary)' }}
+                        >
                           02 / DESIGN SYSTEM
                         </span>
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#FFEC66]" />
+                        <span
+                          className="h-2.5 w-2.5 rounded-full"
+                          style={{ backgroundColor: 'var(--accent-secondary)' }}
+                        />
                       </div>
                       <div className="grid grid-cols-3 gap-2 w-full">
-                        <div className="h-10 rounded-lg bg-white/10" />
+                        <div
+                          className="h-10 rounded-lg"
+                          style={{ backgroundColor: 'var(--border-hairline)' }}
+                        />
                         <div className="h-10 rounded-lg bg-[#8652A8]/85" />
-                        <div className="h-10 rounded-lg bg-[#FFEC66]/20" />
+                        <div
+                          className="h-10 rounded-lg"
+                          style={{ backgroundColor: 'var(--accent-secondary-soft)' }}
+                        />
                       </div>
                     </button>
 

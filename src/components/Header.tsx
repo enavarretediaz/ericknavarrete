@@ -112,6 +112,18 @@ export function Header({
             {routeNavCopy.home}
           </a>
 
+          <a
+            href="/webs"
+            onClick={(e) => {
+              e.preventDefault();
+              go('/webs');
+            }}
+            className="editorial-link whitespace-nowrap shrink-0 transition-colors hover:text-[var(--text-primary)]"
+            style={{ color: currentRoute === '/webs' ? 'var(--accent-secondary)' : undefined }}
+          >
+            {routeNavCopy.webs}
+          </a>
+
           {/* Proyectos / Casos Dropdown */}
           <div ref={dropdownRef} className="relative">
             <button
@@ -318,6 +330,20 @@ export function Header({
               style={{ color: 'var(--text-primary)' }}
             >
               {routeNavCopy.home}
+            </a>
+            <a
+              href="/webs"
+              onClick={(e) => {
+                e.preventDefault();
+                go('/webs');
+              }}
+              className="rounded-lg px-3 py-2.5 text-sm font-medium"
+              style={{
+                color:
+                  currentRoute === '/webs' ? 'var(--accent-secondary)' : 'var(--text-primary)',
+              }}
+            >
+              {routeNavCopy.webs}
             </a>
             <a
               href="/#proyectos"
