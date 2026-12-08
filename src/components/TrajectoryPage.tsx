@@ -12,8 +12,10 @@ import {
 } from 'lucide-react';
 import { CONTACT_INFO } from '../data/portfolioData';
 import type { AppRoute, TrajectoryPageCopy } from '../data/internalPagesData';
-import { downloadErickCvPdf } from '../utils/generateCvPdf';
 import { InteractiveDepthCard } from './InteractiveDepthCard';
+
+const CV_PDF_PATH = '/assets/aistudio/Resume_Erick_2026_Visual_CV_40d2bb47.pdf';
+const CV_DOWNLOAD_FILENAME = 'Resume_Erick_2026_Visual_CV.pdf';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -171,7 +173,6 @@ export function TrajectoryPage({ data, reducedMotion, onNavigateRoute }: Traject
   }, [reducedMotion]);
 
   const handleDownloadCv = () => {
-    downloadErickCvPdf();
     setDownloadedFeedback(true);
     window.setTimeout(() => setDownloadedFeedback(false), 2600);
   };
@@ -204,8 +205,9 @@ export function TrajectoryPage({ data, reducedMotion, onNavigateRoute }: Traject
             <span>{data.backHome}</span>
           </button>
 
-          <button
-            type="button"
+          <a
+            href={CV_PDF_PATH}
+            download={CV_DOWNLOAD_FILENAME}
             onClick={handleDownloadCv}
             className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
             style={{
@@ -219,7 +221,7 @@ export function TrajectoryPage({ data, reducedMotion, onNavigateRoute }: Traject
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
             )}
             <span>{data.ctaDownloadCv}</span>
-          </button>
+          </a>
         </div>
 
         {/* Hero Header + Open Availability & Interactive Location Radar (Zero Card Box) */}
@@ -712,8 +714,9 @@ export function TrajectoryPage({ data, reducedMotion, onNavigateRoute }: Traject
               </p>
 
               <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
+                <a
+                  href={CV_PDF_PATH}
+                  download={CV_DOWNLOAD_FILENAME}
                   onClick={handleDownloadCv}
                   className="group/btn inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                   style={{
@@ -730,7 +733,7 @@ export function TrajectoryPage({ data, reducedMotion, onNavigateRoute }: Traject
                     />
                   )}
                   <span>{data.ctaDownloadCv}</span>
-                </button>
+                </a>
 
                 <a
                   href={`mailto:${CONTACT_INFO.email}`}
