@@ -6,7 +6,8 @@ interface BrandMarkProps {
   size?: 'header' | 'card' | 'footer';
 }
 
-const HEADER_LOGO_PATH = '/assets/aistudio/image_fb36bcd6.png';
+const DARK_HEADER_LOGO_PATH = '/assets/aistudio/image_fb36bcd6.png';
+const LIGHT_HEADER_LOGO_PATH = '/assets/aistudio/image_6e1a4766.png';
 const FOOTER_LOGO_PATH = '/assets/aistudio/image_6128ecda.png';
 
 export function BrandMark({ brandLogos, theme, size = 'header' }: BrandMarkProps) {
@@ -24,20 +25,11 @@ export function BrandMark({ brandLogos, theme, size = 'header' }: BrandMarkProps
   const customLogo =
     theme === 'dark' ? brandLogos.mainLogoDarkUrl.trim() : brandLogos.mainLogoLightUrl.trim();
 
-  const imgSrc = customLogo || HEADER_LOGO_PATH;
+  const defaultLogo = theme === 'light' ? LIGHT_HEADER_LOGO_PATH : DARK_HEADER_LOGO_PATH;
+  const imgSrc = customLogo || defaultLogo;
 
   return (
-    <span
-      className="inline-flex items-center shrink-0 rounded-lg transition-colors duration-200"
-      style={
-        theme === 'light'
-          ? {
-              backgroundColor: '#212121',
-              padding: size === 'header' ? '5px 10px' : '4px 9px',
-            }
-          : undefined
-      }
-    >
+    <span className="inline-flex items-center shrink-0">
       <img
         src={imgSrc}
         alt="Erick Navarrete"
