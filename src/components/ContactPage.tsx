@@ -12,13 +12,15 @@ import {
   Mail,
   MessageCircle,
 } from 'lucide-react';
-import { CONTACT_INFO, type Lang, type PortfolioCopy } from '../data/portfolioData';
+import { CONTACT_INFO, type Lang, type PortfolioCopy, type Theme } from '../data/portfolioData';
 import type { AppRoute, ContactPageCopy } from '../data/internalPagesData';
 import { submitWeb3Form } from '../utils/submitWeb3Form';
 import { FirstLayerRgpd, PrivacyCheckbox } from './PrivacyNoticeBox';
+import { InternalHeroBackdrop } from './InternalHeroBackdrop';
 
 interface ContactPageProps {
   lang: Lang;
+  theme: Theme;
   pageCopy: ContactPageCopy;
   formCopy: PortfolioCopy['contact'];
   reducedMotion: boolean;
@@ -27,6 +29,7 @@ interface ContactPageProps {
 
 export function ContactPage({
   lang,
+  theme,
   pageCopy,
   formCopy,
   reducedMotion,
@@ -626,28 +629,8 @@ export function ContactPage({
       ref={containerRef}
       className="relative min-h-[calc(100dvh-64px)] pt-28 pb-24 sm:pt-32 sm:pb-28 flex items-center overflow-hidden"
     >
-      {/* Decorative Animated Ambient Background Elements */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className={`absolute top-24 -left-24 h-80 w-80 rounded-full opacity-20 blur-3xl ${
-            reducedMotion ? '' : 'animate-float-gentle'
-          }`}
-          style={{ backgroundColor: 'var(--accent)' }}
-        />
-        <div
-          className={`absolute bottom-12 -right-20 h-72 w-72 rounded-full opacity-15 blur-3xl ${
-            reducedMotion ? '' : 'animate-float-gentle'
-          }`}
-          style={{ backgroundColor: 'var(--accent-secondary)', animationDelay: '-2.6s' }}
-        />
-        {/* Subtle Decorative Orbital Ring */}
-        <div
-          className={`hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[640px] w-[640px] rounded-full border border-dashed opacity-15 ${
-            reducedMotion ? '' : 'animate-orbit-slow'
-          }`}
-          style={{ borderColor: 'var(--accent-secondary)' }}
-        />
-      </div>
+      {/* Internal Hero Backdrop */}
+      <InternalHeroBackdrop theme={theme} reducedMotion={reducedMotion} />
 
       <div className="relative z-10 mx-auto w-full max-w-[920px] px-4 sm:px-6 lg:px-10">
         {/* Top Utility Strip: Back Home + Mockup Mode Switcher (Browser / PC) */}

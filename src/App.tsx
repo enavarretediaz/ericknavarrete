@@ -354,6 +354,7 @@ export default function App() {
               <ContactPage
                 key="contacto"
                 lang={lang}
+                theme={theme}
                 pageCopy={internalCopy.contactPage}
                 formCopy={copy.contact}
                 reducedMotion={reducedMotion}
