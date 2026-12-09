@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, MousePointerClick } from 'lucide-react';
+import { MousePointerClick } from 'lucide-react';
 import {
-  CONTACT_INFO,
   type BrandLogosConfig,
   type PortfolioCopy,
   type Theme,
@@ -29,7 +28,6 @@ export function HeroSection({
   const [selectedId, setSelectedId] = useState<'web' | 'brand' | 'uiux'>('web');
   const [activeDeliverableIdx, setActiveDeliverableIdx] = useState(0);
   const [typedLength, setTypedLength] = useState(0);
-  const [copied, setCopied] = useState(false);
   const [tilt, setTilt] = useState({ rx: 3, ry: -6, gx: 50, gy: 50, active: false });
   const stageRef = useRef<HTMLDivElement | null>(null);
 
@@ -66,24 +64,6 @@ export function HeroSection({
     ? activeSpecialty.title
     : activeSpecialty.title.slice(0, typedLength);
   const isTyping = !reducedMotion && typedLength < activeSpecialty.title.length;
-
-  const handleCopyEmail = async (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    try {
-      await navigator.clipboard.writeText(CONTACT_INFO.email);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = CONTACT_INFO.email;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2200);
-  };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (reducedMotion || !stageRef.current) return;
@@ -137,14 +117,14 @@ export function HeroSection({
             </h1>
 
             <p
-              className="text-base sm:text-lg leading-relaxed max-w-[54ch] mb-9"
+              className="text-base sm:text-lg leading-relaxed max-w-[52ch] mb-9"
               style={{ color: 'var(--text-secondary)' }}
             >
               {copy.subtitle}
             </p>
 
             {/* Primary CTA + Secondary CTA */}
-            <div className="flex flex-wrap items-center gap-3 mb-7">
+            <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={onRequestProposal}
@@ -164,53 +144,6 @@ export function HeroSection({
                 style={{ color: 'var(--text-primary)' }}
               >
                 {copy.secondaryCta}
-              </button>
-            </div>
-
-            {/* Discreet Secondary Links: Behance · LinkedIn · Email */}
-            <div
-              className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm font-mono-tech"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              <a
-                href={CONTACT_INFO.behanceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent-secondary)]"
-              >
-                <span>Behance</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
-              </a>
-              <span aria-hidden="true" style={{ color: 'var(--border-strong)' }}>
-                ·
-              </span>
-              <a
-                href={CONTACT_INFO.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 transition-colors hover:text-[var(--accent-secondary)]"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
-              </a>
-              <span aria-hidden="true" style={{ color: 'var(--border-strong)' }}>
-                ·
-              </span>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                aria-live="polite"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent-secondary)] cursor-pointer"
-                style={{ color: copied ? 'var(--accent-secondary)' : 'var(--text-secondary)' }}
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{copy.copiedFeedback}</span>
-                  </>
-                ) : (
-                  <span>{CONTACT_INFO.email}</span>
-                )}
               </button>
             </div>
           </div>
@@ -370,31 +303,12 @@ export function HeroSection({
                         </div>
                       </div>
 
-                      {/* Screen Footer: Tools + Quick Action + Behance */}
+                      {/* Screen Footer: Tools */}
                       <div
-                        className="flex flex-wrap items-center justify-between gap-3 pt-3.5 text-xs font-mono-tech"
+                        className="flex items-center justify-between gap-3 pt-3.5 text-xs font-mono-tech"
                         style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}
                       >
                         <span className="text-[#9D96A8]">{activeSpecialty.tools}</span>
-
-                        <div className="flex items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={onRequestProposal}
-                            className="rounded-md px-2.5 py-1 text-[11px] font-semibold bg-[#8652A8] text-white hover:opacity-90 cursor-pointer"
-                          >
-                            {copy.primaryCta} →
-                          </button>
-                          <a
-                            href={CONTACT_INFO.behanceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-medium text-white hover:text-[#FFEC66]"
-                          >
-                            <span>Behance</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </a>
-                        </div>
                       </div>
                     </div>
                   </div>

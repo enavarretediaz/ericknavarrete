@@ -8,12 +8,15 @@ import {
   Layers,
   Sparkles,
 } from 'lucide-react';
+import type { Theme } from '../data/portfolioData';
 import type { AppRoute, CaseStudyCopy } from '../data/internalPagesData';
 import { InteractiveDepthCard } from './InteractiveDepthCard';
+import { InternalHeroBackdrop } from './InternalHeroBackdrop';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface CaseStudyPageProps {
+  theme: Theme;
   data: CaseStudyCopy;
   reducedMotion: boolean;
   onNavigateRoute: (route: AppRoute, anchorId?: string) => void;
@@ -30,7 +33,8 @@ const LATAM_HUBS = [
 const ZRSOC_ATOM_LEVELS = ['Átomos', 'Moléculas', 'Organismos'] as const;
 const ZRSOC_FORMATS = ['16:9 YouTube', '1:1 Feed', '9:16 Reel'] as const;
 
-export function CaseStudyPage({ data, reducedMotion, onNavigateRoute }: CaseStudyPageProps) {
+export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: CaseStudyPageProps) {
+  const isDarkTheme = theme === 'dark';
   const [activePillar, setActivePillar] = useState(0);
   const [heroTilt, setHeroTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
 
@@ -186,115 +190,164 @@ export function CaseStudyPage({ data, reducedMotion, onNavigateRoute }: CaseStud
   const currentUiState = DOCPATH_STATES[uiStateIdx];
 
   return (
-    <article ref={pageRef} className="pt-28 pb-24 sm:pt-32 sm:pb-28">
-      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-10">
-        {/* Top Breadcrumb Navigation */}
-        <div className="case-hero-stagger flex flex-wrap items-center justify-between gap-4 mb-10">
-          <button
-            type="button"
-            onClick={() => onNavigateRoute('/')}
-            className="depth-subsurface inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{data.backHome}</span>
-          </button>
+    <article ref={pageRef} className="pb-24 sm:pb-28">
+      {/* HERO UNIFICADO DE CASO DE ESTUDIO */}
+      <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 lg:min-h-[78svh] flex flex-col justify-center">
+        <InternalHeroBackdrop theme={theme} reducedMotion={reducedMotion} />
 
-          <button
-            type="button"
-            onClick={() => onNavigateRoute(data.otherCaseRoute)}
-            className="inline-flex items-center gap-1.5 font-mono-tech text-xs transition-colors hover:text-[var(--accent-secondary)] cursor-pointer"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            <span>{data.otherCaseLabel}</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
-
-        {/* Hero Block */}
-        <header className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-16 sm:mb-20">
-          <div className="lg:col-span-6">
-            <p
-              className="case-hero-stagger font-mono-tech text-xs font-medium tracking-[0.14em] mb-4"
-              style={{ color: 'var(--accent-secondary)' }}
-            >
-              {data.eyebrow}
-            </p>
-
-            <h1
-              className="case-hero-stagger display-headline text-3xl sm:text-5xl font-extrabold mb-6 max-w-[18ch]"
+        <div className="relative z-10 mx-auto w-full max-w-[1260px] px-4 sm:px-6 lg:px-10">
+          {/* Top Breadcrumb Navigation */}
+          <div className="case-hero-stagger flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-10">
+            <button
+              type="button"
+              onClick={() => onNavigateRoute('/')}
+              className={`group depth-subsurface inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer ${
+                isDarkTheme ? 'border-white/10' : 'border-black/10'
+              }`}
               style={{ color: 'var(--text-primary)' }}
             >
-              {data.h1}
-            </h1>
+              <ArrowLeft
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
+              <span>{data.backHome}</span>
+            </button>
 
-            <p
-              className="case-hero-stagger text-base sm:text-lg leading-relaxed mb-7 max-w-[56ch]"
+            <button
+              type="button"
+              onClick={() => onNavigateRoute(data.otherCaseRoute)}
+              className="group inline-flex items-center gap-1.5 font-mono-tech text-xs transition-colors hover:text-[var(--accent-secondary)] cursor-pointer"
               style={{ color: 'var(--text-secondary)' }}
             >
-              {data.subtitle}
-            </p>
-
-            {/* Unboxed Metadata Strip */}
-            <div
-              className="case-hero-stagger flex flex-wrap items-center gap-x-3 gap-y-2 pt-5 font-mono-tech text-xs"
-              style={{
-                borderTop: '1px solid var(--border-hairline)',
-                color: 'var(--text-muted)',
-              }}
-            >
-              {data.metaChips.map((chip, idx) => (
-                <span key={chip} className="inline-flex items-center gap-3">
-                  <span style={{ color: idx === 0 ? 'var(--text-primary)' : undefined }}>
-                    {chip}
-                  </span>
-                  {idx < data.metaChips.length - 1 && (
-                    <span style={{ color: 'var(--accent-secondary)' }} aria-hidden="true">
-                      ·
-                    </span>
-                  )}
-                </span>
-              ))}
-            </div>
+              <span>{data.otherCaseLabel}</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </button>
           </div>
 
-          {/* Right Real Case Visual Frame (Single Showcase Frame) */}
-          <div className="lg:col-span-6 tilt-stage case-hero-media">
-            <div
-              ref={heroVisualRef}
-              onPointerMove={handleHeroPointerMove}
-              onPointerLeave={() =>
-                setHeroTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false })
-              }
-              className="depth-card-lg tilt-card relative overflow-hidden rounded-[24px] p-2.5 sm:p-3"
-              style={{
-                transform: reducedMotion
-                  ? 'none'
-                  : `rotateX(${heroTilt.rx}deg) rotateY(${heroTilt.ry}deg)`,
-              }}
-            >
+          {/* Hero Block 12-Col Asymmetric Split */}
+          <header className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6">
+              <p
+                className="case-hero-stagger font-mono-tech text-xs font-medium tracking-[0.14em] mb-5"
+                style={{ color: isDarkTheme ? '#FFEC66' : '#663785' }}
+              >
+                {data.eyebrow}
+              </p>
+
+              <h1
+                className="case-hero-stagger display-headline text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] font-extrabold mb-6 max-w-[18ch]"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {data.h1}
+              </h1>
+
+              <p
+                className="case-hero-stagger text-base sm:text-lg leading-relaxed mb-8 max-w-xl"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {data.subtitle}
+              </p>
+
+              {/* Ordered Unboxed Metadata Footer Strip */}
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
+                className="case-hero-stagger grid grid-cols-2 gap-x-6 gap-y-3 pt-6 font-mono-tech text-xs"
                 style={{
-                  opacity: heroTilt.active && !reducedMotion ? 1 : 0,
-                  background: `radial-gradient(380px circle at ${heroTilt.gx}% ${heroTilt.gy}%, rgba(255, 236, 102, 0.14), rgba(134, 82, 168, 0.12) 45%, transparent 72%)`,
+                  borderTop: '1px solid var(--border-hairline)',
+                  color: 'var(--text-muted)',
                 }}
-              />
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] bg-[#14151C]">
-                <img
-                  src={data.heroImage}
-                  alt={data.heroImageAlt}
-                  referrerPolicy="no-referrer"
-                  className={`h-full w-full object-cover object-center transition-transform duration-700 ${
-                    heroTilt.active && !reducedMotion ? 'scale-[1.03]' : 'scale-100'
-                  }`}
-                />
+              >
+                {data.metaChips.map((chip, idx) => (
+                  <div key={chip} className="flex items-center gap-2 min-w-0">
+                    <span
+                      className="h-1.5 w-1.5 rounded-full shrink-0"
+                      style={{
+                        backgroundColor:
+                          idx === 0
+                            ? isDarkTheme
+                              ? '#FFEC66'
+                              : '#663785'
+                            : 'var(--accent)',
+                      }}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="truncate"
+                      style={{ color: idx === 0 ? 'var(--text-primary)' : 'var(--text-secondary)' }}
+                    >
+                      {chip}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
-          </div>
-        </header>
 
+            {/* Right Elevated Case Mockup Frame */}
+            <div className="lg:col-span-6 tilt-stage case-hero-media relative">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-5 rounded-[36px] blur-3xl"
+                style={{
+                  opacity: isDarkTheme ? 0.34 : 0.18,
+                  background:
+                    'radial-gradient(circle at 60% 40%, #8652A8 0%, #663785 45%, transparent 72%)',
+                }}
+              />
+
+              <div
+                ref={heroVisualRef}
+                onPointerMove={handleHeroPointerMove}
+                onPointerLeave={() =>
+                  setHeroTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false })
+                }
+                className={`depth-card-lg tilt-card relative overflow-hidden rounded-2xl border p-2.5 sm:p-3.5 ${
+                  isDarkTheme ? 'border-white/10' : 'border-black/10'
+                }`}
+                style={{
+                  transform: reducedMotion
+                    ? 'none'
+                    : `rotateX(${heroTilt.rx}deg) rotateY(${heroTilt.ry}deg)`,
+                }}
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
+                  style={{
+                    opacity: heroTilt.active && !reducedMotion ? 1 : 0,
+                    background: `radial-gradient(420px circle at ${heroTilt.gx}% ${heroTilt.gy}%, rgba(255, 236, 102, 0.16), rgba(134, 82, 168, 0.14) 45%, transparent 72%)`,
+                  }}
+                />
+                <div className="relative aspect-[16/11] w-full overflow-hidden rounded-xl bg-[#14151C]">
+                  <img
+                    src={data.heroImage}
+                    alt={data.heroImageAlt}
+                    referrerPolicy="no-referrer"
+                    className={`h-full w-full object-cover object-center transition-transform duration-700 ${
+                      heroTilt.active && !reducedMotion ? 'scale-[1.03]' : 'scale-100'
+                    }`}
+                  />
+                </div>
+                <div
+                  className="mt-2.5 flex items-center justify-between gap-3 px-1.5 pt-1 font-mono-tech text-[11px]"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  <span className="truncate">{data.heroImageAlt}</span>
+                  <span
+                    className="shrink-0"
+                    style={{ color: isDarkTheme ? '#FFEC66' : '#663785' }}
+                  >
+                    {data.metaChips[1]}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </header>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-10">
         {/* 01 Contexto & 02 El Reto — Open Editorial Split (Zero Cards) */}
         <section
           className="case-context-section grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 py-14 sm:py-16"

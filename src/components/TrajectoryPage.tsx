@@ -10,9 +10,10 @@ import {
   Mail,
   MapPin,
 } from 'lucide-react';
-import { CONTACT_INFO } from '../data/portfolioData';
+import { CONTACT_INFO, type Lang, type Theme } from '../data/portfolioData';
 import type { AppRoute, TrajectoryPageCopy } from '../data/internalPagesData';
 import { InteractiveDepthCard } from './InteractiveDepthCard';
+import { InternalHeroBackdrop } from './InternalHeroBackdrop';
 
 const CV_PDF_PATH = '/assets/aistudio/Resume_Erick_2026_Visual_CV_40d2bb47.pdf';
 const CV_DOWNLOAD_FILENAME = 'Resume_Erick_2026_Visual_CV.pdf';
@@ -20,6 +21,8 @@ const CV_DOWNLOAD_FILENAME = 'Resume_Erick_2026_Visual_CV.pdf';
 gsap.registerPlugin(ScrollTrigger);
 
 interface TrajectoryPageProps {
+  lang: Lang;
+  theme: Theme;
   data: TrajectoryPageCopy;
   reducedMotion: boolean;
   onNavigateRoute: (route: AppRoute, anchorId?: string) => void;
@@ -27,7 +30,32 @@ interface TrajectoryPageProps {
 
 const LOCATIONS = ['Oliva / Gandía', 'Valencia', 'Palma', 'Remoto'] as const;
 
-export function TrajectoryPage({ data, reducedMotion, onNavigateRoute }: TrajectoryPageProps) {
+const TRAJECTORY_HERO_META: Record<
+  Lang,
+  {
+    contactCta: string;
+  }
+> = {
+  es: {
+    contactCta: 'Contactar',
+  },
+  en: {
+    contactCta: 'Get in touch',
+  },
+  ca: {
+    contactCta: 'Contactar',
+  },
+};
+
+export function TrajectoryPage({
+  lang,
+  theme,
+  data,
+  reducedMotion,
+  onNavigateRoute,
+}: TrajectoryPageProps) {
+  const isDarkTheme = theme === 'dark';
+  const heroMeta = TRAJECTORY_HERO_META[lang];
   const [downloadedFeedback, setDownloadedFeedback] = useState(false);
   const [activeRoleIndex, setActiveRoleIndex] = useState(0);
   const [activeLocationIdx, setActiveLocationIdx] = useState(0);
@@ -191,143 +219,183 @@ export function TrajectoryPage({ data, reducedMotion, onNavigateRoute }: Traject
       : [data.stackGroups[activeStackFilter]].filter(Boolean);
 
   return (
-    <article ref={pageRef} className="pt-28 pb-24 sm:pt-32 sm:pb-28">
-      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-10">
-        {/* Top Action Strip */}
-        <div className="traj-hero-stagger mb-10 flex flex-wrap items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={() => onNavigateRoute('/')}
-            className="depth-subsurface inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{data.backHome}</span>
-          </button>
+    <article ref={pageRef} className="pb-24 sm:pb-28">
+      {/* HERO UNIFICADO DE TRAYECTORIA */}
+      <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 lg:min-h-[78svh] flex flex-col justify-center">
+        <InternalHeroBackdrop theme={theme} reducedMotion={reducedMotion} />
 
-          <a
-            href={CV_PDF_PATH}
-            download={CV_DOWNLOAD_FILENAME}
-            onClick={handleDownloadCv}
-            className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
-            style={{
-              backgroundColor: 'var(--accent)',
-              color: 'var(--accent-contrast)',
-            }}
-          >
-            {downloadedFeedback ? (
-              <Check className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-            <span>{data.ctaDownloadCv}</span>
-          </a>
-        </div>
-
-        {/* Hero Header + Open Availability & Interactive Location Radar (Zero Card Box) */}
-        <header className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-16">
-          <div className="lg:col-span-7">
-            <p
-              className="traj-hero-stagger font-mono-tech text-xs font-medium tracking-[0.14em] mb-4"
-              style={{ color: 'var(--accent-secondary)' }}
-            >
-              {data.eyebrow}
-            </p>
-            <h1
-              className="traj-hero-stagger display-headline text-3xl sm:text-5xl font-extrabold mb-5 max-w-[16ch]"
+        <div className="relative z-10 mx-auto w-full max-w-[1260px] px-4 sm:px-6 lg:px-10">
+          {/* Top Action Strip */}
+          <div className="traj-hero-stagger mb-8 sm:mb-10 flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={() => onNavigateRoute('/')}
+              className={`group depth-subsurface inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer ${
+                isDarkTheme ? 'border-white/10' : 'border-black/10'
+              }`}
               style={{ color: 'var(--text-primary)' }}
             >
-              {data.h1}
-            </h1>
-            <p
-              className="traj-hero-stagger text-base sm:text-lg leading-relaxed max-w-[56ch]"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              {data.subtitle}
-            </p>
+              <ArrowLeft
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
+              <span>{data.backHome}</span>
+            </button>
           </div>
 
-          {/* Open Editorial Availability Ledger + Interactive Decorative Location Selector */}
-          <div
-            className="traj-hero-stagger lg:col-span-5 lg:pl-10"
-            style={{ borderLeft: '1px solid var(--border-hairline)' }}
-          >
-            <div className="flex items-center justify-between gap-3 mb-5">
-              <div className="flex items-center gap-2">
-                <MapPin
-                  className="h-4 w-4"
-                  style={{ color: 'var(--accent-secondary)' }}
-                  aria-hidden="true"
-                />
-                <h2
-                  className="font-mono-tech text-xs font-semibold tracking-[0.12em] uppercase"
-                  style={{ color: 'var(--accent-secondary)' }}
-                >
-                  {data.availabilityTitle}
-                </h2>
-              </div>
+          {/* Hero 12-Col Asymmetric Split */}
+          <header className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6">
+              <p
+                className="traj-hero-stagger font-mono-tech text-xs font-medium tracking-[0.14em] mb-5"
+                style={{ color: isDarkTheme ? '#FFEC66' : '#663785' }}
+              >
+                {data.eyebrow}
+              </p>
 
-              {/* Decorative Live Radar Dot */}
-              <span className="relative flex h-3 w-3" aria-hidden="true">
-                {!reducedMotion && (
-                  <span
-                    className="absolute inline-flex h-full w-full rounded-full opacity-70 animate-ping"
-                    style={{ backgroundColor: 'var(--accent-secondary)' }}
+              <h1
+                className="traj-hero-stagger display-headline text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] font-extrabold mb-6 max-w-[16ch]"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {data.h1}
+              </h1>
+
+              <p
+                className="traj-hero-stagger text-base sm:text-lg leading-relaxed mb-8 max-w-xl"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {data.subtitle}
+              </p>
+
+              <div className="traj-hero-stagger flex flex-wrap items-center gap-3">
+                <a
+                  href={CV_PDF_PATH}
+                  download={CV_DOWNLOAD_FILENAME}
+                  onClick={handleDownloadCv}
+                  className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+                  style={{
+                    backgroundColor: 'var(--accent)',
+                    color: 'var(--accent-contrast)',
+                  }}
+                >
+                  {downloadedFeedback ? (
+                    <Check className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  <span>{data.ctaDownloadCv}</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigateRoute('/contacto')}
+                  className={`group depth-subsurface inline-flex items-center gap-2 rounded-xl border px-5 py-3.5 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer ${
+                    isDarkTheme ? 'border-white/10' : 'border-black/10'
+                  }`}
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  <span>{heroMeta.contactCta}</span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
                   />
-                )}
-                <span
-                  className="relative inline-flex rounded-full h-3 w-3"
-                  style={{ backgroundColor: 'var(--accent-secondary)' }}
-                />
-              </span>
+                </button>
+              </div>
             </div>
 
-            {/* Interactive Location Selector */}
-            <div className="flex flex-wrap gap-1.5 mb-6">
-              {LOCATIONS.map((loc, idx) => {
-                const selected = activeLocationIdx === idx;
-                return (
-                  <button
-                    key={loc}
-                    type="button"
-                    onClick={() => setActiveLocationIdx(idx)}
-                    className="rounded-full px-3 py-1 font-mono-tech text-[11px] transition-all duration-200 cursor-pointer"
-                    style={{
-                      backgroundColor: selected ? 'var(--accent)' : 'var(--surface)',
-                      color: selected ? '#FFEC66' : 'var(--text-secondary)',
-                    }}
-                  >
-                    {loc}
-                  </button>
-                );
-              })}
-            </div>
+            {/* Right Elevated Frame: Availability & Interactive Location Selector */}
+            <div className="traj-hero-stagger lg:col-span-6 relative">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-5 rounded-[36px] blur-3xl"
+                style={{
+                  opacity: isDarkTheme ? 0.34 : 0.18,
+                  background:
+                    'radial-gradient(circle at 60% 40%, #8652A8 0%, #663785 45%, transparent 72%)',
+                }}
+              />
 
-            <div className="space-y-4">
-              {data.availabilityItems.map((item) => (
-                <div
-                  key={item.label}
-                  className="pb-3.5 last:pb-0 last:border-b-0"
-                  style={{ borderBottom: '1px solid var(--border-hairline)' }}
-                >
-                  <p
-                    className="font-mono-tech text-[11px] mb-1"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    {item.label}
-                  </p>
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: 'var(--text-primary)' }}
-                  >
-                    {item.value}
-                  </p>
+              <div
+                className={`depth-card-lg relative z-10 rounded-2xl border p-6 sm:p-8 ${
+                  isDarkTheme ? 'border-white/10' : 'border-black/10'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <div className="flex items-center gap-2">
+                    <MapPin
+                      className="h-4 w-4"
+                      style={{ color: isDarkTheme ? '#FFEC66' : '#663785' }}
+                      aria-hidden="true"
+                    />
+                    <h2
+                      className="font-mono-tech text-xs font-semibold tracking-[0.12em] uppercase"
+                      style={{ color: isDarkTheme ? '#FFEC66' : '#663785' }}
+                    >
+                      {data.availabilityTitle}
+                    </h2>
+                  </div>
+
+                  <span
+                    className="inline-block h-2.5 w-2.5 rounded-full"
+                    style={{ backgroundColor: isDarkTheme ? '#FFEC66' : '#663785' }}
+                    aria-hidden="true"
+                  />
                 </div>
-              ))}
-            </div>
-          </div>
-        </header>
 
+                {/* Interactive Location Selector */}
+                <div className="flex flex-wrap gap-1.5 mb-6">
+                  {LOCATIONS.map((loc, idx) => {
+                    const selected = activeLocationIdx === idx;
+                    return (
+                      <button
+                        key={loc}
+                        type="button"
+                        onClick={() => setActiveLocationIdx(idx)}
+                        className="rounded-full px-3 py-1 font-mono-tech text-[11px] transition-all duration-200 cursor-pointer"
+                        style={{
+                          backgroundColor: selected
+                            ? 'var(--accent)'
+                            : isDarkTheme
+                              ? 'rgba(255,255,255,0.05)'
+                              : 'rgba(102,55,133,0.07)',
+                          color: selected ? '#FFEC66' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {loc}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="space-y-4">
+                  {data.availabilityItems.map((item) => (
+                    <div
+                      key={item.label}
+                      className="pb-3.5 last:pb-0 last:border-b-0"
+                      style={{ borderBottom: '1px solid var(--border-hairline)' }}
+                    >
+                      <p
+                        className="font-mono-tech text-[11px] mb-1"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        {item.label}
+                      </p>
+                      <p
+                        className="text-sm leading-relaxed"
+                        style={{ color: 'var(--text-primary)' }}
+                      >
+                        {item.value}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </header>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-10">
         {/* 01 · Valor Inmediato — Open Typographic Strip (Zero Cards) */}
         <section
           className="traj-value-strip py-14 sm:py-16"

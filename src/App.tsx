@@ -303,6 +303,7 @@ export default function App() {
               <WebsLanding
                 key={`webs-${lang}`}
                 lang={lang}
+                theme={theme}
                 data={internalCopy.websPage}
                 formCopy={copy.contact}
                 reducedMotion={reducedMotion}
@@ -315,6 +316,7 @@ export default function App() {
             element={
               <CaseStudyPage
                 key="docpath"
+                theme={theme}
                 data={internalCopy.docpath}
                 reducedMotion={reducedMotion}
                 onNavigateRoute={handleNavigateRoute}
@@ -326,6 +328,7 @@ export default function App() {
             element={
               <CaseStudyPage
                 key="zrsoc"
+                theme={theme}
                 data={internalCopy.zrsoc}
                 reducedMotion={reducedMotion}
                 onNavigateRoute={handleNavigateRoute}
@@ -337,6 +340,8 @@ export default function App() {
             element={
               <TrajectoryPage
                 key="trayectoria"
+                lang={lang}
+                theme={theme}
                 data={internalCopy.trajectoryPage}
                 reducedMotion={reducedMotion}
                 onNavigateRoute={handleNavigateRoute}

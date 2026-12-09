@@ -32,15 +32,17 @@ import {
   Wifi,
   X,
 } from 'lucide-react';
-import { CONTACT_INFO, type Lang, type PortfolioCopy } from '../data/portfolioData';
+import { CONTACT_INFO, type Lang, type PortfolioCopy, type Theme } from '../data/portfolioData';
 import type { AppRoute, WebsPageCopy } from '../data/internalPagesData';
 import { submitWeb3Form } from '../utils/submitWeb3Form';
 import { FirstLayerRgpd, PrivacyCheckbox } from '../components/PrivacyNoticeBox';
+import { InternalHeroBackdrop } from '../components/InternalHeroBackdrop';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface WebsLandingProps {
   lang: Lang;
+  theme: Theme;
   data: WebsPageCopy;
   formCopy: PortfolioCopy['contact'];
   reducedMotion: boolean;
@@ -182,13 +184,36 @@ const MICRO_UI_COPY: Record<
   },
 };
 
+const HERO_BADGE_COPY: Record<
+  Lang,
+  {
+    h1Lead: string;
+    h1Accent: string;
+  }
+> = {
+  es: {
+    h1Lead: 'Si tu web está mal hecha, ',
+    h1Accent: 'se van a tu competencia.',
+  },
+  en: {
+    h1Lead: 'If your website is poorly built, ',
+    h1Accent: 'they leave for your competitor.',
+  },
+  ca: {
+    h1Lead: 'Si la teua web està mal feta, ',
+    h1Accent: 'se’n van a la teua competència.',
+  },
+};
+
 export function WebsLanding({
   lang,
+  theme,
   data,
   formCopy,
   reducedMotion,
   onNavigateRoute,
 }: WebsLandingProps) {
+  const heroBadge = HERO_BADGE_COPY[lang];
   const pageRef = useRef<HTMLElement | null>(null);
   const scrollProgressRef = useRef<HTMLDivElement | null>(null);
   const heroStageRef = useRef<HTMLDivElement | null>(null);
@@ -754,8 +779,10 @@ export function WebsLanding({
         .replace(/[^a-z0-9]+/g, '') || 'tunegocio'}.es`
     : browserShowcase.domain;
 
+  const isDarkTheme = theme === 'dark';
+
   return (
-    <article ref={pageRef} className="pt-28 pb-24 sm:pt-32 sm:pb-28 relative">
+    <article ref={pageRef} className="pb-24 sm:pb-28 relative">
       {/* ScrollTrigger Reading Progress Indicator */}
       <div
         aria-hidden="true"
@@ -771,143 +798,138 @@ export function WebsLanding({
         />
       </div>
 
-      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-10">
-        {/* Top Back Button */}
-        <div className="webs-hero-stagger mb-10 flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={() => onNavigateRoute('/')}
-            className="group depth-subsurface inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            <ArrowLeft
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
-              aria-hidden="true"
-            />
-            <span>{data.backHome}</span>
-          </button>
-        </div>
+      {/* HERO UNIFICADO DE SECCIÓN INTERNA (/webs) */}
+      <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 lg:min-h-[78svh] flex flex-col justify-center">
+        <InternalHeroBackdrop theme={theme} reducedMotion={reducedMotion} />
 
-        {/* SECCIÓN HERO ASIMÉTRICA 6 + 6 CON MOCKUP DUAL FLOTANTE 3D */}
-        <header className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center pb-16 sm:pb-24">
-          {/* Columna Izquierda */}
-          <div className="lg:col-span-6">
-            <p
-              className="webs-hero-stagger inline-flex items-center gap-2 font-mono-tech text-xs font-medium tracking-[0.14em] mb-4"
-              style={{ color: 'var(--accent-secondary)' }}
-            >
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFEC66] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FFEC66]" />
-              </span>
-              <span>{data.eyebrow}</span>
-            </p>
-
-            <h1
-              className="webs-hero-stagger display-headline text-3xl sm:text-5xl lg:text-[3.45rem] font-extrabold mb-6 max-w-[16ch]"
+        <div className="relative z-10 mx-auto w-full max-w-[1260px] px-4 sm:px-6 lg:px-10">
+          {/* Barra superior de regreso unificada */}
+          <div className="webs-hero-stagger mb-8 sm:mb-10 flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={() => onNavigateRoute('/')}
+              className={`group depth-subsurface inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+                isDarkTheme ? 'border-white/10' : 'border-black/10'
+              }`}
               style={{ color: 'var(--text-primary)' }}
             >
-              {data.h1}
-            </h1>
-
-            <p
-              className="webs-hero-stagger text-base sm:text-lg leading-relaxed mb-8 max-w-[54ch]"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              {data.subtitle}
-            </p>
-
-            <div className="webs-hero-stagger flex flex-wrap items-center gap-3 mb-7">
-              <a
-                href={directWhatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative overflow-hidden inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-                style={{
-                  backgroundColor: 'var(--accent)',
-                  color: 'var(--accent-contrast)',
-                }}
-              >
-                <MessageCircle
-                  className="h-4 w-4 transition-transform duration-200 group-hover:scale-110"
-                  aria-hidden="true"
-                />
-                <span>{data.heroWhatsappCta}</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={scrollToForm}
-                className="group depth-subsurface inline-flex items-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                <span>{data.heroFormCta}</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </button>
-            </div>
-
-            <div
-              className="webs-hero-stagger flex flex-wrap items-center gap-x-3 gap-y-2 pt-5 font-mono-tech text-xs"
-              style={{
-                borderTop: '1px solid var(--border-hairline)',
-                color: 'var(--text-muted)',
-              }}
-            >
-              {data.heroHighlights.map((item, idx) => (
-                <span key={item} className="inline-flex items-center gap-3">
-                  <span style={{ color: 'var(--text-primary)' }}>{item}</span>
-                  {idx < data.heroHighlights.length - 1 && (
-                    <span style={{ color: 'var(--accent-secondary)' }} aria-hidden="true">
-                      ·
-                    </span>
-                  )}
-                </span>
-              ))}
-            </div>
+              <ArrowLeft
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
+              <span>{data.backHome}</span>
+            </button>
           </div>
 
-          {/* Columna Derecha: Escenario 3D Interactivo + Personalizador en Vivo + Satélites Flotantes */}
-          <div className="webs-hero-stagger lg:col-span-6 tilt-stage relative">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 rounded-[36px] opacity-25 blur-3xl"
-              style={{
-                background:
-                  'radial-gradient(circle at 65% 35%, var(--accent), transparent 65%)',
-              }}
-            />
-
-            <div ref={heroStageRef} className="tilt-card relative rounded-[24px] overflow-visible">
-              {/* Satélite Flotante Superior Derecho */}
-              <div
-                className="webs-float-slow hidden sm:flex items-center gap-2 rounded-xl px-3.5 py-2 shadow-xl absolute -top-4 -right-3 z-20"
-                style={{
-                  backgroundColor: '#FFEC66',
-                  color: '#212121',
-                  boxShadow: '0 14px 30px -10px rgba(0, 0, 0, 0.55)',
-                }}
+          <header className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Columna Izquierda (Jerarquía escalonada) */}
+            <div className="lg:col-span-6">
+              <p
+                className="webs-hero-stagger inline-flex items-center gap-2 font-mono-tech text-xs font-medium tracking-[0.14em] mb-5"
+                style={{ color: isDarkTheme ? '#FFEC66' : '#663785' }}
               >
-                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span className="font-mono-tech text-[10px] font-bold tracking-wide">
-                  {uiCopy.floatingPhoneBadge}
+                <span
+                  className="inline-block h-2 w-2 rounded-full shrink-0"
+                  style={{ backgroundColor: isDarkTheme ? '#FFEC66' : '#663785' }}
+                  aria-hidden="true"
+                />
+                <span>{data.eyebrow}</span>
+              </p>
+
+              <h1
+                className="webs-hero-stagger display-headline text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] font-extrabold mb-6 max-w-[16ch]"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {heroBadge.h1Lead}
+                <span style={{ color: isDarkTheme ? '#FFEC66' : '#663785' }}>
+                  {heroBadge.h1Accent}
                 </span>
-              </div>
+              </h1>
 
-              {/* Ventana Principal del Navegador */}
-              <div
-                className="rounded-[24px] overflow-hidden relative z-10"
-                style={{
-                  backgroundColor: '#191720',
-                  boxShadow:
-                    '0 32px 72px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                }}
+              <p
+                className="webs-hero-stagger text-base sm:text-lg leading-relaxed mb-8 max-w-xl"
+                style={{ color: 'var(--text-secondary)' }}
               >
-                {/* Barra Superior del Navegador */}
-                <div className="px-4 pt-3.5 pb-3 border-b border-white/10 bg-[#14121A] space-y-3">
+                {data.subtitle}
+              </p>
+
+              <div className="webs-hero-stagger flex flex-wrap items-center gap-3">
+                <a
+                  href={directWhatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative overflow-hidden inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+                  style={{
+                    backgroundColor: 'var(--accent)',
+                    color: 'var(--accent-contrast)',
+                  }}
+                >
+                  <MessageCircle
+                    className="h-4 w-4 transition-transform duration-200 group-hover:scale-110"
+                    aria-hidden="true"
+                  />
+                  <span>{data.heroWhatsappCta}</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={scrollToForm}
+                  className={`group depth-subsurface inline-flex items-center gap-2 rounded-xl border px-5 py-3.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+                    isDarkTheme ? 'border-white/10' : 'border-black/10'
+                  }`}
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  <span>{data.heroFormCta}</span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+            </div>
+
+            {/* Columna Derecha: Marco elevado con profundidad + Navegador interactivo */}
+            <div className="webs-hero-stagger lg:col-span-6 tilt-stage relative">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-5 rounded-[36px] blur-3xl"
+                style={{
+                  opacity: isDarkTheme ? 0.34 : 0.18,
+                  background:
+                    'radial-gradient(circle at 60% 40%, #8652A8 0%, #663785 45%, transparent 72%)',
+                }}
+              />
+
+              <div ref={heroStageRef} className="tilt-card relative overflow-visible">
+                {/* Satélite Flotante Superior Derecho */}
+                <div
+                  className="webs-float-slow hidden sm:flex items-center gap-2 rounded-xl px-3.5 py-2 shadow-xl absolute -top-4 -right-3 z-20"
+                  style={{
+                    backgroundColor: '#FFEC66',
+                    color: '#212121',
+                    boxShadow: '0 14px 30px -10px rgba(0, 0, 0, 0.55)',
+                  }}
+                >
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span className="font-mono-tech text-[10px] font-bold tracking-wide">
+                    {uiCopy.floatingPhoneBadge}
+                  </span>
+                </div>
+
+                {/* Marco elevado del navegador interactivo */}
+                <div
+                  className={`rounded-2xl overflow-hidden relative z-10 border ${
+                    isDarkTheme ? 'border-white/10' : 'border-black/10'
+                  }`}
+                  style={{
+                    backgroundColor: '#191722',
+                    boxShadow: isDarkTheme
+                      ? '0 36px 80px -18px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255,255,255,0.04)'
+                      : '0 34px 74px -18px rgba(56, 31, 78, 0.28), 0 12px 28px -10px rgba(33, 33, 33, 0.12)',
+                  }}
+                >
+                  {/* Barra Superior del Navegador */}
+                  <div className="px-4 pt-3.5 pb-3 border-b border-white/10 bg-[#14121C] space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
@@ -1023,8 +1045,8 @@ export function WebsLanding({
                   </div>
                 </div>
 
-                {/* Viewport Interior del Navegador */}
-                <div className="p-4 sm:p-5 bg-[#201E28] min-h-[385px] flex flex-col justify-center">
+                  {/* Viewport Interior del Navegador */}
+                  <div className="p-4 sm:p-5 bg-[#23202D] min-h-[385px] flex flex-col justify-center">
                   <div
                     ref={browserBodyRef}
                     className={`mx-auto transition-all duration-300 ${
@@ -1163,8 +1185,8 @@ export function WebsLanding({
                   </div>
                 </div>
 
-                <div className="px-4 py-3 border-t border-white/10 bg-[#14121A]">
-                  <p className="font-mono-tech text-[11px] text-white/70 text-center">
+                <div className="px-4 py-3 border-t border-white/10 bg-[#14121C]">
+                  <p className="font-mono-tech text-[11px] text-white/75 text-center">
                     {browserShowcase.footerHint}
                   </p>
                 </div>
@@ -1191,7 +1213,10 @@ export function WebsLanding({
             </div>
           </div>
         </header>
+      </div>
+    </section>
 
+      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-10">
         {/* SECCIÓN 01 · PARALLAX STORYTELLING CON MINI-ESPECÍMENES ANIMADOS POR CARD */}
         <section
           ref={costSectionRef}

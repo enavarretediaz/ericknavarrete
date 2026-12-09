@@ -335,19 +335,19 @@ export interface InternalPagesLanguageCopy {
 
 export const HOME_SEO: Record<'es' | 'en' | 'ca', RouteSeoMeta> = {
   es: {
-    title: 'Erick Navarrete | Diseñador Web y Gráfico en Oliva y Gandía · UI/UX',
+    title: 'Erick Navarrete | Diseñador Web y UI/UX en Oliva y Gandía',
     description:
-      'Erick Navarrete: diseñador web, diseñador gráfico y UX/UI con +10 años de experiencia. Webs a medida y marca para negocios en Oliva, Gandía, La Safor y Valencia.',
+      'Erick Navarrete: diseñador web, gráfico y UX/UI con +10 años de experiencia. Webs a medida y sistemas visuales en Oliva, Gandía, Valencia y remoto.',
   },
   en: {
-    title: 'Erick Navarrete | Web & Graphic Designer in Oliva & Gandia · UI/UX',
+    title: 'Erick Navarrete | Web & UI/UX Designer in Oliva & Gandia',
     description:
-      'Erick Navarrete: web, graphic, and UI/UX designer with +10 years of experience. Custom websites and brand systems for businesses in Oliva, Gandia, Valencia, and remote.',
+      'Erick Navarrete: web, graphic, and UI/UX designer with +10 years experience. Custom websites and visual systems in Oliva, Gandia, Valencia, and remote.',
   },
   ca: {
-    title: 'Erick Navarrete | Dissenyador Web i Gràfic a Oliva i Gandia · UI/UX',
+    title: 'Erick Navarrete | Dissenyador Web i UI/UX a Oliva i Gandia',
     description:
-      'Erick Navarrete: dissenyador web, dissenyador gràfic i UX/UI amb +10 anys d’experiència. Webs a mida i marca per a negocis a Oliva, Gandia, La Safor i València.',
+      'Erick Navarrete: dissenyador web, gràfic i UX/UI amb +10 anys d’experiència. Webs a mida i sistemes visuals a Oliva, Gandia, València i remot.',
   },
 };
 
@@ -369,18 +369,18 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       privacyPolicy: 'Política de Privacidad',
     },
     homeLinks: {
-      viewCaseDocpath: 'Ver caso completo: DocPath',
-      viewCaseZrsoc: 'Ver caso completo: ZRSOC',
-      viewFullTrajectory: 'Ver mi trayectoria completa',
+      viewCaseDocpath: 'Ver caso DocPath',
+      viewCaseZrsoc: 'Ver caso ZRSOC',
+      viewFullTrajectory: 'Ver trayectoria completa',
     },
     docpath: {
       slug: '/caso-docpath',
       seo: {
-        title: 'Caso DocPath | Rediseño UI/UX de Suite SaaS B2B y Materiales Comerciales',
+        title: 'Caso DocPath | Rediseño UI/UX de Suite SaaS B2B',
         description:
-          'Descubre cómo lideré el rediseño de la interfaz de la suite SaaS CCM/CLM de DocPath, la creación de su Design System en Figma y el soporte visual comercial en LATAM.',
+          'Rediseño de interfaz de la suite SaaS CCM/CLM de DocPath, Design System en Figma y soporte comercial en LATAM.',
       },
-      backHome: 'Volver a Inicio',
+      backHome: 'Volver al inicio',
       otherCaseLabel: 'Siguiente caso: ZRSOC',
       otherCaseRoute: '/caso-zrsoc',
       eyebrow: 'CASO DE ESTUDIO · SAAS B2B · +20 PAÍSES',
@@ -392,36 +392,36 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       ],
       h1: 'Rediseño UI/UX y Sistema Visual para Suite SaaS B2B',
       subtitle:
-        'Diseño de interfaz de usuario, construcción de Design System escalable en Figma y desarrollo de piezas de captación comercial para software empresarial presente en más de 20 países.',
+        'Interfaz de producto, Design System en Figma y piezas comerciales para software B2B activo en más de 20 países.',
       heroImage: '/assets/aistudio/01_DocPath_f2335acd.jpeg',
       heroImageAlt: 'Rediseño UI/UX y Design System modular para la suite SaaS DocPath',
       contextTitle: 'Contexto',
       contextText:
-        'DocPath es una compañía multinacional especializada en soluciones de software para la gestión de documentos empresariales (CCM/CLM), operando en más de 20 países y dando servicio a grandes instituciones bancarias, aseguradoras y corporaciones. Durante mi gestión como UX/UI Designer & Graphic Designer (Sept. 2024 – Nov. 2025), me integré para impulsar la modernización visual de sus productos digitales y la profesionalización de su presencia en canales de venta digital dentro del marco de su transición hacia un modelo SaaS.',
+        'DocPath desarrolla software empresarial de gestión documental (CCM/CLM) en +20 países para banca, seguros y grandes corporaciones. Entre sept. 2024 y nov. 2025 me sumé como UX/UI & Graphic Designer para modernizar sus interfaces y reforzar sus canales de venta en plena transición a SaaS.',
       challengeTitle: 'El Reto',
       challengeText:
-        'El software contaba con una arquitectura robusta y años de validación en el mercado, pero su interfaz visual necesitaba actualizarse a los estándares de las aplicaciones web modernas y la comunicación visual estaba fragmentada entre landings, folletos y presentaciones comerciales durante la expansión a nuevos mercados.',
+        'El software tenía una base técnica sólida, pero su interfaz estaba desactualizada y las piezas comerciales (landings, folletos y presentaciones) estaban dispersas durante la apertura de nuevos mercados.',
       whatIDidTitle: 'Qué Hice',
       whatIDidItems: [
         {
           index: '01',
           title: 'Rediseño UI y Sistema de Diseño en Figma',
           description:
-            'Lideré la reestructuración visual completa de la suite de aplicaciones web de DocPath; construí un Design System modular en Figma basado en componentes reutilizables, variantes complejas, estados interactivos y tokens de diseño (color, tipografía, espaciado); documenté el hand-off para desarrollo frontend.',
+            'Reestructuré la suite web con un Design System modular en Figma: componentes, variantes, estados interactivos, tokens y hand-off documentado para frontend.',
           tags: ['Figma', 'Design Tokens', 'Component Variants', 'Hand-off Frontend'],
         },
         {
           index: '02',
           title: 'Ecosistema de Ventas y Materiales Comerciales',
           description:
-            'Diseñé e implementé landing pages orientadas a la conversión de leads B2B, one-pagers, brochures técnicos, infografías y presentaciones ejecutivas, además de plantillas escalables en HubSpot (tras capacitación oficial de 5 semanas impartida por el equipo de HubSpot en 2025).',
+            'Diseñé landings B2B, one-pagers, brochures técnicos, infografías, decks ejecutivos y plantillas en HubSpot tras completar su formación oficial de 5 semanas en 2025.',
           tags: ['Landing Pages B2B', 'HubSpot Templates', 'One-pagers & Brochures'],
         },
         {
           index: '03',
           title: 'Producción Visual con IA',
           description:
-            'Integré herramientas de IA generativa (Gemini, Leonardo AI) junto con Envato Pro para agilizar activos visuales y material publicitario manteniendo coherencia visual y calidad corporativa.',
+            'Integré Gemini y Leonardo AI junto con Envato Pro para agilizar recursos visuales y campañas manteniendo coherencia corporativa.',
           tags: ['Gemini', 'Leonardo AI', 'Envato Pro'],
         },
       ],
@@ -430,42 +430,38 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         {
           label: 'Desarrollo Frontend',
           value: 'Iteración ágil',
-          detail:
-            'Reducción drástica en tiempos de iteración gráfica gracias al Design System documentado en Figma.',
+          detail: 'Menos tiempo entre diseño y código gracias al sistema documentado en Figma.',
         },
         {
           label: 'Escalabilidad UI',
           value: 'Suite homogénea',
-          detail:
-            'Consistencia visual homogénea entre módulos de la suite SaaS durante su transición digital.',
+          detail: 'Criterio visual unificado entre todos los módulos de la suite SaaS.',
         },
         {
           label: 'Conversión Comercial',
           value: '5 contratos LATAM',
           detail:
-            'Acompañamiento gráfico en el cierre de 5 contratos con grandes empresas en LATAM (Brasil, Chile, Argentina, Colombia y México) en menos de un año.',
+            'Soporte gráfico en el cierre de 5 contratos corporativos en Brasil, Chile, Argentina, Colombia y México.',
         },
         {
           label: 'Captación de Leads',
           value: 'Flujo HubSpot',
-          detail:
-            'Flujo constante de prospectos cualificados mediante nuevas plantillas web y emails optimizados en HubSpot.',
+          detail: 'Captación continua mediante plantillas web y emails optimizados en HubSpot.',
         },
       ],
       ctaTitle: '¿Tu producto SaaS necesita una interfaz clara y escalable?',
-      ctaSubtitle:
-        'Diseños que conectan la complejidad técnica con la claridad visual que necesitan tus clientes.',
+      ctaSubtitle: 'Diseño claro para traducir producto complejo en valor visible.',
       ctaPrimary: 'Trabajemos en tu proyecto',
-      ctaSecondary: 'Ver mi trayectoria completa',
+      ctaSecondary: 'Ver trayectoria completa',
     },
     zrsoc: {
       slug: '/caso-zrsoc',
       seo: {
         title: 'Caso ZRSOC | Web Design System, UI/UX e Identidad Digital',
         description:
-          'Arquitectura de diseño web y desarrollo de un Web Design System en Figma basado en Atomic Design para Zulma Reyo School of Consciousness.',
+          'Web Design System en Figma con Atomic Design e identidad digital para Zulma Reyo School of Consciousness.',
       },
-      backHome: 'Volver a Inicio',
+      backHome: 'Volver al inicio',
       otherCaseLabel: 'Caso anterior: DocPath',
       otherCaseRoute: '/caso-docpath',
       eyebrow: 'CASO DE ESTUDIO · WEB DESIGN SYSTEM · ATOMIC DESIGN',
@@ -477,36 +473,36 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       ],
       h1: 'Web Design System e Identidad Digital para ZRSOC',
       subtitle:
-        'Estructuración visual escalable, diseño UI/UX de plataforma web y producción de activos gráficos de alta consistencia para una institución educativa internacional.',
+        'Sistema visual escalable en Figma, UI/UX web y piezas gráficas consistentes para una institución educativa internacional.',
       heroImage: '/assets/aistudio/02_ZRSOC_31dca381.jpeg',
       heroImageAlt: 'Web Design System en Figma bajo Atomic Design e identidad digital para ZRSOC',
       contextTitle: 'Contexto',
       contextText:
-        'Zulma Reyo School of Consciousness (Alquimia Interior) es una institución internacional dedicada a la enseñanza y divulgación de programas de desarrollo personal y conocimiento intuitivo avanzado. Desde noviembre de 2025 hasta la actualidad, trabajo como Graphic Designer & UX/UI Designer, liderando la definición gráfica, el sistema web y la coherencia visual de la institución en sus distintas plataformas digitales.',
+        'Zulma Reyo School of Consciousness (Alquimia Interior) imparte programas internacionales de desarrollo personal. Desde noviembre de 2025 lidero como Graphic & UX/UI Designer su sistema web y la coherencia gráfica de sus plataformas.',
       challengeTitle: 'El Reto',
       challengeText:
-        'La escuela manejaba un volumen creciente de contenido formativo, eventos y publicaciones digitales sin una estructura de diseño unificada que permitiera publicar nuevas páginas web, carteles y recursos digitales con rapidez sin perder sofisticación estética ni autonomía del equipo de contenidos.',
+        'El volumen de cursos, eventos y publicaciones crecía rápido sin un sistema unificado que permitiera lanzar páginas y piezas con agilidad sin perder consistencia visual.',
       whatIDidTitle: 'Qué Hice',
       whatIDidItems: [
         {
           index: '01',
           title: 'Web Design System en Figma (Atomic Design)',
           description:
-            'Diseñé desde cero el Web Design System aplicando Atomic Design; definí foundations (tipografías jerárquicas, paletas cromáticas armónicas, escalas de espaciado y grids adaptativos para escritorio y móvil); creé la biblioteca de componentes reutilizables desde átomos (botones, inputs, iconos) y moléculas (tarjetas de curso, testimonios) hasta organismos complejos (secciones hero, tablas de programas, footers).',
+            'Creé desde cero el sistema web en Figma con Atomic Design: foundations (tipografía, color, espaciado, grids) y librería escalable de átomos, moléculas y organismos.',
           tags: ['Atomic Design', 'Foundations', 'Átomos · Moléculas · Organismos'],
         },
         {
           index: '02',
           title: 'Dirección Visual Digital e Interfaz Web',
           description:
-            'Establecí pautas formales para la maquetación de nuevas secciones de la web institucional y unifiqué el estilo visual entre interfaz web y materiales complementarios (dossiers en PDF, portadas de módulos formativos y presentaciones).',
+            'Definí pautas de maquetación para nuevas secciones web y alineé el lenguaje visual en dossiers PDF, portadas de módulos y presentaciones.',
           tags: ['Maquetación Web', 'Dossiers PDF', 'Presentaciones'],
         },
         {
           index: '03',
           title: 'Optimización de Contenidos y Gráficos con IA',
           description:
-            'Implementé un flujo optimizado para redes sociales y YouTube con plantillas y miniaturas (thumbnails), integrando IA generativa (ChatGPT, Gemini, Canva AI, Adobe Firefly) manteniendo la identidad de marca.',
+            'Monté un flujo ágil para redes y miniaturas de YouTube apoyado en ChatGPT, Gemini, Canva AI y Adobe Firefly.',
           tags: ['YouTube Thumbnails', 'ChatGPT & Gemini', 'Adobe Firefly'],
         },
       ],
@@ -515,83 +511,77 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         {
           label: 'Infraestructura Web',
           value: 'Escalable',
-          detail:
-            'Infraestructura escalable para crear nuevas páginas y landings formativas en menos tiempo.',
+          detail: 'Base modular para publicar nuevas páginas y landings en mucho menos tiempo.',
         },
         {
           label: 'Consistencia Global',
           value: 'Multi-plataforma',
-          detail:
-            'Coherencia de marca entre web oficial, materiales de estudio y canales externos.',
+          detail: 'Identidad coherente entre web oficial, materiales de estudio y canales externos.',
         },
         {
           label: 'Velocidad de Lanzamiento',
           value: 'Producción ágil',
-          detail:
-            'Producción agilizada ante lanzamientos de cursos o eventos globales.',
+          detail: 'Ritmo constante para lanzamientos de cursos y eventos globales.',
         },
       ],
-      ctaTitle: '¿Buscando elevar la presencia digital e interfaz de tu marca?',
-      ctaSubtitle:
-        'Construyo sistemas visuales que garantizan coherencia, elegancia y velocidad de trabajo.',
+      ctaTitle: '¿Quieres ordenar la presencia digital de tu marca?',
+      ctaSubtitle: 'Construyo sistemas visuales que dan coherencia y velocidad de trabajo.',
       ctaPrimary: 'Iniciar una conversación',
-      ctaSecondary: 'Explorar mi perfil profesional',
+      ctaSecondary: 'Ver trayectoria completa',
     },
     trajectoryPage: {
       seo: {
         title: 'Trayectoria Profesional | Erick Navarrete — Visual & UI Designer',
         description:
-          'Perfil profesional, historia laboral y stack técnico de Erick Navarrete (+10 años de experiencia). Diseñador UI/UX y Gráfico disponible para equipos y proyectos.',
+          'Experiencia profesional, etapas y stack de Erick Navarrete (+10 años). Diseñador UI/UX y Gráfico disponible para equipos y proyectos.',
       },
-      backHome: 'Volver a Inicio',
-      eyebrow: 'PERFIL PROFESIONAL · +10 AÑOS DE EXPERIENCIA',
-      h1: 'Trayectoria & Perfil Profesional',
+      backHome: 'Volver al inicio',
+      eyebrow: 'TRAYECTORIA Y CRITERIO · ESPAÑA',
+      h1: 'Trayectoria y Perfil',
       subtitle:
-        'Erick Navarrete — Graphic, Visual & UI Designer. +10 años transformando complejidad visual en interfaces claras, marcas sólidas y sistemas de diseño escalables.',
+        'Erick Navarrete — Graphic, Visual & UI Designer. +10 años ordenando interfaces claras, marcas y sistemas de diseño escalables.',
       availabilityTitle: 'Disponibilidad y Perfil',
       availabilityItems: [
         {
-          label: 'Ubicación y disponibilidad',
-          value: 'Residencia en España (Oliva / Gandía / Valencia / Palma de Mallorca).',
+          label: 'Ubicación',
+          value: 'España (Oliva, Gandía, Valencia y Palma de Mallorca).',
         },
         {
           label: 'Modalidad',
-          value:
-            'Remoto, Híbrido o Presencial. Abierto a movilidad y reubicación por proyecto o posición.',
+          value: 'Remoto, híbrido o presencial. Abierto a movilidad.',
         },
         {
           label: 'Colaboración',
-          value:
-            'Incorporación a equipos de producto, departamentos de diseño o agencias digitales, y también disponible para proyectos independientes seleccionados.',
+          value: 'Equipos de producto, diseño o agencias, y proyectos independientes.',
         },
       ],
-      valueTitle: 'Lo Que Aporto a Tu Equipo Desde El Día 1',
+      valueTitle: 'Lo Que Aporto Desde El Día 1',
       valueItems: [
         {
           index: '01',
-          title: 'Criterio Visual y Autonomía',
+          title: 'Criterio y Autonomía',
           description:
-            '+10 años resolviendo comunicación gráfica y diseño de interfaz con decisiones fundamentadas sin supervisión constante.',
+            '+10 años resolviendo marca e interfaz con decisiones claras y sin supervisión constante.',
         },
         {
           index: '02',
-          title: 'Sistemas Escalables en Figma',
+          title: 'Sistemas en Figma',
           description:
-            'Bibliotecas de componentes ordenadas, accesibles y documentadas con Atomic Design y Design Tokens para acelerar el trabajo con diseño y desarrollo.',
+            'Componentes ordenados con Atomic Design y tokens listos para diseño y desarrollo.',
         },
         {
           index: '03',
-          title: 'Comunicación Fluida Cross-Team',
+          title: 'Trabajo Cross-Team',
           description:
-            'Experiencia directa con desarrolladores frontend/backend, marketing, copywriters y product owners. Cero fricción entre diseño y producción.',
+            'Coordinación diaria con desarrollo, marketing, copy y producto sin fricciones.',
         },
         {
           index: '04',
           title: 'Idiomas',
-          description: 'Español nativo + Inglés B2 para entornos internacionales.',
+          description: 'Español nativo · Inglés B2 para entornos internacionales.',
         },
       ],
-      experienceTitle: 'Experiencia Profesional Completa',
+      experienceTitle: 'Experiencia por Etapas',
       experienceItems: [
         {
           index: '01',
@@ -600,8 +590,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: 'Nov. 2025 – Actualidad',
           location: 'España · Remoto',
           summary:
-            'Diseño de Web Design System en Figma bajo Atomic Design, pautas de maquetación web y comunicación institucional, y piezas/miniaturas para redes y YouTube con ChatGPT, Gemini, Canva AI y Firefly.',
-          highlights: ['Web Design System (Atomic Design)', 'Dirección Visual Web', 'YouTube & IA'],
+            'Enfoque: Web Design System en Figma (Atomic Design) y dirección visual institucional. · Aporte: Maquetación web, dossiers PDF y piezas para redes/YouTube con ChatGPT, Gemini, Canva AI y Firefly.',
+          highlights: ['Web Design System', 'Dirección Visual Web', 'YouTube & IA'],
           caseLink: {
             label: 'Ver caso ZRSOC',
             route: '/caso-zrsoc',
@@ -614,12 +604,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: 'Sept. 2024 – Nov. 2025',
           location: 'España',
           summary:
-            'Liderazgo del rediseño UI/UX de suite CCM/CLM en transición SaaS, Design System en Figma, landings/one-pagers/brochures para expansión en LATAM (acompañando el cierre de 5 contratos con grandes corporaciones) y plantillas de email en HubSpot (capacitación oficial de 5 semanas en 2025).',
-          highlights: [
-            'Rediseño Suite CCM/CLM',
-            '5 contratos en LATAM',
-            'HubSpot Certified Training 2025',
-          ],
+            'Enfoque: Rediseño UI/UX de suite CCM/CLM y Design System en Figma. · Aporte: Landings, brochures y plantillas HubSpot (formación oficial 2025), acompañando el cierre de 5 contratos en LATAM.',
+          highlights: ['Suite CCM/CLM', '5 contratos LATAM', 'HubSpot 2025'],
           caseLink: {
             label: 'Ver caso DocPath',
             route: '/caso-docpath',
@@ -632,8 +618,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: 'Nov. 2023 – Sept. 2024',
           location: 'España',
           summary:
-            'Webs y landing pages en WordPress y Elementor Pro, identidades de marca, manuales gráficos y piezas para redes y performance marketing.',
-          highlights: ['WordPress & Elementor Pro', 'Identidades de Marca', 'Performance Marketing'],
+            'Enfoque: Diseño web en WordPress y Elementor Pro e identidad visual. · Aporte: Landings, manuales de marca y piezas para campañas de performance marketing.',
+          highlights: ['WordPress & Elementor Pro', 'Identidades de Marca', 'Performance'],
         },
         {
           index: '04',
@@ -642,8 +628,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: '2022 – 2023',
           location: 'Argentina, México y Chile · Remoto',
           summary:
-            'Miembro fundador (equity) en equipo multidisciplinar de 10 personas; diseño UI de plataforma digital, arquitectura de marca y pitch deck para inversores y socios.',
-          highlights: ['Equity Founding Team', 'UI de Plataforma Digital', 'Pitch Deck Inversores'],
+            'Enfoque: Diseño UI de plataforma digital y arquitectura de marca (equipo fundador con equity). · Aporte: Producto trabajado en equipo de 10 personas y pitch deck para inversores.',
+          highlights: ['Equity Founding Team', 'UI Plataforma', 'Pitch Deck'],
         },
         {
           index: '05',
@@ -652,8 +638,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: '2018 – 2022',
           location: 'Argentina',
           summary:
-            'Campañas gráficas impresas y digitales, identidades visuales, logotipos y gestión integral de proyectos desde concepto hasta entrega final.',
-          highlights: ['Campañas 360°', 'Logotipos e Identidad', 'Gestión Integral'],
+            'Enfoque: Campañas impresas y digitales, branding y logotipos. · Aporte: Dirección y entrega integral de piezas desde el concepto hasta producción final.',
+          highlights: ['Campañas 360°', 'Identidad Visual', 'Entrega Integral'],
         },
         {
           index: '06',
@@ -662,7 +648,7 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: '2014 – 2021',
           location: 'Argentina',
           summary:
-            'Comunicación visual de 7 programas educativos provinciales y nacionales, materiales pedagógicos, institucionales, editoriales y campañas públicas en coordinación con equipos multidisciplinares.',
+            'Enfoque: Comunicación visual para 7 programas educativos provinciales y nacionales. · Aporte: Diseño editorial, material pedagógico y campañas públicas en equipo multidisciplinar.',
           highlights: ['7 Programas Educativos', 'Diseño Editorial', 'Campañas Públicas'],
         },
       ],
@@ -699,23 +685,22 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         {
           title: 'Tecnicatura Superior en Diseño Gráfico',
           institution: 'Instituto Superior Manuel Belgrano, Mendoza',
-          detail: 'Base académica sólida en comunicación visual, tipografía y diseño editorial.',
+          detail: 'Base en comunicación visual, tipografía y diseño editorial.',
         },
         {
           title: 'Capacitación oficial HubSpot Email Marketing & Templates',
           institution: 'Equipo oficial de HubSpot · 5 semanas (2025)',
-          detail: 'Implementación escalable de plantillas, módulos editables y flujos de captación.',
+          detail: 'Plantillas modulares y flujos de captación en HubSpot.',
         },
         {
           title: 'Formación continua en UI/UX, Design Systems, Frontend Básico y Product Design',
           institution: 'Platzi',
-          detail: 'Actualización constante en sistemas de diseño, producto digital y bases web.',
+          detail: 'Actualización continua en sistemas de diseño y producto digital.',
         },
       ],
-      ctaTitle: '¿Crees que mi perfil encaja con lo que tu equipo necesita?',
-      ctaSubtitle:
-        'Estoy listo para aportar criterio visual, velocidad de ejecución y diseño escalable a tu empresa o proyecto.',
-      ctaDownloadCv: 'Descargar CV Completo en PDF',
+      ctaTitle: '¿Mi perfil encaja con lo que tu equipo necesita?',
+      ctaSubtitle: 'Listo para sumar criterio visual, ritmo y sistemas claros a tu proyecto.',
+      ctaDownloadCv: 'Descargar CV en PDF',
       ctaEmail: 'Contactar por Email',
       ctaLinkedin: 'LinkedIn',
       ctaFormLink: 'Ir al formulario rápido',
@@ -735,16 +720,16 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       seo: {
         title: 'Diseño Web para Negocios en España | Erick Navarrete',
         description:
-          'Diseño webs limpias, rápidas y a medida para negocios en España para que entiendan qué haces en segundos y te contacten sin dudar.',
+          'Webs limpias, rápidas y a medida para que entiendan qué haces en segundos y te contacten sin dudar.',
       },
-      backHome: 'Volver al portfolio',
+      backHome: 'Volver al inicio',
       eyebrow: 'DISEÑO WEB PARA NEGOCIOS · ESPAÑA',
       h1: 'Si tu web está mal hecha, se van a tu competencia.',
       subtitle:
-        'Cuando alguien entra a evaluar tu negocio y encuentra confusión, lentitud o un diseño anticuado, cierra la pestaña y le escribe a otro. Diseño webs limpias, rápidas y pensadas para que entiendan qué haces en segundos y te contacten sin dudar.',
+        'Si alguien entra a tu negocio y encuentra lentitud o desorden, cierra la pestaña y escribe a otro. Diseño webs rápidas y claras para que entiendan qué haces en segundos.',
       heroWhatsappCta: 'Hablar por WhatsApp',
       heroFormCta: 'Pedir propuesta web',
-      heroHighlights: ['Diseño 100 % a medida', 'Rápida en móvil', 'Trato directo'],
+      heroHighlights: ['Diseño a medida', 'Rápida en móvil', 'Trato directo'],
       browserShowcase: {
         domain: 'tunegocio.es',
         tabLegacy: 'Web actual ❌',
@@ -752,7 +737,7 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         deviceDesktop: 'Desktop',
         deviceMobile: 'Móvil',
         footerHint:
-          'Haz clic arriba para comparar cómo ve tu cliente una web confusa frente a una web clara.',
+          'Haz clic arriba para comparar una web confusa frente a una web clara.',
         legacy: {
           brand: 'EMPRESA S.L.',
           navItems: [
@@ -766,9 +751,9 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
             'Contacto',
           ],
           headline: 'Bienvenidos a nuestra página oficial — Calidad y compromiso desde 2008',
-          body: 'Somos una organización multidisciplinar con amplia experiencia que ofrece todo tipo de soluciones integrales adaptadas a cada cliente, trabajando con dedicación, excelencia corporativa y mejora continua en múltiples sectores y especialidades desde hace años.',
+          body: 'Somos una organización multidisciplinar con amplia experiencia que ofrece todo tipo de soluciones integrales adaptadas a cada cliente, trabajando con dedicación, excelencia corporativa y mejora continua desde hace años.',
           buriedCta: 'Enviar consulta',
-          alertTag: '⚠ Tarda en cargar · No queda claro qué vendes · Sin botón claro en móvil',
+          alertTag: '⚠ Lenta · Oferta confusa · Sin CTA claro en móvil',
         },
         redesigned: {
           brand: 'Tu Negocio',
@@ -796,44 +781,38 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       },
       costEyebrow: '01 · EL COSTE DE UNA WEB DESCUIDADA',
       costTitle: 'No es solo estética: es dinero que se escapa cada semana',
-      costSubtitle:
-        'Cada punto de fricción en tu página reduce las probabilidades de que un cliente real te llame o te escriba.',
+      costSubtitle: 'Cada traba en tu página reduce las llamadas y consultas reales.',
       costBlocks: [
         {
           title: '01 · Pierdes confianza en 3 segundos',
           description:
-            'Antes de llamarte, el cliente te compara en Google con otros 3 negocios. Una web vieja o desordenada transmite abandono aunque tu servicio sea excelente.',
+            'El cliente te compara en Google con otros 3 negocios. Una web vieja o desordenada transmite abandono aunque trabajes bien.',
           scenarioTag: 'PRIMERA IMPRESIÓN',
-          scenarioDetail:
-            'El visitante decide si confía en tu marca antes de leer el segundo párrafo.',
+          scenarioDetail: 'Quien entra decide si confía en tu negocio antes de leer el segundo párrafo.',
         },
         {
           title: '02 · Pierdes visitas desde el móvil',
           description:
-            'Más del 70 % de tus clientes entran desde el teléfono. Si tienen que hacer zoom, esperar a que cargue o buscar dónde escribirte, se van.',
+            'Más del 70 % entra desde el teléfono. Si tienen que hacer zoom o buscar dónde escribirte, se van.',
           scenarioTag: 'EXPERIENCIA MÓVIL',
-          scenarioDetail:
-            'Un botón tapado o un menú roto en smartphone corta la consulta al instante.',
+          scenarioDetail: 'Un botón oculto o un menú roto en móvil frena la consulta al instante.',
         },
         {
           title: '03 · Pierdes consultas frente a quien comunica mejor',
           description:
-            'No siempre gana el mejor negocio, sino el que explica más claro qué hace, para quién y cuál es el siguiente paso.',
+            'No siempre gana el mejor servicio, sino el que explica más claro qué hace y cuál es el siguiente paso.',
           scenarioTag: 'CLARIDAD COMERCIAL',
-          scenarioDetail:
-            'Quien ordena mejor su propuesta convierte más visitas en presupuestos reales.',
+          scenarioDetail: 'Una propuesta ordenada convierte más visitas en presupuestos reales.',
         },
       ],
       processEyebrow: '02 · CÓMO LO RESOLVEMOS',
       processTitle: 'Una web clara, rápida y lista para captar clientes',
-      processSubtitle:
-        'Selecciona cada fase para ver cómo transformamos tu web paso a paso dentro del mockup interactivo.',
+      processSubtitle: 'Pulsa cada fase para ver cómo pasa tu web del desorden a captar clientes.',
       processSteps: [
         {
           tabLabel: '01 · Mensaje',
           title: '01 · Ordenamos tu mensaje y estructura',
-          description:
-            'Definimos qué ofreces, qué te diferencia y qué acción quieres que haga el visitante al entrar.',
+          description: 'Definimos qué ofreces, qué te diferencia y qué acción quieres que haga quien entra.',
           mockupHeader: 'FASE 01 · ARQUITECTURA DE MENSAJE',
           mockupUrl: 'tunegocio.es/estructura',
           mockupBadge: 'WIREFRAME CLARO',
@@ -841,29 +820,28 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
             {
               id: 'hook',
               label: 'Titular directo',
-              detail: 'Qué haces y qué problema resuelves en una sola frase legible arriba.',
+              detail: 'Qué haces y qué resuelves en una sola frase arriba.',
             },
             {
               id: 'proof',
               label: 'Diferencial real',
-              detail: 'Por qué elegirte frente a otras opciones sin palabras vacías.',
+              detail: 'Motivos concretos para elegirte sin relleno.',
             },
             {
               id: 'cta',
               label: 'Único objetivo',
-              detail: 'Un botón claro para pedir cita, presupuesto o hablar por WhatsApp.',
+              detail: 'Botón visible para pedir cita, presupuesto o WhatsApp.',
             },
           ],
           previewHeadline: 'Tu servicio explicado en 5 segundos, sin rodeos.',
-          previewSubcopy:
-            'Estructura ordenada para que el cliente sepa qué contrata antes de hacer scroll.',
+          previewSubcopy: 'Estructura clara para saber qué contratan antes de hacer scroll.',
           previewAction: 'Validar arquitectura',
         },
         {
           tabLabel: '02 · Diseño UI',
           title: '02 · Diseñamos a medida con criterio UI',
           description:
-            'Sin plantillas pesadas ni relleno: jerarquía visual limpia, tipografía legible y adaptación real a móvil y escritorio.',
+            'Jerarquía visual limpia, tipografía legible y adaptación real a móvil y escritorio.',
           mockupHeader: 'FASE 02 · SISTEMA VISUAL EN FIGMA',
           mockupUrl: 'tunegocio.es/diseno-ui',
           mockupBadge: 'UI A MEDIDA',
@@ -871,29 +849,27 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
             {
               id: 'type',
               label: 'Tipografía legible',
-              detail: 'Contraste AA/AAA y tamaños pensados para leer cómodo en móvil.',
+              detail: 'Contraste AA/AAA y tamaños cómodos en móvil.',
             },
             {
               id: 'grid',
               label: 'Jerarquía visual',
-              detail: 'Bloques respirados que guían la vista directamente hacia el contacto.',
+              detail: 'Bloques limpios que llevan la vista directo al contacto.',
             },
             {
               id: 'mobile',
               label: 'Responsive real',
-              detail: 'Adaptación exacta a pantallas pequeñas sin elementos cortados.',
+              detail: 'Ajuste exacto en pantallas pequeñas sin cortes.',
             },
           ],
-          previewHeadline: 'Imagen sólida que proyecta el nivel real de tu trabajo.',
-          previewSubcopy:
-            'Estética propia coherente con tu marca, limpia en escritorio y ágil en teléfono.',
+          previewHeadline: 'Imagen sólida a la altura real de tu trabajo.',
+          previewSubcopy: 'Estética coherente con tu marca, ágil en teléfono y ordenador.',
           previewAction: 'Revisar vista UI',
         },
         {
           tabLabel: '03 · Publicación',
           title: '03 · Publicamos con contacto directo y RGPD',
-          description:
-            'Botones listos a WhatsApp, email y formulario funcional, velocidad optimizada y base legal limpia.',
+          description: 'WhatsApp, email y formulario listos, carga rápida y base legal al día.',
           mockupHeader: 'FASE 03 · LANZAMIENTO Y CAPTACIÓN',
           mockupUrl: 'tunegocio.es/publicada',
           mockupBadge: 'LISTA PARA CONVERTIR',
@@ -901,22 +877,21 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
             {
               id: 'wa',
               label: 'WhatsApp & Email',
-              detail: 'Accesos en 1 clic con mensaje preparado para evitar consultas vacías.',
+              detail: 'Acceso en 1 clic con mensaje prellenado.',
             },
             {
               id: 'speed',
               label: 'Carga ligera',
-              detail: 'Sin scripts pesados ni banners molestos innecesarios.',
+              detail: 'Sin scripts pesados ni banners molestos.',
             },
             {
               id: 'rgpd',
               label: 'RGPD limpio',
-              detail: 'Textos legales claros y dominio registrado siempre a tu nombre.',
+              detail: 'Textos legales claros y dominio a tu nombre.',
             },
           ],
-          previewHeadline: 'Web rápida en marcha, tuya al 100 % y sin permanencias.',
-          previewSubcopy:
-            'Lista para recibir consultas desde el móvil o desde campañas desde el primer día.',
+          previewHeadline: 'Web rápida en marcha, 100 % tuya y sin permanencias.',
+          previewSubcopy: 'Lista para recibir consultas desde el primer día.',
           previewAction: 'Probar contacto directo',
         },
       ],
@@ -924,7 +899,7 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         eyebrow: '03 · BÚSQUEDA MÓVIL · DECISIÓN RÁPIDA',
         title: 'Tu cliente te busca en el móvil. Si el recorrido falla, se va con otro.',
         subtitle:
-          'Alrededor del 73 % de las búsquedas locales empiezan en el móvil, el 84 % consulta online antes de decidir a quién llamar o visitar y el 75 % elige en menos de 30 minutos.',
+          'El 73 % de las búsquedas locales empiezan en el móvil, el 84 % revisa online antes de llamar y el 75 % decide en menos de 30 minutos.',
         metrics: [
           { value: '73 %', label: 'búsquedas locales en móvil' },
           { value: '84 %', label: 'consulta online antes de ir' },
@@ -943,13 +918,12 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           snippet: 'Web verificada · Respuesta rápida y cita online.',
           actionBtn: 'Abrir web en el móvil',
           webBadge: 'MÓVIL OPTIMIZADO · CARGA RÁPIDA',
-          webHeadline: 'Atención profesional sin esperas en España',
-          webSubcopy: 'Explica qué haces en segundos y muestra tu botón de contacto arriba.',
+          webHeadline: 'Atención profesional sin esperas',
+          webSubcopy: 'Explica qué haces en segundos y muestra el contacto arriba.',
           webPrimaryBtn: 'Pedir cita / consulta',
           webSecondaryBtn: 'WhatsApp directo',
           confirmTitle: 'Cita / consulta enviada',
-          confirmDetail:
-            'Tu cliente completa la solicitud en segundos desde el teléfono y recibe confirmación inmediata.',
+          confirmDetail: 'El cliente envía su solicitud desde el móvil en segundos.',
           confirmBadge: 'Consulta captada ✓',
         },
         badSteps: {
@@ -960,13 +934,11 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           snippet: 'Sin enlace claro o página antigua sin adaptar.',
           actionBtn: 'Intentar abrir web',
           errorTitle: 'La web tarda o se ve cortada en móvil',
-          errorDetail:
-            'Textos diminutos, error de carga o ningún botón visible para pedir cita desde el teléfono.',
+          errorDetail: 'Textos diminutos, carga lenta y ningún botón visible para contactar.',
           errorTag: 'Fricción crítica ✕',
           errorActionBtn: 'Salir y volver a Google',
           lostTitle: 'El usuario vuelve a Google y elige otro',
-          lostDetail:
-            'En menos de 30 segundos cierra tu ficha y escribe a la siguiente opción que sí tiene web clara.',
+          lostDetail: 'En 30 segundos cierra tu ficha y escribe a la siguiente opción.',
           competitorName: 'Competencia · Web clara y cita en 1 clic',
           lostBadge: 'Cliente perdido ✕',
         },
@@ -979,23 +951,23 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         card1Pills: ['Peluquería Lucía', 'Taller Martín', 'Reformas Pérez'],
         card1FooterLabel: 'Ejemplos de demo',
         card2Title: 'Hecha para el móvil.',
-        card2Subtitle: 'Que es desde donde te buscan.',
+        card2Subtitle: 'Desde donde te buscan tus clientes.',
         card2CallBtn: 'Llamar',
         card2WhatsappBtn: 'WhatsApp',
         card3Title: 'WhatsApp y formulario.',
-        card3Subtitle: 'Que te escriban sin buscar tu número.',
+        card3Subtitle: 'Para que escriban sin buscar tu número.',
         card3ChatMsg: 'Hola, quería pedir cita para el jueves por la tarde.',
         card3FormLabel: 'Formulario de tu web',
         card3FormMsg: 'Hola, quería pedir presupuesto para reformar el baño.',
         card4Title: 'Dominio a tu nombre.',
-        card4Subtitle: 'Registro a tu nombre desde el primer día y gestión clara de renovación.',
+        card4Subtitle: 'Registrado a tu nombre desde el primer día.',
         card4Domain: 'tunegocio.com',
         card4OwnerLabel: 'Titular:',
         card4OwnerValue: 'Tu negocio',
         card4PropertyLabel: 'Propiedad:',
         card4PropertyValue: '100 % tuya desde el día 1',
         card5Title: 'Conectada con Google.',
-        card5Subtitle: 'SEO básico y tu ficha de Google Business apuntando a la web.',
+        card5Subtitle: 'SEO base y ficha de Google Business apuntando a la web.',
         card5BusinessName: 'Taller Martín · Abierto',
         card5Status: 'Google Business · Enlazado',
         card5Actions: ['Sitio web', 'Cómo llegar', 'Llamar'],
@@ -1004,11 +976,11 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         card6Docs: ['Aviso legal', 'Política de privacidad'],
         card6Note: 'Sin cookies analíticas ni rastreadores de terceros.',
         card7Title: 'Sin cookies.',
-        card7Subtitle: 'No necesita aviso invasivo y carga al instante.',
+        card7Subtitle: 'Sin banners invasivos y carga instantánea.',
         card7Row1: '🔒 La conexión es segura',
         card7Row2: '🍪 Cookies: 0 en uso',
         card8Title: 'Publicación comprobada.',
-        card8Subtitle: 'Antes de entregártela, revisamos en vivo que todo funciona.',
+        card8Subtitle: 'Revisamos contigo en vivo que todo funciona.',
         card8Checks: [
           'En el móvil y en el ordenador',
           'Botón de WhatsApp',
@@ -1023,73 +995,72 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           {
             question: 'Tengo mucho trabajo, ¿para qué quiero una web?',
             answer:
-              'Cuando tienes mucho trabajo, una web bien producida ordena cómo presentas lo que haces y filtra mejor las consultas: explica tu propuesta con claridad sin que tengas que repetir lo mismo una y otra vez, y deja una base lista para cuando quieras impulsar nuevas campañas o servicios.',
+              'Precisamente para ordenar lo que ofreces, filtrar consultas y no repetir siempre lo mismo. Además deja lista una base sólida para futuras campañas.',
           },
           {
             question: 'Ya tengo web.',
             answer:
-              'Tener una web montada no siempre significa que esté bien producida ni al día. Podemos revisar lo que ya existe para detectar piezas desactualizadas, incoherencias visuales o secciones que convenga rehacer o ordenar desde cero sin perder lo que sí te sirve.',
+              'Podemos auditar la actual para detectar partes anticuadas o confusas y rehacer lo que frena consultas sin perder lo que sí funciona.',
           },
           {
             question: '¿Y si después de publicar quiero hacer cambios o añadir algo?',
             answer:
-              'Una vez terminada la producción inicial, puedes pedir ajustes puntuales, nuevas secciones o mejoras visuales cuando lo necesites. Si solo son retoques menores o puntuales, se cotizan o resuelven según el caso; si implican ampliar la estructura o añadir bloques nuevos, se planifican como una nueva etapa de producción.',
+              'Puedes pedir ajustes puntuales o nuevas secciones cuando lo necesites; los retoques menores se resuelven rápido y las ampliaciones se presupuestan aparte.',
           },
           {
             question: '¿Y si no me gusta la demo?',
             answer:
-              'Durante la producción trabajamos por etapas para ir validando el rumbo antes de cerrar cada bloque. Si en la propuesta o demo inicial hay algo que no encaja con lo que esperabas, revisamos los ajustes acordados dentro del proceso para acercarlo al resultado buscado.',
+              'Validamos cada etapa antes de cerrarla. Si algo de la propuesta inicial no encaja, lo ajustamos dentro del proceso antes de publicar.',
           },
           {
             question: '¿Cuánto tarda?',
             answer:
-              'El plazo depende del alcance de la web, la cantidad de pantallas o secciones y la rapidez con la que tengamos los textos, imágenes o referencias aprobadas. Una landing o web de presentación acotada suele avanzar en pocas semanas cuando el material base está claro desde el principio.',
+              'Depende del alcance y de la rapidez con que tengamos textos y referencias. Una landing o web de presentación suele quedar lista en pocas semanas.',
           },
           {
             question: '¿Qué necesito para empezar?',
             answer:
-              'Para arrancar la producción solo necesitamos tener claro el objetivo de la web, los apartados o servicios principales que quieres mostrar, tus textos o ideas base, tu logotipo/colores (si ya existen) y los enlaces o canales de contacto que quieras integrar.',
+              'Objetivo principal, servicios que quieres mostrar, notas o textos base, tu logo (si existe) y los canales de contacto a conectar.',
           },
           {
             question: '¿La web es mía?',
             answer:
-              'Sí. El dominio se registra a tu nombre desde el primer día y, si en algún momento decides irte, te entregamos una copia íntegra de la web.',
+              'Sí. El dominio se registra a tu nombre desde el día uno y, si decides cambiar de proveedor, te llevas una copia íntegra.',
           },
           {
             question: '¿Hay permanencia?',
             answer:
-              'No hay permanencias forzadas para mantener la web una vez entregada. Cada etapa de producción se acuerda de forma clara y, si más adelante quieres ampliar secciones o hacer cambios puntuales, se abordan por separado según lo que necesites.',
+              'Ninguna. Una vez entregada la web es tuya y cualquier mejora futura se acuerda por separado si la pides.',
           },
           {
             question: '¿Por qué mi web no lleva aviso de cookies?',
             answer:
-              'En la producción solo incorporamos lo que la web realmente necesita para funcionar. Si el sitio no instala cookies analíticas, publicitarias ni scripts de seguimiento de terceros, no requiere un banner de cookies y la interfaz queda más limpia.',
+              'Porque no instala cookies publicitarias ni rastreadores de terceros. Al usar solo lo necesario para funcionar, la navegación queda limpia.',
           },
           {
             question: '¿Sale vuestra marca en mi web?',
             answer:
-              'El diseño y la producción giran en torno a tu marca para que sea la protagonista de toda la página. Si en algún momento se incluye una pequeña mención de autoría o crédito discreto, siempre se acuerda contigo y nunca compite con tu identidad.',
+              'Tu marca es la protagonista total de la página. Cualquier crédito discreto al pie solo se añade si tú estás de acuerdo.',
           },
         ],
       },
       formEyebrow: '06 · PROPUESTA WEB',
       formTitle: 'Cuéntame qué necesitas',
-      formSubtitle:
-        'Déjame tus datos o pega el enlace de tu web actual para revisarla y prepararte una propuesta directa.',
+      formSubtitle: 'Déjame tus datos o pega el enlace de tu web actual y te envío una propuesta directa.',
       formNameLabel: 'Tu nombre',
       formNamePlaceholder: 'Ej. Laura Martínez',
       formEmailLabel: 'Tu email',
       formEmailPlaceholder: 'nombre@tunegocio.com',
       formTypeLabel: '¿Qué tipo de web buscas?',
       formTypes: ['Landing Page', 'Web Corporativa', 'Rediseño Web', 'A medida'],
-      formNeedLabel: '¿Qué necesitas? (o enlace de tu web actual para revisarla)',
+      formNeedLabel: '¿Qué necesitas? (o enlace de tu web actual)',
       formNeedPlaceholder: 'Cuéntame tu negocio, objetivo o pega tu URL actual.',
       formSubmitBtn: 'Pedir propuesta web',
       formErrorRequired: 'Por favor, completa tu nombre y qué necesitas para continuar.',
       formErrorEmail: 'Introduce un email válido para poder responderte.',
       formSentTitle: '¡Solicitud web enviada!',
       formSentSubtitle:
-        'He recibido tu consulta en mi correo y te responderé directamente con los siguientes pasos. También tienes WhatsApp directo abajo.',
+        'He recibido tu consulta y te responderé pronto. También tienes WhatsApp directo abajo.',
     },
     legalNoticePage: {
       seo: {
@@ -1219,18 +1190,18 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       privacyPolicy: 'Privacy Policy',
     },
     homeLinks: {
-      viewCaseDocpath: 'View full case: DocPath',
-      viewCaseZrsoc: 'View full case: ZRSOC',
+      viewCaseDocpath: 'View DocPath case',
+      viewCaseZrsoc: 'View ZRSOC case',
       viewFullTrajectory: 'View full trajectory',
     },
     docpath: {
       slug: '/caso-docpath',
       seo: {
-        title: 'DocPath Case Study | B2B SaaS UI/UX Redesign & Sales Collateral',
+        title: 'DocPath Case Study | B2B SaaS UI/UX Redesign',
         description:
-          'How I led the UI/UX redesign of DocPath’s enterprise CCM/CLM SaaS suite, built its Figma Design System, and supported LATAM B2B commercial expansion.',
+          'UI/UX redesign of DocPath’s enterprise CCM/CLM SaaS suite, Figma Design System, and LATAM sales support.',
       },
-      backHome: 'Back to Home',
+      backHome: 'Back to home',
       otherCaseLabel: 'Next case: ZRSOC',
       otherCaseRoute: '/caso-zrsoc',
       eyebrow: 'CASE STUDY · B2B SAAS · +20 COUNTRIES',
@@ -1242,36 +1213,36 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       ],
       h1: 'UI/UX Redesign & Visual System for a B2B SaaS Suite',
       subtitle:
-        'User interface architecture, scalable Figma Design System, and commercial lead-generation assets for enterprise software operating across 20+ countries.',
+        'Product interface, Figma Design System, and sales collateral for enterprise software active in 20+ countries.',
       heroImage: '/assets/aistudio/01_DocPath_f2335acd.jpeg',
       heroImageAlt: 'Modular UI/UX redesign and Design System for DocPath SaaS suite',
       contextTitle: 'Context',
       contextText:
-        'DocPath is a multinational company specializing in enterprise document management software (CCM/CLM), operating in over 20 countries for major banks, insurers, and corporations. As UX/UI & Graphic Designer (Sept. 2024 – Nov. 2025), I joined to drive the visual modernization of its digital products and professionalize its commercial channels during its SaaS transition.',
+        'DocPath builds enterprise document software (CCM/CLM) used across 20+ countries by banks, insurers, and major corporations. Between Sept. 2024 and Nov. 2025, I joined as UX/UI & Graphic Designer to modernize its product UI and commercial channels during its SaaS transition.',
       challengeTitle: 'The Challenge',
       challengeText:
-        'The software had robust engineering and years of market validation, yet its visual interface needed upgrading to modern web application standards while visual communication across landing pages, brochures, and sales decks was fragmented during expansion into new markets.',
+        'The platform had solid engineering, yet its interface felt dated and sales assets across landing pages, brochures, and decks were fragmented during market expansion.',
       whatIDidTitle: 'What I Did',
       whatIDidItems: [
         {
           index: '01',
           title: 'UI Redesign & Figma Design System',
           description:
-            'Led the full visual restructuring of DocPath’s web suite; built a modular Figma Design System with reusable components, complex variants, interactive states, and design tokens; documented hand-off for frontend engineering.',
+            'Restructured the web suite with a modular Figma Design System: reusable components, interactive states, tokens, and clean frontend hand-off.',
           tags: ['Figma', 'Design Tokens', 'Component Variants', 'Frontend Hand-off'],
         },
         {
           index: '02',
           title: 'Sales Ecosystem & Commercial Collateral',
           description:
-            'Designed and shipped B2B lead-generation landing pages, one-pagers, technical brochures, infographics, and executive decks, plus scalable HubSpot templates following a 5-week official HubSpot training in 2025.',
+            'Designed B2B landing pages, one-pagers, technical brochures, infographics, sales decks, and scalable HubSpot templates after official 5-week HubSpot training in 2025.',
           tags: ['B2B Landings', 'HubSpot Templates', 'One-pagers & Brochures'],
         },
         {
           index: '03',
           title: 'AI-Assisted Visual Production',
           description:
-            'Integrated generative AI tools (Gemini, Leonardo AI) alongside Envato Pro to accelerate visual assets and advertising campaigns with consistent enterprise polish.',
+            'Combined Gemini and Leonardo AI with Envato Pro to speed up campaign visuals while keeping brand consistency.',
           tags: ['Gemini', 'Leonardo AI', 'Envato Pro'],
         },
       ],
@@ -1280,31 +1251,27 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         {
           label: 'Frontend Velocity',
           value: 'Faster cycles',
-          detail:
-            'Sharp reduction in UI iteration time thanks to the documented Figma Design System.',
+          detail: 'Shorter design-to-dev handoff cycles backed by the documented Figma system.',
         },
         {
           label: 'UI Scalability',
           value: 'Unified suite',
-          detail:
-            'Consistent visual language across SaaS suite modules throughout its digital transition.',
+          detail: 'Consistent interface patterns across all SaaS suite modules.',
         },
         {
           label: 'Sales Conversion',
           value: '5 LATAM deals',
           detail:
-            'Visual & commercial support in closing 5 enterprise contracts across LATAM (Brazil, Chile, Argentina, Colombia, Mexico) in under a year.',
+            'Visual and commercial support closing 5 enterprise contracts across Brazil, Chile, Argentina, Colombia, and Mexico.',
         },
         {
           label: 'Lead Generation',
           value: 'HubSpot flow',
-          detail:
-            'Steady pipeline of qualified leads through optimized HubSpot web templates and email flows.',
+          detail: 'Steady qualified lead capture via optimized HubSpot web templates and emails.',
         },
       ],
       ctaTitle: 'Does your SaaS product need a clear, scalable interface?',
-      ctaSubtitle:
-        'Design work that bridges technical complexity with the visual clarity your customers expect.',
+      ctaSubtitle: 'Clear design translating technical products into visible value.',
       ctaPrimary: "Let's work on your project",
       ctaSecondary: 'View full trajectory',
     },
@@ -1313,9 +1280,9 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       seo: {
         title: 'ZRSOC Case Study | Web Design System, UI/UX & Digital Identity',
         description:
-          'Web design architecture and Atomic Design Figma Web Design System for Zulma Reyo School of Consciousness.',
+          'Atomic Design Figma Web Design System and digital identity for Zulma Reyo School of Consciousness.',
       },
-      backHome: 'Back to Home',
+      backHome: 'Back to home',
       otherCaseLabel: 'Previous case: DocPath',
       otherCaseRoute: '/caso-docpath',
       eyebrow: 'CASE STUDY · WEB DESIGN SYSTEM · ATOMIC DESIGN',
@@ -1327,36 +1294,36 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       ],
       h1: 'Web Design System & Digital Identity for ZRSOC',
       subtitle:
-        'Scalable visual architecture, platform UI/UX design, and high-consistency graphic production for an international educational institution.',
+        'Scalable Figma visual system, platform UI/UX, and consistent graphics for an international educational institution.',
       heroImage: '/assets/aistudio/02_ZRSOC_31dca381.jpeg',
       heroImageAlt: 'Atomic Design Figma Web Design System and digital identity for ZRSOC',
       contextTitle: 'Context',
       contextText:
-        'Zulma Reyo School of Consciousness (Alquimia Interior) is an international institution dedicated to personal development and advanced intuitive education. Since November 2025, I lead its graphic definition, web system, and cross-platform visual consistency as Graphic & UX/UI Designer.',
+        'Zulma Reyo School of Consciousness (Alquimia Interior) delivers international personal development programs. Since November 2025, I lead its web system and cross-platform visual consistency as Graphic & UX/UI Designer.',
       challengeTitle: 'The Challenge',
       challengeText:
-        'The school managed a growing volume of educational content, global events, and digital publications without a unified design system enabling fast page launches while preserving aesthetic sophistication and team autonomy.',
+        'Courses, events, and digital materials were growing fast without a unified system to ship new pages and assets quickly on brand.',
       whatIDidTitle: 'What I Did',
       whatIDidItems: [
         {
           index: '01',
           title: 'Web Design System in Figma (Atomic Design)',
           description:
-            'Built the Web Design System from the ground up using Atomic Design; defined foundations (type hierarchy, color palettes, spacing scales, desktop/mobile grids) and reusable component libraries from atoms and molecules to complex page organisms.',
+            'Built the Web Design System from scratch with Atomic Design: foundations (type, colors, spacing, grids) and reusable atoms, molecules, and page organisms.',
           tags: ['Atomic Design', 'Foundations', 'Atoms · Molecules · Organisms'],
         },
         {
           index: '02',
           title: 'Digital Art Direction & Web Interface',
           description:
-            'Defined layout standards for new institutional web sections and unified visual styling across web UI, PDF dossiers, module covers, and presentations.',
+            'Set layout standards for new web sections and unified visual styling across web UI, PDF dossiers, module covers, and decks.',
           tags: ['Web Layouts', 'PDF Dossiers', 'Presentations'],
         },
         {
           index: '03',
           title: 'AI-Enhanced Social & YouTube Content',
           description:
-            'Implemented a streamlined workflow for social media and YouTube templates/thumbnails integrating ChatGPT, Gemini, Canva AI, and Adobe Firefly on brand.',
+            'Built an agile workflow for social templates and YouTube thumbnails using ChatGPT, Gemini, Canva AI, and Adobe Firefly.',
           tags: ['YouTube Thumbnails', 'ChatGPT & Gemini', 'Adobe Firefly'],
         },
       ],
@@ -1365,79 +1332,77 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         {
           label: 'Web Infrastructure',
           value: 'Scalable',
-          detail: 'Scalable foundation to ship new landing pages and program portals faster.',
+          detail: 'Modular base to launch new landing pages and portals much faster.',
         },
         {
           label: 'Brand Coherence',
           value: 'Cross-channel',
-          detail: 'Unified visual identity across official website, courseware, and external channels.',
+          detail: 'Unified visual style across website, study materials, and external channels.',
         },
         {
           label: 'Launch Speed',
           value: 'Agile output',
-          detail: 'Accelerated asset production for global course releases and live events.',
+          detail: 'Consistent delivery pace for global course launches and events.',
         },
       ],
-      ctaTitle: 'Looking to elevate your brand’s digital presence and interface?',
-      ctaSubtitle:
-        'I build visual systems that guarantee consistency, elegance, and execution speed.',
+      ctaTitle: 'Looking to organize your brand’s digital presence?',
+      ctaSubtitle: 'I build visual systems designed for consistency and execution speed.',
       ctaPrimary: 'Start a conversation',
-      ctaSecondary: 'Explore my full profile',
+      ctaSecondary: 'View full trajectory',
     },
     trajectoryPage: {
       seo: {
         title: 'Professional Trajectory | Erick Navarrete — Visual & UI Designer',
         description:
-          'Career timeline, full work history, and technical stack of Erick Navarrete (+10 years experience). Available for product teams and select projects.',
+          'Work history, stages, and technical stack of Erick Navarrete (+10 years experience). Available for product teams and select projects.',
       },
-      backHome: 'Back to Home',
-      eyebrow: 'PROFESSIONAL PROFILE · +10 YEARS EXPERIENCE',
-      h1: 'Trajectory & Professional Profile',
+      backHome: 'Back to home',
+      eyebrow: 'TRAJECTORY & CRAFT · SPAIN',
+      h1: 'Trajectory & Profile',
       subtitle:
         'Erick Navarrete — Graphic, Visual & UI Designer. +10 years turning visual complexity into clear interfaces, strong brands, and scalable design systems.',
       availabilityTitle: 'Availability & Profile',
       availabilityItems: [
         {
-          label: 'Location & availability',
-          value: 'Based in Spain (Oliva / Gandia / Valencia / Palma de Mallorca).',
+          label: 'Location',
+          value: 'Spain (Oliva, Gandia, Valencia & Palma de Mallorca).',
         },
         {
           label: 'Work mode',
-          value: 'Remote, Hybrid, or On-site. Open to relocation for the right project or role.',
+          value: 'Remote, hybrid, or on-site. Open to relocation.',
         },
         {
           label: 'Collaboration',
-          value:
-            'Joining product teams, design departments, or digital agencies, and available for select independent projects.',
+          value: 'Product teams, design departments, agencies, and select projects.',
         },
       ],
-      valueTitle: 'What I Bring to Your Team From Day 1',
+      valueTitle: 'What I Bring From Day 1',
       valueItems: [
         {
           index: '01',
-          title: 'Visual Craft & Autonomy',
+          title: 'Craft & Autonomy',
           description:
-            '+10 years solving graphic communication and UI challenges with sound visual judgment without constant supervision.',
+            '+10 years solving brand and UI challenges with clear decisions and minimal hand-holding.',
         },
         {
           index: '02',
-          title: 'Scalable Figma Systems',
+          title: 'Figma Systems',
           description:
-            'Clean, accessible, documented component libraries powered by Atomic Design and Design Tokens.',
+            'Clean component libraries built with Atomic Design and tokens for design and dev teams.',
         },
         {
           index: '03',
-          title: 'Smooth Cross-Team Communication',
+          title: 'Cross-Team Flow',
           description:
-            'Direct collaboration experience with frontend/backend devs, marketing, copywriters, and product owners.',
+            'Daily alignment with engineers, marketing, copywriters, and product owners.',
         },
         {
           index: '04',
           title: 'Languages',
-          description: 'Native Spanish + English B2 for international work environments.',
+          description: 'Native Spanish · English B2 for international teams.',
         },
       ],
-      experienceTitle: 'Full Work Experience',
+      experienceTitle: 'Experience by Stage',
       experienceItems: [
         {
           index: '01',
@@ -1446,8 +1411,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: 'Nov. 2025 – Present',
           location: 'Spain · Remote',
           summary:
-            'Web Design System in Figma using Atomic Design, web layout standards, institutional materials, and YouTube/social assets powered by ChatGPT, Gemini, Canva AI, and Firefly.',
-          highlights: ['Web Design System (Atomic Design)', 'Digital Art Direction', 'YouTube & AI'],
+            'Focus: Figma Web Design System (Atomic Design) and institutional art direction. · Contribution: Web layouts, PDF dossiers, and YouTube/social graphics with ChatGPT, Gemini, Canva AI & Firefly.',
+          highlights: ['Web Design System', 'Digital Art Direction', 'YouTube & AI'],
           caseLink: {
             label: 'View ZRSOC case',
             route: '/caso-zrsoc',
@@ -1460,8 +1425,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: 'Sept. 2024 – Nov. 2025',
           location: 'Spain',
           summary:
-            'Led UI/UX redesign of the CCM/CLM SaaS suite, Figma Design System, LATAM expansion landing pages/brochures (supporting 5 enterprise deal closures), and HubSpot email templates.',
-          highlights: ['CCM/CLM Suite Redesign', '5 LATAM Enterprise Deals', 'HubSpot Training 2025'],
+            'Focus: UI/UX redesign of CCM/CLM SaaS suite and Figma Design System. · Contribution: LATAM landing pages, brochures, and HubSpot templates (2025 certified training), supporting 5 enterprise deals.',
+          highlights: ['CCM/CLM Suite', '5 LATAM Deals', 'HubSpot 2025'],
           caseLink: {
             label: 'View DocPath case',
             route: '/caso-docpath',
@@ -1474,8 +1439,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: 'Nov. 2023 – Sept. 2024',
           location: 'Spain',
           summary:
-            'Custom WordPress & Elementor Pro websites and landing pages, brand identities, brand books, and performance marketing visuals.',
-          highlights: ['WordPress & Elementor Pro', 'Brand Identities', 'Performance Marketing'],
+            'Focus: Custom WordPress & Elementor Pro sites and brand identity. · Contribution: Landing pages, brand guidelines, and performance campaign creatives.',
+          highlights: ['WordPress & Elementor Pro', 'Brand Identities', 'Performance'],
         },
         {
           index: '04',
@@ -1484,8 +1449,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: '2022 – 2023',
           location: 'Argentina, Mexico & Chile · Remote',
           summary:
-            'Equity founding team member in a 10-person multidisciplinary team; platform UI design, brand architecture, and investor pitch deck.',
-          highlights: ['Equity Founding Team', 'Platform UI Design', 'Investor Pitch Deck'],
+            'Focus: Platform UI design and brand architecture (equity founding team). · Contribution: Product work in a 10-person team plus investor pitch deck.',
+          highlights: ['Equity Founding Team', 'Platform UI', 'Pitch Deck'],
         },
         {
           index: '05',
@@ -1494,8 +1459,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: '2018 – 2022',
           location: 'Argentina',
           summary:
-            'Print and digital campaigns, visual identities, logotypes, and end-to-end creative execution.',
-          highlights: ['360° Campaigns', 'Logotypes & Brand', 'End-to-End Delivery'],
+            'Focus: Print/digital campaigns, branding, and logotypes. · Contribution: End-to-end execution from initial concept to final delivery.',
+          highlights: ['360° Campaigns', 'Visual Identity', 'End-to-End Delivery'],
         },
         {
           index: '06',
@@ -1504,7 +1469,7 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: '2014 – 2021',
           location: 'Argentina',
           summary:
-            'Visual communication across 7 provincial and national educational programs, editorial materials, and public campaigns.',
+            'Focus: Visual communication across 7 provincial and national education programs. · Contribution: Editorial materials, educational kits, and public campaigns.',
           highlights: ['7 Educational Programs', 'Editorial Design', 'Public Campaigns'],
         },
       ],
@@ -1541,23 +1506,22 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         {
           title: 'Higher Technician Degree in Graphic Design',
           institution: 'Instituto Superior Manuel Belgrano, Mendoza',
-          detail: 'Core foundation in visual communication, typography, and editorial craft.',
+          detail: 'Foundation in visual communication, typography, and editorial craft.',
         },
         {
           title: 'Official HubSpot Email Marketing & Templates Training',
           institution: 'HubSpot Official Team · 5 weeks (2025)',
-          detail: 'Scalable template engineering and conversion-focused email design.',
+          detail: 'Modular HubSpot templates and lead-capture flows.',
         },
         {
           title: 'Continuous Training in UI/UX, Design Systems, Frontend Basics & Product Design',
           institution: 'Platzi',
-          detail: 'Ongoing specialization in design systems and digital product craft.',
+          detail: 'Ongoing specialization in design systems and digital product.',
         },
       ],
       ctaTitle: 'Think my profile fits what your team needs?',
-      ctaSubtitle:
-        'I am ready to bring visual craft, execution speed, and scalable design to your company or project.',
-      ctaDownloadCv: 'Download Full CV (PDF)',
+      ctaSubtitle: 'Ready to bring visual craft, speed, and clear design systems to your project.',
+      ctaDownloadCv: 'Download CV (PDF)',
       ctaEmail: 'Contact via Email',
       ctaLinkedin: 'LinkedIn',
       ctaFormLink: 'Go to quick form',
@@ -1577,16 +1541,16 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       seo: {
         title: 'Business Web Design in Spain | Erick Navarrete',
         description:
-          'Clean, fast, custom websites for businesses in Spain so visitors understand what you offer in seconds and reach out without hesitation.',
+          'Clean, fast, custom websites so visitors understand what you offer in seconds and reach out with confidence.',
       },
-      backHome: 'Back to portfolio',
+      backHome: 'Back to home',
       eyebrow: 'BUSINESS WEB DESIGN · SPAIN',
       h1: 'If your website is poorly built, they leave for your competitor.',
       subtitle:
-        'When a potential client visits your site and finds clutter, slow speeds, or an outdated layout, they close the tab and message someone else. I design fast, clear websites built so visitors grasp what you do in seconds and contact you with confidence.',
+        'When visitors hit slow speeds or clutter, they close the tab and message someone else. I build fast, clear sites so people grasp what you do in seconds.',
       heroWhatsappCta: 'Chat on WhatsApp',
       heroFormCta: 'Request a web proposal',
-      heroHighlights: ['100% custom design', 'Fast on mobile', 'Direct 1-on-1 collaboration'],
+      heroHighlights: ['Custom design', 'Fast on mobile', 'Direct collaboration'],
       browserShowcase: {
         domain: 'yourbusiness.es',
         tabLegacy: 'Current site ❌',
@@ -1594,7 +1558,7 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         deviceDesktop: 'Desktop',
         deviceMobile: 'Mobile',
         footerHint:
-          'Click above to compare how your customer experiences a cluttered site versus a clear one.',
+          'Click above to compare a cluttered site versus a clear one.',
         legacy: {
           brand: 'COMPANY LTD.',
           navItems: [
@@ -1608,9 +1572,9 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
             'Contact',
           ],
           headline: 'Welcome to our official website — Quality and commitment since 2008',
-          body: 'We are a well-established multidisciplinary organization offering all kinds of holistic solutions tailored to each client, working with dedication, corporate excellence, and continuous improvement across multiple sectors for many years.',
+          body: 'We are an established multidisciplinary organization offering holistic solutions tailored to each client with corporate excellence and continuous improvement for many years.',
           buriedCta: 'Submit inquiry',
-          alertTag: '⚠ Slow to load · Unclear offer · No clear mobile CTA',
+          alertTag: '⚠ Slow load · Unclear offer · No visible mobile CTA',
         },
         redesigned: {
           brand: 'Your Business',
@@ -1638,44 +1602,38 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       },
       costEyebrow: '01 · THE COST OF A NEGLECTED WEBSITE',
       costTitle: 'It is not just aesthetics: it is revenue slipping away every week',
-      costSubtitle:
-        'Every point of friction on your page lowers the odds of a qualified client reaching out.',
+      costSubtitle: 'Every point of friction costs real calls and inquiries.',
       costBlocks: [
         {
           title: '01 · You lose trust in 3 seconds',
           description:
-            'Before calling, clients compare you on Google with 3 other businesses. An outdated or messy site signals neglect even when your actual service is great.',
+            'Clients compare you on Google against 3 other options. A dated or messy site looks neglected even when your work is great.',
           scenarioTag: 'FIRST IMPRESSION',
-          scenarioDetail:
-            'Visitors decide whether they trust your brand before reading the second paragraph.',
+          scenarioDetail: 'Visitors decide if they trust you before reading the second paragraph.',
         },
         {
           title: '02 · You lose mobile visitors',
           description:
-            'Over 70% of your potential clients browse from their phone. If they have to pinch-zoom, wait for pages to load, or hunt for contact info, they leave.',
+            'Over 70% browse from their phone. If they have to pinch-zoom or hunt for your contact button, they leave.',
           scenarioTag: 'MOBILE EXPERIENCE',
-          scenarioDetail:
-            'A hidden button or broken smartphone menu stops inquiries on the spot.',
+          scenarioDetail: 'A hidden button or broken smartphone menu kills inquiries on the spot.',
         },
         {
           title: '03 · You lose leads to clearer communicators',
           description:
-            'The best business does not always win—the one that explains most clearly what it does, who it helps, and what the next step is wins.',
+            'The best business does not always win—the one that explains most clearly what it does and what to do next wins.',
           scenarioTag: 'OFFER CLARITY',
-          scenarioDetail:
-            'Businesses with structured messaging turn far more visits into real inquiries.',
+          scenarioDetail: 'Clear messaging turns far more visits into actual quote requests.',
         },
       ],
       processEyebrow: '02 · HOW WE FIX IT',
       processTitle: 'A clear, fast website built to capture inquiries',
-      processSubtitle:
-        'Select each stage to preview how we transform your website step by step inside the interactive mockup.',
+      processSubtitle: 'Click each stage to preview how your site goes from messy to client-ready.',
       processSteps: [
         {
           tabLabel: '01 · Message',
           title: '01 · We clarify your message and structure',
-          description:
-            'We define what you offer, what sets you apart, and the exact action visitors should take when they land.',
+          description: 'We define what you offer, what sets you apart, and the main action to take.',
           mockupHeader: 'STAGE 01 · MESSAGE ARCHITECTURE',
           mockupUrl: 'yourbusiness.es/structure',
           mockupBadge: 'CLEAR WIREFRAME',
@@ -1683,29 +1641,27 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
             {
               id: 'hook',
               label: 'Direct headline',
-              detail: 'What you do and which problem you solve in one crisp line above the fold.',
+              detail: 'What you do and solve in one clear line above the fold.',
             },
             {
               id: 'proof',
               label: 'Real differentiator',
-              detail: 'Why clients should pick you without generic empty filler.',
+              detail: 'Concrete reasons to pick you without generic filler.',
             },
             {
               id: 'cta',
               label: 'Single clear action',
-              detail: 'A visible button to book, request a quote, or chat on WhatsApp.',
+              detail: 'Visible button to book, request a quote, or chat on WhatsApp.',
             },
           ],
           previewHeadline: 'Your service explained in 5 seconds, with zero guesswork.',
-          previewSubcopy:
-            'Structured layout so clients know what they are hiring before they even scroll.',
+          previewSubcopy: 'Clear structure so visitors know what you offer before scrolling.',
           previewAction: 'Validate structure',
         },
         {
           tabLabel: '02 · UI Design',
           title: '02 · Custom UI design with real craft',
-          description:
-            'Zero bloated templates or filler: clean visual hierarchy, crisp typography, and true mobile & desktop polish.',
+          description: 'Clean hierarchy, crisp typography, and true mobile & desktop polish.',
           mockupHeader: 'STAGE 02 · FIGMA VISUAL SYSTEM',
           mockupUrl: 'yourbusiness.es/ui-design',
           mockupBadge: 'BESPOKE UI',
@@ -1713,29 +1669,27 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
             {
               id: 'type',
               label: 'Readable type',
-              detail: 'AA/AAA contrast and comfortable sizing tuned for smartphone screens.',
+              detail: 'AA/AAA contrast and comfortable sizes on smartphone screens.',
             },
             {
               id: 'grid',
               label: 'Visual hierarchy',
-              detail: 'Clean spacing that naturally leads eyes straight to your CTA.',
+              detail: 'Clean blocks guiding eyes naturally toward your CTA.',
             },
             {
               id: 'mobile',
               label: 'True responsive',
-              detail: 'Accurate adaptation on small viewports without cut-off buttons.',
+              detail: 'Exact fit on small screens with zero clipped elements.',
             },
           ],
-          previewHeadline: 'A cohesive visual look that reflects the quality of your work.',
-          previewSubcopy:
-            'Tailored design aligned with your brand—sharp on desktop and effortless on mobile.',
+          previewHeadline: 'A cohesive visual look matching the quality of your work.',
+          previewSubcopy: 'Custom brand aesthetics—sharp on desktop, effortless on mobile.',
           previewAction: 'Inspect UI layer',
         },
         {
           tabLabel: '03 · Launch',
           title: '03 · Launched with direct contact & GDPR',
-          description:
-            'Ready-to-tap WhatsApp, email, and working forms, fast loading speeds, and a clean legal foundation.',
+          description: 'Ready-to-tap WhatsApp, email, forms, fast load speeds, and clean legal setup.',
           mockupHeader: 'STAGE 03 · LAUNCH & LEAD CAPTURE',
           mockupUrl: 'yourbusiness.es/live',
           mockupBadge: 'READY TO CONVERT',
@@ -1743,22 +1697,21 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
             {
               id: 'wa',
               label: 'WhatsApp & Email',
-              detail: 'One-tap contact with pre-filled context so leads come in qualified.',
+              detail: 'One-tap contact with pre-filled context.',
             },
             {
               id: 'speed',
               label: 'Lightweight load',
-              detail: 'No bloated scripts or intrusive unnecessary popups slowing down visits.',
+              detail: 'No bloated scripts or annoying popups.',
             },
             {
               id: 'rgpd',
               label: 'Clean GDPR',
-              detail: 'Compliant privacy notices and domain ownership always under your name.',
+              detail: 'Clear legal pages and domain registered under your name.',
             },
           ],
           previewHeadline: 'Fast website live, 100% yours, with zero lock-in contracts.',
-          previewSubcopy:
-            'Ready to turn mobile searches and campaigns into direct client conversations.',
+          previewSubcopy: 'Ready to capture real inquiries from day one.',
           previewAction: 'Test direct contact',
         },
       ],
@@ -1766,7 +1719,7 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         eyebrow: '03 · MOBILE SEARCH · FAST DECISION',
         title: 'Your client searches on mobile. If the journey breaks, they pick someone else.',
         subtitle:
-          'Around 73% of local searches start on a smartphone, 84% check online before deciding who to call or visit, and 75% choose in under 30 minutes.',
+          '73% of local searches start on mobile, 84% check online before calling, and 75% decide in under 30 minutes.',
         metrics: [
           { value: '73 %', label: 'local searches on mobile' },
           { value: '84 %', label: 'check online before visiting' },
@@ -1785,13 +1738,12 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           snippet: 'Verified website · Fast reply and online booking.',
           actionBtn: 'Open mobile site',
           webBadge: 'MOBILE-READY · FAST LOAD',
-          webHeadline: 'Professional service without delays in Spain',
-          webSubcopy: 'Explains what you offer in seconds with your booking CTA front and center.',
+          webHeadline: 'Professional service without delays',
+          webSubcopy: 'Explains what you offer in seconds with a top booking button.',
           webPrimaryBtn: 'Book appointment',
           webSecondaryBtn: 'Direct WhatsApp',
           confirmTitle: 'Booking / inquiry sent',
-          confirmDetail:
-            'Your customer completes the request in seconds on their phone and gets instant confirmation.',
+          confirmDetail: 'Your customer submits the request from their phone in seconds.',
           confirmBadge: 'Lead captured ✓',
         },
         badSteps: {
@@ -1802,13 +1754,11 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           snippet: 'No clear website or outdated page unsuited for phones.',
           actionBtn: 'Try opening site',
           errorTitle: 'Site loads slowly or breaks on mobile',
-          errorDetail:
-            'Tiny unreadable text, loading stalls, or no clear button to book from a phone.',
+          errorDetail: 'Tiny text, stalled loading, and no visible button to book.',
           errorTag: 'Critical friction ✕',
           errorActionBtn: 'Back to Google',
           lostTitle: 'User goes back to Google and picks another',
-          lostDetail:
-            'In under 30 seconds they close your listing and tap the next business with a clear mobile site.',
+          lostDetail: 'In 30 seconds they close your listing and pick the next clear site.',
           competitorName: 'Competitor · Clear site & 1-click booking',
           lostBadge: 'Lead lost ✕',
         },
@@ -1821,7 +1771,7 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         card1Pills: ['Peluquería Lucía', 'Taller Martín', 'Reformas Pérez'],
         card1FooterLabel: 'Demo examples',
         card2Title: 'Built for mobile.',
-        card2Subtitle: 'Because that is where clients search for you.',
+        card2Subtitle: 'Where clients actually search for you.',
         card2CallBtn: 'Call',
         card2WhatsappBtn: 'WhatsApp',
         card3Title: 'WhatsApp & contact form.',
@@ -1830,27 +1780,27 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         card3FormLabel: 'Your website form',
         card3FormMsg: 'Hi, I would like a quote to renovate our bathroom.',
         card4Title: 'Domain in your name.',
-        card4Subtitle: 'Registered under your name from day one with transparent renewal management.',
+        card4Subtitle: 'Registered under your name from day one.',
         card4Domain: 'yourbusiness.com',
         card4OwnerLabel: 'Owner:',
         card4OwnerValue: 'Your business',
         card4PropertyLabel: 'Ownership:',
         card4PropertyValue: '100% yours from day 1',
         card5Title: 'Connected to Google.',
-        card5Subtitle: 'Foundational SEO and your Google Business profile pointing straight to your site.',
+        card5Subtitle: 'Foundational SEO and Google Business pointing to your site.',
         card5BusinessName: 'Taller Martín · Open',
         card5Status: 'Google Business · Linked',
         card5Actions: ['Website', 'Directions', 'Call'],
         card6Title: 'Legally compliant from day one.',
-        card6Subtitle: 'Legal notice and privacy policy tailored with your real business details.',
+        card6Subtitle: 'Legal notice and privacy policy with your real business details.',
         card6Docs: ['Legal notice', 'Privacy policy'],
         card6Note: 'Zero tracking cookies or third-party ad scripts.',
         card7Title: 'Cookie-free.',
-        card7Subtitle: 'No intrusive cookie banners and instant loading speed.',
+        card7Subtitle: 'No intrusive banners and instant loading speed.',
         card7Row1: '🔒 Connection is secure',
         card7Row2: '🍪 Cookies: 0 in use',
         card8Title: 'Live launch verification.',
-        card8Subtitle: 'Before handing it over, we test every flow live together.',
+        card8Subtitle: 'We test every flow live together before handover.',
         card8Checks: [
           'On mobile and desktop',
           'WhatsApp button',
@@ -1865,73 +1815,72 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           {
             question: 'I already have plenty of work—why do I need a website?',
             answer:
-              'When your schedule is full, a well-crafted website organizes how you present what you do and filters inquiries better: it explains your offer clearly without forcing you to repeat the same details, and gives you a solid foundation whenever you want to promote new services or campaigns.',
+              'Precisely to organize what you offer, filter out poor-fit inquiries, and stop repeating the same basics while keeping a ready base for future campaigns.',
           },
           {
             question: 'I already have a website.',
             answer:
-              'Having a website online does not always mean it is well built or up to date. We can audit what you currently have to spot outdated content, visual inconsistencies, or sections worth rebuilding from scratch without losing what already works.',
+              'We can audit what you have to spot outdated sections or friction and rebuild what hurts leads without discarding what works.',
           },
           {
             question: 'What if I want to make changes or add sections after launch?',
             answer:
-              'Once initial production is complete, you can request targeted tweaks, new sections, or visual improvements whenever you need them. Minor adjustments are scoped simply case by case, while expanding structure or adding major blocks is planned cleanly as a new stage.',
+              'You can request targeted tweaks or new sections anytime; small fixes are handled quickly and larger expansions are scoped separately.',
           },
           {
             question: 'What if I do not like the initial demo?',
             answer:
-              'We work in clear stages so direction is validated before locking each block. If something in the initial proposal or demo misses what you envisioned, we review the agreed adjustments within the process to bring it aligned with your expectations.',
+              'We validate each stage before locking it. If anything misses the mark early on, we adjust it within the process before launch.',
           },
           {
             question: 'How long does it take?',
             answer:
-              'Timeline depends on website scope, number of sections, and how quickly copy, photos, or feedback are approved. A focused landing page or core business website typically moves forward in just a few weeks once base materials are clear.',
+              'It depends on scope and feedback speed. A focused landing page or business site usually comes together in just a few weeks.',
           },
           {
             question: 'What do I need to get started?',
             answer:
-              'To kick off production we simply need your main goal for the site, the key services or sections you want to highlight, base notes or copy ideas, your logo/brand colors (if you already have them), and the contact channels you want connected.',
+              'Your main goal, key services to feature, rough notes or copy, your logo (if you have one), and your contact channels.',
           },
           {
             question: 'Do I own the website?',
             answer:
-              'Yes. Your domain is registered directly under your name from day one, and if you ever choose to move elsewhere, you receive a complete copy of your website.',
+              'Yes. Your domain is registered in your name from day one, and if you ever move providers, you get a complete copy of the site.',
           },
           {
             question: 'Is there any lock-in contract?',
             answer:
-              'There are zero forced lock-in periods after delivery. Each production stage is agreed transparently upfront, and any future additions or targeted updates are handled separately whenever you need them.',
+              'Zero lock-in. Once delivered, the site is yours and any future updates are agreed separately only if you ask for them.',
           },
           {
             question: 'Why does my website not need a cookie banner?',
             answer:
-              'We only include what your website genuinely needs to run fast and convert leads. When a site sets zero analytics, ad, or third-party tracking cookies, no cookie popup is required and the interface stays clean.',
+              'Because it sets zero ad, analytics, or third-party tracking cookies—keeping only essentials makes the experience cleaner.',
           },
           {
             question: 'Will your branding appear on my website?',
             answer:
-              'Design and production revolve around your brand so it stays front and center across the entire site. Any subtle design credit is only included if mutually agreed and never competes with your identity.',
+              'Your brand stays front and center everywhere. A subtle footer credit is only added if you explicitly agree.',
           },
         ],
       },
       formEyebrow: '06 · WEB PROPOSAL',
       formTitle: 'Tell me what you need',
-      formSubtitle:
-        'Share your details or paste your current website URL so I can review it and send a direct proposal.',
+      formSubtitle: 'Share your details or paste your current URL and I will send a direct proposal.',
       formNameLabel: 'Your name',
       formNamePlaceholder: 'e.g. Laura Martínez',
       formEmailLabel: 'Your email',
       formEmailPlaceholder: 'name@yourbusiness.com',
       formTypeLabel: 'What kind of website are you looking for?',
       formTypes: ['Landing Page', 'Corporate Website', 'Website Redesign', 'Custom Build'],
-      formNeedLabel: 'What do you need? (or link to your current website for review)',
+      formNeedLabel: 'What do you need? (or link to your current website)',
       formNeedPlaceholder: 'Briefly describe your business, goal, or paste your current URL.',
       formSubmitBtn: 'Request web proposal',
       formErrorRequired: 'Please enter your name and project details to continue.',
       formErrorEmail: 'Please enter a valid email address.',
       formSentTitle: 'Web inquiry sent!',
       formSentSubtitle:
-        'I have received your inquiry in my inbox and will reply directly soon. Direct WhatsApp is also available below.',
+        'I have received your inquiry and will reply soon. Direct WhatsApp is also available below.',
     },
     legalNoticePage: {
       seo: {
@@ -2057,18 +2006,18 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       privacyPolicy: 'Política de Privacitat',
     },
     homeLinks: {
-      viewCaseDocpath: 'Veure cas complet: DocPath',
-      viewCaseZrsoc: 'Veure cas complet: ZRSOC',
-      viewFullTrajectory: 'Veure la meua trajectòria completa',
+      viewCaseDocpath: 'Veure cas DocPath',
+      viewCaseZrsoc: 'Veure cas ZRSOC',
+      viewFullTrajectory: 'Veure trajectòria completa',
     },
     docpath: {
       slug: '/caso-docpath',
       seo: {
-        title: 'Cas DocPath | Redisseny UI/UX de Suite SaaS B2B i Materials Comercials',
+        title: 'Cas DocPath | Redisseny UI/UX de Suite SaaS B2B',
         description:
-          'Descobreix com vaig liderar el redisseny de la interfície de la suite SaaS CCM/CLM de DocPath, el seu Design System en Figma i el suport visual comercial a LATAM.',
+          'Redisseny d’interfície de la suite SaaS CCM/CLM de DocPath, Design System en Figma i suport comercial a LATAM.',
       },
-      backHome: 'Tornar a l’Inici',
+      backHome: 'Tornar a l’inici',
       otherCaseLabel: 'Següent cas: ZRSOC',
       otherCaseRoute: '/caso-zrsoc',
       eyebrow: 'CAS D’ESTUDI · SAAS B2B · +20 PAÏSOS',
@@ -2080,36 +2029,36 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       ],
       h1: 'Redisseny UI/UX i Sistema Visual per a Suite SaaS B2B',
       subtitle:
-        'Disseny d’interfície d’usuari, construcció de Design System escalable en Figma i peces de captació comercial per a programari empresarial present en més de 20 països.',
+        'Interfície de producte, Design System en Figma i peces comercials per a programari B2B actiu en més de 20 països.',
       heroImage: '/assets/aistudio/01_DocPath_f2335acd.jpeg',
       heroImageAlt: 'Redisseny UI/UX i Design System modular per a la suite SaaS DocPath',
       contextTitle: 'Context',
       contextText:
-        'DocPath és una companyia multinacional especialitzada en solucions de programari per a la gestió documental empresarial (CCM/CLM), operant en més de 20 països per a grans bancs, asseguradores i corporacions. Com a UX/UI Designer & Graphic Designer (Set. 2024 – Nov. 2025), em vaig integrar per impulsar la modernització visual dels seus productes digitals dins la transició cap a un model SaaS.',
+        'DocPath desenvolupa programari empresarial de gestió documental (CCM/CLM) en +20 països per a banca, assegurances i grans corporacions. Entre set. 2024 i nov. 2025 em vaig sumar com a UX/UI & Graphic Designer per modernitzar les seues interfícies i canals comercials en plena transició a SaaS.',
       challengeTitle: 'El Repte',
       challengeText:
-        'El programari comptava amb una arquitectura robusta, però la seua interfície necessitava actualitzar-se als estàndards web moderns i la comunicació visual estava fragmentada entre landings, fullets i presentacions comercials durant l’expansió a nous mercats.',
+        'El programari tenia una base tècnica sòlida, però la seua interfície estava desactualitzada i el material comercial (landings, fullets i presentacions) estava dispers en plena expansió internacional.',
       whatIDidTitle: 'Què Vaig Fer',
       whatIDidItems: [
         {
           index: '01',
           title: 'Redisseny UI i Sistema de Disseny en Figma',
           description:
-            'Vaig liderar la reestructuració visual completa de la suite web de DocPath amb un Design System modular en Figma basat en components reutilitzables, variants complexes, estats interactius i tokens de disseny, documentant el hand-off per a frontend.',
+            'Vaig reestructurar la suite web amb un Design System modular en Figma: components, variants, estats interactius, tokens i hand-off documentat per a frontend.',
           tags: ['Figma', 'Design Tokens', 'Component Variants', 'Hand-off Frontend'],
         },
         {
           index: '02',
           title: 'Ecosistema de Vendes i Materials Comercials',
           description:
-            'Vaig dissenyar landing pages orientades a conversió B2B, one-pagers, brochures tècnics, infografies, presentacions executives i plantilles escalables en HubSpot (després de la capacitació oficial de 5 setmanes el 2025).',
+            'Vaig dissenyar landings B2B, one-pagers, brochures tècnics, infografies, decks executius i plantilles en HubSpot després de completar la seua formació oficial de 5 setmanes el 2025.',
           tags: ['Landing Pages B2B', 'HubSpot Templates', 'One-pagers & Brochures'],
         },
         {
           index: '03',
           title: 'Producció Visual amb IA',
           description:
-            'Vaig integrar eines d’IA generativa (Gemini, Leonardo AI) juntament amb Envato Pro per agilitzar actius visuals i material publicitari.',
+            'Vaig integrar Gemini i Leonardo AI juntament amb Envato Pro per agilitzar recursos visuals i campanyes mantenint coherència corporativa.',
           tags: ['Gemini', 'Leonardo AI', 'Envato Pro'],
         },
       ],
@@ -2118,41 +2067,38 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         {
           label: 'Desenvolupament Frontend',
           value: 'Iteració àgil',
-          detail:
-            'Reducció dràstica en temps d’iteració gràfica gràcies al Design System documentat en Figma.',
+          detail: 'Menys temps entre disseny i codi gràcies al sistema documentat en Figma.',
         },
         {
           label: 'Escalabilitat UI',
           value: 'Suite homogènia',
-          detail: 'Consistència visual homogènia entre mòduls de la suite SaaS.',
+          detail: 'Criteri visual unificat entre tots els mòduls de la suite SaaS.',
         },
         {
           label: 'Conversió Comercial',
           value: '5 contractes LATAM',
           detail:
-            'Acompanyament gràfic en el tancament de 5 contractes amb grans empreses a LATAM (Brasil, Xile, Argentina, Colòmbia i Mèxic) en menys d’un any.',
+            'Suport gràfic en el tancament de 5 contractes corporatius a Brasil, Xile, Argentina, Colòmbia i Mèxic.',
         },
         {
           label: 'Captació de Leads',
           value: 'Flux HubSpot',
-          detail:
-            'Flux constant de prospectes qualificats mitjançant noves plantilles web i emails optimitzats en HubSpot.',
+          detail: 'Captació contínua mitjançant plantilles web i emails optimitzats en HubSpot.',
         },
       ],
       ctaTitle: 'El teu producte SaaS necessita una interfície clara i escalable?',
-      ctaSubtitle:
-        'Dissenys que connecten la complexitat tècnica amb la claredat visual que necessiten els teus clients.',
+      ctaSubtitle: 'Disseny clar per a traduir producte tècnic en valor visible.',
       ctaPrimary: 'Treballem en el teu projecte',
-      ctaSecondary: 'Veure la meua trajectòria completa',
+      ctaSecondary: 'Veure trajectòria completa',
     },
     zrsoc: {
       slug: '/caso-zrsoc',
       seo: {
         title: 'Cas ZRSOC | Web Design System, UI/UX i Identitat Digital',
         description:
-          'Arquitectura de disseny web i desenvolupament d’un Web Design System en Figma basat en Atomic Design per a Zulma Reyo School of Consciousness.',
+          'Web Design System en Figma amb Atomic Design i identitat digital per a Zulma Reyo School of Consciousness.',
       },
-      backHome: 'Tornar a l’Inici',
+      backHome: 'Tornar a l’inici',
       otherCaseLabel: 'Cas anterior: DocPath',
       otherCaseRoute: '/caso-docpath',
       eyebrow: 'CAS D’ESTUDI · WEB DESIGN SYSTEM · ATOMIC DESIGN',
@@ -2164,36 +2110,36 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       ],
       h1: 'Web Design System i Identitat Digital per a ZRSOC',
       subtitle:
-        'Estructuració visual escalable, disseny UI/UX de plataforma web i producció d’actius gràfics d’alta consistència per a una institució educativa internacional.',
+        'Sistema visual escalable en Figma, UI/UX web i peces gràfiques consistents per a una institució educativa internacional.',
       heroImage: '/assets/aistudio/02_ZRSOC_31dca381.jpeg',
       heroImageAlt: 'Web Design System en Figma amb Atomic Design i identitat digital per a ZRSOC',
       contextTitle: 'Context',
       contextText:
-        'Zulma Reyo School of Consciousness (Alquimia Interior) és una institució internacional dedicada a programes de desenvolupament personal i coneixement intuïtiu avançat. Des de novembre de 2025 fins a l’actualitat, treballe com a Graphic Designer & UX/UI Designer liderant el sistema web i la coherència visual digital.',
+        'Zulma Reyo School of Consciousness (Alquimia Interior) imparteix programes internacionals de desenvolupament personal. Des de novembre de 2025 lidere com a Graphic & UX/UI Designer el seu sistema web i la coherència gràfica entre canals.',
       challengeTitle: 'El Repte',
       challengeText:
-        'L’escola gestionava un volum creixent de contingut formatiu, esdeveniments i publicacions digitals sense una estructura de disseny unificada que permetera publicar noves pàgines i recursos amb rapidesa.',
+        'El volum de cursos, esdeveniments i publicacions creixia ràpid sense un sistema unificat que permetera llançar pàgines i peces amb agilitat i estil propi.',
       whatIDidTitle: 'Què Vaig Fer',
       whatIDidItems: [
         {
           index: '01',
           title: 'Web Design System en Figma (Atomic Design)',
           description:
-            'Vaig dissenyar des de zero el Web Design System aplicant Atomic Design; foundations (tipografies, paletes, espaiat i grids) i biblioteca completa des d’àtoms i molècules fins a organismes complexos.',
+            'Vaig crear des de zero el sistema web en Figma amb Atomic Design: foundations (tipografia, color, espaiat, grids) i llibreria escalable d’àtoms, molècules i organismes.',
           tags: ['Atomic Design', 'Foundations', 'Àtoms · Molècules · Organismes'],
         },
         {
           index: '02',
           title: 'Direcció Visual Digital i Interfície Web',
           description:
-            'Vaig establir pautes formals de maquetació web i vaig unificar l’estil visual entre interfície web, dossiers en PDF, portades de mòduls i presentacions.',
+            'Vaig definir pautes de maquetació per a noves seccions web i vaig alinear el llenguatge visual en dossiers PDF, portades de mòduls i presentacions.',
           tags: ['Maquetació Web', 'Dossiers PDF', 'Presentacions'],
         },
         {
           index: '03',
           title: 'Optimització de Continguts i Gràfics amb IA',
           description:
-            'Vaig implementar un flux optimitzat per a xarxes socials i YouTube amb plantilles i miniatures integrant ChatGPT, Gemini, Canva AI i Adobe Firefly.',
+            'Vaig muntar un flux àgil per a xarxes i miniatures de YouTube recolzat en ChatGPT, Gemini, Canva AI i Adobe Firefly.',
           tags: ['YouTube Thumbnails', 'ChatGPT & Gemini', 'Adobe Firefly'],
         },
       ],
@@ -2202,79 +2148,77 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         {
           label: 'Infraestructura Web',
           value: 'Escalable',
-          detail: 'Infraestructura escalable per a crear noves pàgines i landings en menys temps.',
+          detail: 'Base modular per a publicar noves pàgines i landings en molt menys temps.',
         },
         {
           label: 'Coherència de Marca',
           value: 'Multiplataforma',
-          detail: 'Coherència de marca entre web oficial, materials d’estudi i canals externs.',
+          detail: 'Identitat coherent entre web oficial, materials d’estudi i canals externs.',
         },
         {
           label: 'Velocitat de Llançament',
           value: 'Producció àgil',
-          detail: 'Producció agilitzada davant llançaments de cursos o esdeveniments globals.',
+          detail: 'Ritme constant per a llançaments de cursos i esdeveniments globals.',
         },
       ],
-      ctaTitle: 'Busques elevar la presència digital i interfície de la teua marca?',
-      ctaSubtitle:
-        'Construïsc sistemes visuals que garanteixen coherència, elegància i velocitat de treball.',
+      ctaTitle: 'Vols ordenar la presència digital de la teua marca?',
+      ctaSubtitle: 'Construïsc sistemes visuals que donen coherència i velocitat de treball.',
       ctaPrimary: 'Iniciar una conversa',
-      ctaSecondary: 'Explorar el meu perfil professional',
+      ctaSecondary: 'Veure trajectòria completa',
     },
     trajectoryPage: {
       seo: {
         title: 'Trajectòria Professional | Erick Navarrete — Visual & UI Designer',
         description:
-          'Perfil professional, història laboral i stack tècnic d’Erick Navarrete (+10 anys d’experiència). Dissenyador UI/UX i Gràfic disponible per a equips i projectes.',
+          'Experiència professional, etapes i stack d’Erick Navarrete (+10 anys). Dissenyador UI/UX i Gràfic disponible per a equips i projectes.',
       },
-      backHome: 'Tornar a l’Inici',
-      eyebrow: 'PERFIL PROFESSIONAL · +10 ANYS D’EXPERIÈNCIA',
-      h1: 'Trajectòria & Perfil Professional',
+      backHome: 'Tornar a l’inici',
+      eyebrow: 'TRAJECTÒRIA I CRITERI · ESPANYA',
+      h1: 'Trajectòria i Perfil',
       subtitle:
-        'Erick Navarrete — Graphic, Visual & UI Designer. +10 anys transformant complexitat visual en interfícies clares, marques sòlides i sistemes de disseny escalables.',
+        'Erick Navarrete — Graphic, Visual & UI Designer. +10 anys ordenant interfícies clares, marques i sistemes de disseny escalables.',
       availabilityTitle: 'Disponibilitat i Perfil',
       availabilityItems: [
         {
-          label: 'Ubicació i disponibilitat',
-          value: 'Residència a Espanya (Oliva / Gandia / València / Palma de Mallorca).',
+          label: 'Ubicació',
+          value: 'Espanya (Oliva, Gandia, València i Palma de Mallorca).',
         },
         {
           label: 'Modalitat',
-          value: 'Remot, Híbrid o Presencial. Obert a mobilitat i reubicació per projecte o posició.',
+          value: 'Remot, híbrid o presencial. Obert a mobilitat.',
         },
         {
           label: 'Col·laboració',
-          value:
-            'Incorporació a equips de producte, departaments de disseny o agències digitals, i disponible per a projectes independents seleccionats.',
+          value: 'Equips de producte, disseny o agències, i projectes independents.',
         },
       ],
-      valueTitle: 'El Que Aporte al Teu Equip Des del Dia 1',
+      valueTitle: 'El Que Aporte Des del Dia 1',
       valueItems: [
         {
           index: '01',
-          title: 'Criteri Visual i Autonomia',
+          title: 'Criteri i Autonomia',
           description:
-            '+10 anys resolent comunicació gràfica i disseny d’interfície amb decisions fonamentades sense supervisió constant.',
+            '+10 anys resolent marca i interfície amb decisions clares i sense supervisió constant.',
         },
         {
           index: '02',
-          title: 'Sistemes Escalables en Figma',
+          title: 'Sistemes en Figma',
           description:
-            'Llibreries de components ordenades, accessibles i documentades amb Atomic Design i Design Tokens.',
+            'Components ordenats amb Atomic Design i tokens llestos per a disseny i desenvolupament.',
         },
         {
           index: '03',
-          title: 'Comunicació Fluida Cross-Team',
+          title: 'Treball Cross-Team',
           description:
-            'Experiència directa amb desenvolupadors frontend/backend, màrqueting, copywriters i product owners.',
+            'Coordinació diària amb desenvolupament, màrqueting, copy i producte sense friccions.',
         },
         {
           index: '04',
           title: 'Idiomes',
-          description: 'Espanyol nadiu + Anglès B2 per a entorns internacionals.',
+          description: 'Espanyol nadiu · Anglès B2 per a entorns internacionals.',
         },
       ],
-      experienceTitle: 'Experiència Professional Completa',
+      experienceTitle: 'Experiència per Etapes',
       experienceItems: [
         {
           index: '01',
@@ -2283,8 +2227,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: 'Nov. 2025 – Actualitat',
           location: 'Espanya · Remot',
           summary:
-            'Disseny de Web Design System en Figma sota Atomic Design, pautes de maquetació web i peces/miniatures per a xarxes i YouTube amb ChatGPT, Gemini, Canva AI i Firefly.',
-          highlights: ['Web Design System (Atomic Design)', 'Direcció Visual Web', 'YouTube & IA'],
+            'Enfocament: Web Design System en Figma (Atomic Design) i direcció visual institucional. · Aportació: Maquetació web, dossiers PDF i peces per a xarxes/YouTube amb ChatGPT, Gemini, Canva AI i Firefly.',
+          highlights: ['Web Design System', 'Direcció Visual Web', 'YouTube & IA'],
           caseLink: {
             label: 'Veure cas ZRSOC',
             route: '/caso-zrsoc',
@@ -2297,8 +2241,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: 'Set. 2024 – Nov. 2025',
           location: 'Espanya',
           summary:
-            'Lideratge del redisseny UI/UX de suite CCM/CLM en transició SaaS, Design System en Figma, materials per a expansió a LATAM (5 contractes amb grans corporacions) i plantilles en HubSpot.',
-          highlights: ['Redisseny Suite CCM/CLM', '5 contractes a LATAM', 'HubSpot Training 2025'],
+            'Enfocament: Redisseny UI/UX de suite CCM/CLM i Design System en Figma. · Aportació: Landings, brochures i plantilles HubSpot (formació oficial 2025), acompanyant el tancament de 5 contractes a LATAM.',
+          highlights: ['Suite CCM/CLM', '5 contractes LATAM', 'HubSpot 2025'],
           caseLink: {
             label: 'Veure cas DocPath',
             route: '/caso-docpath',
@@ -2311,8 +2255,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: 'Nov. 2023 – Set. 2024',
           location: 'Espanya',
           summary:
-            'Webs i landing pages en WordPress i Elementor Pro, identitats de marca, manuals gràfics i peces per a xarxes i performance marketing.',
-          highlights: ['WordPress & Elementor Pro', 'Identitats de Marca', 'Performance Marketing'],
+            'Enfocament: Disseny web en WordPress i Elementor Pro i identitat visual. · Aportació: Landings, manuals de marca i peces per a campanyes de performance marketing.',
+          highlights: ['WordPress & Elementor Pro', 'Identitats de Marca', 'Performance'],
         },
         {
           index: '04',
@@ -2321,8 +2265,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: '2022 – 2023',
           location: 'Argentina, Mèxic i Xile · Remot',
           summary:
-            'Membre fundador (equity) en equip multidisciplinari de 10 persones; disseny UI de plataforma digital, arquitectura de marca i pitch deck per a inversors.',
-          highlights: ['Equity Founding Team', 'UI de Plataforma Digital', 'Pitch Deck Inversors'],
+            'Enfocament: Disseny UI de plataforma digital i arquitectura de marca (equip fundador amb equity). · Aportació: Producte treballat en equip de 10 persones i pitch deck per a inversors.',
+          highlights: ['Equity Founding Team', 'UI Plataforma', 'Pitch Deck'],
         },
         {
           index: '05',
@@ -2331,8 +2275,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: '2018 – 2022',
           location: 'Argentina',
           summary:
-            'Campanyes gràfiques impreses i digitals, identitats visuals, logotips i gestió integral de projectes.',
-          highlights: ['Campanyes 360°', 'Logotips i Identitat', 'Gestió Integral'],
+            'Enfocament: Campanyes impreses i digitals, branding i logotips. · Aportació: Direcció i entrega integral de peces des del concepte fins a producció final.',
+          highlights: ['Campanyes 360°', 'Identitat Visual', 'Entrega Integral'],
         },
         {
           index: '06',
@@ -2341,7 +2285,7 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           period: '2014 – 2021',
           location: 'Argentina',
           summary:
-            'Comunicació visual de 7 programes educatius provincials i nacionals, materials pedagògics, editorials i campanyes públiques.',
+            'Enfocament: Comunicació visual per a 7 programes educatius provincials i nacionals. · Aportació: Disseny editorial, material pedagògic i campanyes públiques en equip multidisciplinari.',
           highlights: ['7 Programes Educatius', 'Disseny Editorial', 'Campanyes Públiques'],
         },
       ],
@@ -2378,23 +2322,22 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         {
           title: 'Tecnicatura Superior en Disseny Gràfic',
           institution: 'Instituto Superior Manuel Belgrano, Mendoza',
-          detail: 'Base acadèmica sòlida en comunicació visual, tipografia i disseny editorial.',
+          detail: 'Base en comunicació visual, tipografia i disseny editorial.',
         },
         {
           title: 'Capacitació oficial HubSpot Email Marketing & Templates',
           institution: 'Equip oficial de HubSpot · 5 setmanes (2025)',
-          detail: 'Implementació escalable de plantilles i fluxos de captació.',
+          detail: 'Plantilles modulars i fluxos de captació en HubSpot.',
         },
         {
           title: 'Formació contínua en UI/UX, Design Systems, Frontend Bàsic i Product Design',
           institution: 'Platzi',
-          detail: 'Actualització constant en sistemes de disseny i producte digital.',
+          detail: 'Actualització contínua en sistemes de disseny i producte digital.',
         },
       ],
-      ctaTitle: 'Creus que el meu perfil encaixa amb el que el teu equip necessita?',
-      ctaSubtitle:
-        'Estic preparat per aportar criteri visual, velocitat d’execució i disseny escalable a la teua empresa o projecte.',
-      ctaDownloadCv: 'Descarregar CV Complet en PDF',
+      ctaTitle: 'El meu perfil encaixa amb el que el teu equip necessita?',
+      ctaSubtitle: 'Preparat per a sumar criteri visual, ritme i sistemes clars al teu projecte.',
+      ctaDownloadCv: 'Descarregar CV en PDF',
       ctaEmail: 'Contactar per Email',
       ctaLinkedin: 'LinkedIn',
       ctaFormLink: 'Anar al formulari ràpid',
@@ -2414,16 +2357,16 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       seo: {
         title: 'Disseny Web per a Negocis a Espanya | Erick Navarrete',
         description:
-          'Dissenye webs netes, ràpides i a mida per a negocis a Espanya perquè entenguen què fas en segons i et contacten sense dubtar.',
+          'Webs netes, ràpides i a mida perquè entenguen què fas en segons i et contacten sense dubtar.',
       },
-      backHome: 'Tornar al portfolio',
+      backHome: 'Tornar a l’inici',
       eyebrow: 'DISSENY WEB PER A NEGOCIS · ESPANYA',
       h1: 'Si la teua web està mal feta, se’n van a la teua competència.',
       subtitle:
-        'Quan algú entra a avaluar el teu negoci i troba confusió, lentitud o un disseny antiquat, tanca la pestanya i li escriu a un altre. Dissenye webs netes, ràpides i pensades perquè entenguen què fas en segons i et contacten sense dubtar.',
+        'Si algú entra al teu negoci i troba lentitud o desordre, tanca la pestanya i escriu a un altre. Dissenye webs ràpides i clares perquè entenguen què fas en segons.',
       heroWhatsappCta: 'Parlar per WhatsApp',
       heroFormCta: 'Demanar proposta web',
-      heroHighlights: ['Disseny 100 % a mida', 'Ràpida en mòbil', 'Tracte directe'],
+      heroHighlights: ['Disseny a mida', 'Ràpida en mòbil', 'Tracte directe'],
       browserShowcase: {
         domain: 'elteunegoci.es',
         tabLegacy: 'Web actual ❌',
@@ -2431,7 +2374,7 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         deviceDesktop: 'Desktop',
         deviceMobile: 'Mòbil',
         footerHint:
-          'Fes clic amunt per a comparar com veu el teu client una web confusa enfront d’una web clara.',
+          'Fes clic amunt per a comparar una web confusa enfront d’una web clara.',
         legacy: {
           brand: 'EMPRESA S.L.',
           navItems: [
@@ -2445,9 +2388,9 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
             'Contacte',
           ],
           headline: 'Benvinguts a la nostra pàgina oficial — Qualitat i compromís des de 2008',
-          body: 'Som una organització multidisciplinària amb àmplia experiència que ofereix tota classe de solucions integrals adaptades a cada client, treballant amb dedicació, excel·lència corporativa i millora contínua en múltiples sectors des de fa anys.',
+          body: 'Som una organització multidisciplinària amb àmplia experiència que ofereix tota classe de solucions integrals adaptades a cada client amb excel·lència corporativa i millora contínua des de fa anys.',
           buriedCta: 'Enviar consulta',
-          alertTag: '⚠ Tarda a carregar · No queda clar què vens · Sense botó clar en mòbil',
+          alertTag: '⚠ Lenta · Oferta confusa · Sense CTA clar en mòbil',
         },
         redesigned: {
           brand: 'El Teu Negoci',
@@ -2475,44 +2418,38 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
       },
       costEyebrow: '01 · EL COST D’UNA WEB DESCUIDADA',
       costTitle: 'No és només estètica: són diners que s’escapen cada setmana',
-      costSubtitle:
-        'Cada punt de fricció a la teua pàgina redueix les probabilitats que un client real et telefone o t’escriga.',
+      costSubtitle: 'Cada trava a la teua pàgina redueix les telefonades i consultes reals.',
       costBlocks: [
         {
           title: '01 · Perds confiança en 3 segons',
           description:
-            'Abans de telefonar-te, el client et compara a Google amb 3 negocis més. Una web vella o desordenada transmet abandó encara que el teu servei siga excel·lent.',
+            'El client et compara a Google amb 3 negocis més. Una web vella o desordenada transmet abandó encara que treballes bé.',
           scenarioTag: 'PRIMERA IMPRESSIÓ',
-          scenarioDetail:
-            'El visitant decideix si confia en la teua marca abans de llegir el segon paràgraf.',
+          scenarioDetail: 'Qui entra decideix si confia en el teu negoci abans de llegir el segon paràgraf.',
         },
         {
           title: '02 · Perds visites des del mòbil',
           description:
-            'Més del 70 % dels teus clients entren des del telèfon. Si han de fer zoom, esperar que carregue o buscar on escriure’t, se’n van.',
+            'Més del 70 % entra des del telèfon. Si han de fer zoom o buscar on escriure’t, se’n van.',
           scenarioTag: 'EXPERIÈNCIA MÒBIL',
-          scenarioDetail:
-            'Un botó tapat o un menú trencat en smartphone talla la consulta a l’instant.',
+          scenarioDetail: 'Un botó ocult o un menú trencat en mòbil frena la consulta a l’instant.',
         },
         {
           title: '03 · Perds consultes davant qui comunica millor',
           description:
-            'No sempre guanya el millor negoci, sinó el que explica més clar què fa, per a qui i quin és el següent pas.',
+            'No sempre guanya el millor servei, sinó el que explica més clar què fa i quin és el següent pas.',
           scenarioTag: 'CLAREDAT COMERCIAL',
-          scenarioDetail:
-            'Qui ordena millor la seua proposta converteix més visites en pressupostos reals.',
+          scenarioDetail: 'Una proposta ordenada converteix més visites en pressupostos reals.',
         },
       ],
       processEyebrow: '02 · COM HO RESOLGUEM',
       processTitle: 'Una web clara, ràpida i llesta per a captar clients',
-      processSubtitle:
-        'Selecciona cada fase per a veure com transformem la teua web pas a pas dins del mockup interactiu.',
+      processSubtitle: 'Prem cada fase per a veure com passa la teua web del desordre a captar clients.',
       processSteps: [
         {
           tabLabel: '01 · Missatge',
           title: '01 · Ordenem el teu missatge i estructura',
-          description:
-            'Definim què ofereixes, què et diferencia i quina acció vols que faça el visitant en entrar.',
+          description: 'Definim què ofereixes, què et diferencia i quina acció vols que faça qui entra.',
           mockupHeader: 'FASE 01 · ARQUITECTURA DE MISSATGE',
           mockupUrl: 'elteunegoci.es/estructura',
           mockupBadge: 'WIREFRAME CLAR',
@@ -2520,29 +2457,28 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
             {
               id: 'hook',
               label: 'Titular directe',
-              detail: 'Què fas i quin problema resols en una sola frase llegible amunt.',
+              detail: 'Què fas i què resols en una sola frase amunt.',
             },
             {
               id: 'proof',
               label: 'Diferencial real',
-              detail: 'Per què triar-te davant d’altres opcions sense paraules buides.',
+              detail: 'Motius concrets per a triar-te sense farciment.',
             },
             {
               id: 'cta',
               label: 'Únic objectiu',
-              detail: 'Un botó clar per a demanar cita, pressupost o parlar per WhatsApp.',
+              detail: 'Botó visible per a demanar cita, pressupost o WhatsApp.',
             },
           ],
           previewHeadline: 'El teu servei explicat en 5 segons, sense marrades.',
-          previewSubcopy:
-            'Estructura ordenada perquè el client sàpia què contracta abans de fer scroll.',
+          previewSubcopy: 'Estructura clara per a saber què contracten abans de fer scroll.',
           previewAction: 'Validar arquitectura',
         },
         {
           tabLabel: '02 · Disseny UI',
           title: '02 · Dissenyem a mida amb criteri UI',
           description:
-            'Sense plantilles pesades ni farciment: jerarquia visual neta, tipografia llegible i adaptació real a mòbil i escriptori.',
+            'Jerarquia visual neta, tipografia llegible i adaptació real a mòbil i escriptori.',
           mockupHeader: 'FASE 02 · SISTEMA VISUAL EN FIGMA',
           mockupUrl: 'elteunegoci.es/disseny-ui',
           mockupBadge: 'UI A MIDA',
@@ -2550,29 +2486,27 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
             {
               id: 'type',
               label: 'Tipografia llegible',
-              detail: 'Contrast AA/AAA i mides pensades per a llegir còmode en mòbil.',
+              detail: 'Contrast AA/AAA i mides còmodes en mòbil.',
             },
             {
               id: 'grid',
               label: 'Jerarquia visual',
-              detail: 'Blocs respirats que guien la vista directament cap al contacte.',
+              detail: 'Blocs nets que porten la vista directe al contacte.',
             },
             {
               id: 'mobile',
               label: 'Responsive real',
-              detail: 'Adaptació exacta a pantalles xicotetes sense elements tallats.',
+              detail: 'Ajust exacte en pantalles xicotetes sense talls.',
             },
           ],
-          previewHeadline: 'Imatge sòlida que projecta el nivell real de la teua faena.',
-          previewSubcopy:
-            'Estètica pròpia coherent amb la teua marca, neta en escriptori i àgil en telèfon.',
+          previewHeadline: 'Imatge sòlida a l’altura real de la teua faena.',
+          previewSubcopy: 'Estètica coherent amb la teua marca, àgil en telèfon i ordinador.',
           previewAction: 'Revisar vista UI',
         },
         {
           tabLabel: '03 · Publicació',
           title: '03 · Publiquem amb contacte directe i RGPD',
-          description:
-            'Botons llestos a WhatsApp, email i formulari funcional, velocitat optimitzada i base legal neta.',
+          description: 'WhatsApp, email i formulari llestos, càrrega ràpida i base legal al dia.',
           mockupHeader: 'FASE 03 · LLANÇAMENT I CAPTACIÓ',
           mockupUrl: 'elteunegoci.es/publicada',
           mockupBadge: 'LLESTA PER A CONVERTIR',
@@ -2580,22 +2514,21 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
             {
               id: 'wa',
               label: 'WhatsApp & Email',
-              detail: 'Accessos en 1 clic amb missatge preparat per a evitar consultes buides.',
+              detail: 'Accés en 1 clic amb missatge preparat.',
             },
             {
               id: 'speed',
               label: 'Càrrega lleugera',
-              detail: 'Sense scripts pesats ni bàners molestos innecessaris.',
+              detail: 'Sense scripts pesats ni bàners molestos.',
             },
             {
               id: 'rgpd',
               label: 'RGPD net',
-              detail: 'Textos legals clars i domini registrat sempre al teu nom.',
+              detail: 'Textos legals clars i domini al teu nom.',
             },
           ],
-          previewHeadline: 'Web ràpida en marxa, teua al 100 % i sense permanències.',
-          previewSubcopy:
-            'Llista per a rebre consultes des del mòbil o des de campanyes des del primer dia.',
+          previewHeadline: 'Web ràpida en marxa, 100 % teua i sense permanències.',
+          previewSubcopy: 'Llista per a rebre consultes des del primer dia.',
           previewAction: 'Provar contacte directe',
         },
       ],
@@ -2603,7 +2536,7 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         eyebrow: '03 · CERCA MÒBIL · DECISIÓ RÀPIDA',
         title: 'El teu client et busca al mòbil. Si el recorregut falla, se’n va amb un altre.',
         subtitle:
-          'Al voltant del 73 % de les cerques locals comencen al mòbil, el 84 % consulta en línia abans de decidir a qui telefonar o visitar i el 75 % tria en menys de 30 minuts.',
+          'El 73 % de les cerques locals comencen al mòbil, el 84 % revisa online abans de telefonar i el 75 % decideix en menys de 30 minuts.',
         metrics: [
           { value: '73 %', label: 'cerques locals en mòbil' },
           { value: '84 %', label: 'consulta online abans d’anar' },
@@ -2622,13 +2555,12 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           snippet: 'Web verificada · Resposta ràpida i cita online.',
           actionBtn: 'Obrir web al mòbil',
           webBadge: 'MÒBIL OPTIMITZAT · CÀRREGA RÀPIDA',
-          webHeadline: 'Atenció professional sense esperes a Espanya',
-          webSubcopy: 'Explica què fas en segons i mostra el botó de contacte amunt.',
+          webHeadline: 'Atenció professional sense esperes',
+          webSubcopy: 'Explica què fas en segons i mostra el contacte amunt.',
           webPrimaryBtn: 'Demanar cita / consulta',
           webSecondaryBtn: 'WhatsApp directe',
           confirmTitle: 'Cita / consulta enviada',
-          confirmDetail:
-            'El teu client completa la sol·licitud en segons des del telèfon i rep confirmació immediata.',
+          confirmDetail: 'El client envia la seua sol·licitud des del mòbil en segons.',
           confirmBadge: 'Consulta captada ✓',
         },
         badSteps: {
@@ -2639,13 +2571,11 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           snippet: 'Sense enllaç clar o pàgina antiga sense adaptar.',
           actionBtn: 'Intentar obrir web',
           errorTitle: 'La web tarda o es veu tallada en mòbil',
-          errorDetail:
-            'Textos diminuts, error de càrrega o cap botó visible per a demanar cita des del telèfon.',
+          errorDetail: 'Textos diminuts, càrrega lenta i cap botó visible per a contactar.',
           errorTag: 'Fricció crítica ✕',
           errorActionBtn: 'Eixir i tornar a Google',
           lostTitle: 'L’usuari torna a Google i tria un altre',
-          lostDetail:
-            'En menys de 30 segons tanca la teua fitxa i escriu a la següent opció que sí que té web clara.',
+          lostDetail: 'En 30 segons tanca la teua fitxa i escriu a la següent opció.',
           competitorName: 'Competència · Web clara i cita en 1 clic',
           lostBadge: 'Client perdut ✕',
         },
@@ -2658,23 +2588,23 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         card1Pills: ['Peluquería Lucía', 'Taller Martín', 'Reformas Pérez'],
         card1FooterLabel: 'Exemples de demo',
         card2Title: 'Feta per al mòbil.',
-        card2Subtitle: 'Que és des d’on et busquen.',
+        card2Subtitle: 'Des d’on et busquen els teus clients.',
         card2CallBtn: 'Telefonar',
         card2WhatsappBtn: 'WhatsApp',
         card3Title: 'WhatsApp i formulari.',
-        card3Subtitle: 'Que t’escriguen sense buscar el teu número.',
+        card3Subtitle: 'Perquè escriguen sense buscar el teu número.',
         card3ChatMsg: 'Hola, volia demanar cita per a dijous de vesprada.',
         card3FormLabel: 'Formulari de la teua web',
         card3FormMsg: 'Hola, volia demanar pressupost per a reformar el bany.',
         card4Title: 'Domini al teu nom.',
-        card4Subtitle: 'Registre al teu nom des del primer dia i gestió clara de renovació.',
+        card4Subtitle: 'Registrat al teu nom des del primer dia.',
         card4Domain: 'elteunegoci.com',
         card4OwnerLabel: 'Titular:',
         card4OwnerValue: 'El teu negoci',
         card4PropertyLabel: 'Propietat:',
         card4PropertyValue: '100 % teua des del dia 1',
         card5Title: 'Connectada amb Google.',
-        card5Subtitle: 'SEO bàsic i la teua fitxa de Google Business apuntant a la web.',
+        card5Subtitle: 'SEO base i fitxa de Google Business apuntant a la web.',
         card5BusinessName: 'Taller Martín · Obert',
         card5Status: 'Google Business · Enllaçat',
         card5Actions: ['Lloc web', 'Com arribar-hi', 'Telefonar'],
@@ -2683,11 +2613,11 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         card6Docs: ['Avís legal', 'Política de privacitat'],
         card6Note: 'Sense cookies analítiques ni rastrejadors de tercers.',
         card7Title: 'Sense cookies.',
-        card7Subtitle: 'No necessita avís invasiu i carrega a l’instant.',
+        card7Subtitle: 'Sense bàners invasius i càrrega instantània.',
         card7Row1: '🔒 La connexió és segura',
         card7Row2: '🍪 Cookies: 0 en ús',
         card8Title: 'Publicació comprovada.',
-        card8Subtitle: 'Abans d’entregar-te-la, revisem en viu que tot funciona.',
+        card8Subtitle: 'Revisem amb tu en viu que tot funciona.',
         card8Checks: [
           'En el mòbil i en l’ordinador',
           'Botó de WhatsApp',
@@ -2702,73 +2632,72 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           {
             question: 'Tinc molta faena, per a què vull una web?',
             answer:
-              'Quan tens molta faena, una web ben produïda ordena com presentes el que fas i filtra millor les consultes: explica la teua proposta amb claredat sense haver de repetir el mateix una vegada i una altra, i deixa una base preparada per a impulsar noves campanyes o serveis.',
+              'Precisament per a ordenar el que ofereixes, filtrar consultes i no repetir sempre el mateix. A més deixa llesta una base sòlida per a futures campanyes.',
           },
           {
             question: 'Ja tinc web.',
             answer:
-              'Tenir una web muntada no sempre vol dir que estiga ben produïda ni al dia. Podem revisar el que ja existeix per a detectar peces desactualitzades, incoherències visuals o seccions que convinga refer o ordenar des de zero sense perdre el que sí que et serveix.',
+              'Podem auditar l’actual per a detectar parts antiquades o confuses i refer el que frena consultes sense perdre el que sí que funciona.',
           },
           {
             question: 'I si després de publicar vull fer canvis o afegir alguna cosa?',
             answer:
-              'Una vegada acabada la producció inicial, pots demanar ajustos puntuals, noves seccions o millores visuals quan ho necessites. Si només són retocs menors o puntuals, es pressuposten o resolen segons el cas; si impliquen ampliar l’estructura o afegir blocs nous, es planifiquen com una nova etapa.',
+              'Pots demanar ajustos puntuals o noves seccions quan ho necessites; els retocs menors es resolen ràpid i les ampliacions es pressuposten a banda.',
           },
           {
             question: 'I si no m’agrada la demo?',
             answer:
-              'Durant la producció treballem per etapes per a anar validant el rumb abans de tancar cada bloc. Si en la proposta o demo inicial hi ha alguna cosa que no encaixa amb el que esperaves, revisem els ajustos acordats dins del procés per a acostar-ho al resultat buscat.',
+              'Validem cada etapa abans de tancar-la. Si alguna cosa de la proposta inicial no encaixa, l’ajustem dins del procés abans de publicar.',
           },
           {
             question: 'Quant tarda?',
             answer:
-              'El termini depén de l’abast de la web, la quantitat de pantalles o seccions i la rapidesa amb què tinguem els textos, imatges o referències aprovades. Una landing o web de presentació acotada sol avançar en poques setmanes quan el material base està clar des del principi.',
+              'Depén de l’abast i de la rapidesa amb què tinguem textos i referències. Una landing o web de presentació sol quedar llesta en poques setmanes.',
           },
           {
             question: 'Què necessite per a començar?',
             answer:
-              'Per a arrancar la producció només necessitem tenir clar l’objectiu de la web, els apartats o serveis principals que vols mostrar, els teus textos o idees base, el teu logotip/colors (si ja existeixen) i els enllaços o canals de contacte que vulgues integrar.',
+              'Objectiu principal, serveis que vols mostrar, notes o textos base, el teu logo (si existeix) i els canals de contacte a connectar.',
           },
           {
             question: 'La web és meua?',
             answer:
-              'Sí. El domini es registra al teu nom des del primer dia i, si en algun moment decideixes marxar, t’entreguem una còpia íntegra de la web.',
+              'Sí. El domini es registra al teu nom des del dia u i, si decideixes canviar de proveïdor, t’emportes una còpia íntegra.',
           },
           {
             question: 'Hi ha permanència?',
             answer:
-              'No hi ha permanències forçades per a mantindre la web una vegada entregada. Cada etapa de producció s’acorda de manera clara i, si més avant vols ampliar seccions o fer canvis puntuals, s’aborden per separat segons el que necessites.',
+              'Cap. Una vegada entregada la web és teua i qualsevol millora futura s’acorda per separat si la demanes.',
           },
           {
             question: 'Per què la meua web no porta avís de cookies?',
             answer:
-              'En la producció només incorporem allò que la web realment necessita per a funcionar. Si el lloc no instal·la cookies analítiques, publicitàries ni scripts de seguiment de tercers, no requereix un bàner de cookies i la interfície queda més neta.',
+              'Perquè no instal·la cookies publicitàries ni rastrejadors de tercers. En usar només allò necessari per a funcionar, la navegació queda neta.',
           },
           {
             question: 'Ix la vostra marca a la meua web?',
             answer:
-              'El disseny i la producció giren entorn de la teua marca perquè siga la protagonista de tota la pàgina. Si en algun moment s’hi inclou una xicoteta menció d’autoria o crèdit discret, sempre s’acorda amb tu i mai competeix amb la teua identitat.',
+              'La teua marca és la protagonista total de la pàgina. Qualsevol crèdit discret al peu només s’hi afig si tu estàs d’acord.',
           },
         ],
       },
       formEyebrow: '06 · PROPOSTA WEB',
       formTitle: 'Conta’m què necessites',
-      formSubtitle:
-        'Deixa les teues dades o enganxa l’enllaç de la teua web actual per a revisar-la i preparar-te una proposta directa.',
+      formSubtitle: 'Deixa les teues dades o enganxa l’enllaç de la teua web actual i t’envie una proposta directa.',
       formNameLabel: 'El teu nom',
       formNamePlaceholder: 'Ex. Laura Martínez',
       formEmailLabel: 'El teu email',
       formEmailPlaceholder: 'nom@elteunegoci.com',
       formTypeLabel: 'Quin tipus de web busques?',
       formTypes: ['Landing Page', 'Web Corporativa', 'Redisseny Web', 'A mida'],
-      formNeedLabel: 'Què necessites? (o enllaç de la teua web actual per a revisar-la)',
+      formNeedLabel: 'Què necessites? (o enllaç de la teua web actual)',
       formNeedPlaceholder: 'Explica’m el teu negoci, objectiu o enganxa la teua URL actual.',
       formSubmitBtn: 'Demanar proposta web',
       formErrorRequired: 'Per favor, completa el teu nom i què necessites.',
       formErrorEmail: 'Introdueix un email vàlid.',
       formSentTitle: 'Sol·licitud web enviada!',
       formSentSubtitle:
-        'He rebut la teua consulta al meu correu i et respondré directament molt prompte. També tens WhatsApp directe avall.',
+        'He rebut la teua consulta i et respondré prompte. També tens WhatsApp directe avall.',
     },
     legalNoticePage: {
       seo: {
