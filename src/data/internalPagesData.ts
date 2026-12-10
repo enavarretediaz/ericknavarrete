@@ -1079,7 +1079,7 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           title: '1. Titularidad del sitio web y datos identificativos',
           paragraphs: [
             'Sitio web: ericknavarrete.com (marca profesional Erick Navarrete).',
-            'Titular: Enrique Navarrete Díaz · NIF: Z3620217E · Domicilio profesional: Oliva, Valencia (España) · [Dirección postal completa si procede añadirla].',
+            'Titular: Enrique Navarrete Díaz · NIF: Z3620217E · Domicilio profesional: Oliva, Valencia (España) · CP: 46780.',
             'Correo electrónico de contacto: info@ericknavarrete.com / enavarretediaz@gmail.com · Actividad profesional: Servicios de diseño gráfico, branding, diseño UI/UX y diseño web a medida.',
           ],
         },
@@ -1898,9 +1898,9 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         {
           title: '1. Website Ownership & Identifying Details',
           paragraphs: [
-            'Website: ericknavarrete.com (Erick Navarrete).',
-            'Owner: Enrique Navarrete Díaz · Tax ID (NIF): Z3620217E · Professional Location: Oliva, Valencia (Spain) · [Full street address if applicable].',
-            'Contact Email: info@ericknavarrete.com / enavarretediaz@gmail.com · Activity: Graphic Design, Branding, UI/UX & Custom Web Design services.',
+            'Website: ericknavarrete.com (professional brand Erick Navarrete).',
+            'Owner: Enrique Navarrete Díaz · Tax ID (NIF): Z3620217E · Professional Location: Oliva, Valencia (Spain) · Postal Code: 46780.',
+            'Contact Email: info@ericknavarrete.com / enavarretediaz@gmail.com · Activity: Graphic design, branding, UI/UX design & custom web design services.',
           ],
         },
         {
@@ -2716,8 +2716,8 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           title: '1. Titularitat del lloc web i dades identificatives',
           paragraphs: [
             'Lloc web: ericknavarrete.com (marca professional Erick Navarrete).',
-            'Titular: Enrique Navarrete Díaz · NIF: Z3620217E · Domicili professional: Oliva, València (Espanya) · [Adreça postal completa si escau].',
-            'Correu electrònic de contacte: info@ericknavarrete.com / enavarretediaz@gmail.com · Activitat: Disseny gràfic, branding, disseny UI/UX i disseny web a mida.',
+            'Titular: Enrique Navarrete Díaz · NIF: Z3620217E · Domicili professional: Oliva, València (Espanya) · CP: 46780.',
+            'Correu electrònic de contacte: info@ericknavarrete.com / enavarretediaz@gmail.com · Activitat professional: Serveis de disseny gràfic, branding, disseny UI/UX i disseny web a mida.',
           ],
         },
         {

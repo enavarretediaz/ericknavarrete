@@ -8,14 +8,16 @@ import {
   Layers,
   Sparkles,
 } from 'lucide-react';
-import type { Theme } from '../data/portfolioData';
+import type { Lang, Theme } from '../data/portfolioData';
 import type { AppRoute, CaseStudyCopy } from '../data/internalPagesData';
 import { InteractiveDepthCard } from './InteractiveDepthCard';
 import { InternalHeroBackdrop } from './InternalHeroBackdrop';
+import { CaseShowcaseMockup } from './CaseShowcaseMockup';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface CaseStudyPageProps {
+  lang?: Lang;
   theme: Theme;
   data: CaseStudyCopy;
   reducedMotion: boolean;
@@ -33,7 +35,13 @@ const LATAM_HUBS = [
 const ZRSOC_ATOM_LEVELS = ['Átomos', 'Moléculas', 'Organismos'] as const;
 const ZRSOC_FORMATS = ['16:9 YouTube', '1:1 Feed', '9:16 Reel'] as const;
 
-export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: CaseStudyPageProps) {
+export function CaseStudyPage({
+  lang = 'es',
+  theme,
+  data,
+  reducedMotion,
+  onNavigateRoute,
+}: CaseStudyPageProps) {
   const isDarkTheme = theme === 'dark';
   const [activePillar, setActivePillar] = useState(0);
   const [heroTilt, setHeroTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
@@ -46,15 +54,95 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
   const [gridColumns, setGridColumns] = useState<12 | 4>(12);
   const [formatIdx, setFormatIdx] = useState(0);
   const [stageRipple, setStageRipple] = useState<{ x: number; y: number; id: number } | null>(null);
+  const [pillarsPaused, setPillarsPaused] = useState(false);
 
   const pageRef = useRef<HTMLElement | null>(null);
   const heroVisualRef = useRef<HTMLDivElement | null>(null);
+  const lastManualAtRef = useRef<number>(0);
 
   const isDocpath = data.slug === '/caso-docpath';
 
   useEffect(() => {
     setActivePillar(0);
+    setUiStateIdx(0);
+    setActiveLatamIdx(0);
+    setAiLayerIdx(0);
+    setAtomIdx(0);
+    setGridColumns(12);
+    setFormatIdx(0);
   }, [data.slug]);
+
+  // Auto-loop through every pillar prototype and all of its interactive sub-states
+  useEffect(() => {
+    if (reducedMotion || pillarsPaused) return;
+
+    const now = Date.now();
+    const cooldownLeft = Math.max(0, 4600 - (now - lastManualAtRef.current));
+    const delay = Math.max(1850, cooldownLeft);
+
+    const timer = window.setTimeout(() => {
+      if (isDocpath) {
+        if (activePillar === 0) {
+          if (uiStateIdx < DOCPATH_STATES.length - 1) {
+            setUiStateIdx((s) => s + 1);
+          } else {
+            setActivePillar(1);
+            setActiveLatamIdx(0);
+          }
+        } else if (activePillar === 1) {
+          if (activeLatamIdx < LATAM_HUBS.length - 1) {
+            setActiveLatamIdx((i) => i + 1);
+          } else {
+            setActivePillar(2);
+            setAiLayerIdx(0);
+          }
+        } else {
+          if (aiLayerIdx < 2) {
+            setAiLayerIdx((i) => i + 1);
+          } else {
+            setActivePillar(0);
+            setUiStateIdx(0);
+          }
+        }
+      } else {
+        if (activePillar === 0) {
+          if (atomIdx < ZRSOC_ATOM_LEVELS.length - 1) {
+            setAtomIdx((a) => a + 1);
+          } else {
+            setActivePillar(1);
+            setGridColumns(12);
+          }
+        } else if (activePillar === 1) {
+          if (gridColumns === 12) {
+            setGridColumns(4);
+          } else {
+            setActivePillar(2);
+            setFormatIdx(0);
+          }
+        } else {
+          if (formatIdx < ZRSOC_FORMATS.length - 1) {
+            setFormatIdx((f) => f + 1);
+          } else {
+            setActivePillar(0);
+            setAtomIdx(0);
+          }
+        }
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    reducedMotion,
+    pillarsPaused,
+    isDocpath,
+    activePillar,
+    uiStateIdx,
+    activeLatamIdx,
+    aiLayerIdx,
+    atomIdx,
+    gridColumns,
+    formatIdx,
+  ]);
 
   useEffect(() => {
     const root = pageRef.current;
@@ -284,15 +372,16 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
               </div>
             </div>
 
-            {/* Right Elevated Case Mockup Frame */}
+            {/* Right Interactive Case Mockup Stage */}
             <div className="lg:col-span-6 tilt-stage case-hero-media relative">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-5 rounded-[36px] blur-3xl"
+                className="pointer-events-none absolute -inset-6 rounded-[36px] blur-3xl"
                 style={{
                   opacity: isDarkTheme ? 0.34 : 0.18,
-                  background:
-                    'radial-gradient(circle at 60% 40%, #8652A8 0%, #663785 45%, transparent 72%)',
+                  background: isDocpath
+                    ? 'radial-gradient(circle at 60% 40%, #8652A8 0%, #663785 45%, transparent 72%)'
+                    : 'radial-gradient(circle at 60% 40%, #245C96 0%, #F4D58D 45%, transparent 72%)',
                 }}
               />
 
@@ -302,35 +391,22 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
                 onPointerLeave={() =>
                   setHeroTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false })
                 }
-                className={`depth-card-lg tilt-card relative overflow-hidden rounded-2xl border p-2.5 sm:p-3.5 ${
-                  isDarkTheme ? 'border-white/10' : 'border-black/10'
-                }`}
+                className="tilt-card relative"
                 style={{
                   transform: reducedMotion
                     ? 'none'
                     : `rotateX(${heroTilt.rx}deg) rotateY(${heroTilt.ry}deg)`,
                 }}
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
-                  style={{
-                    opacity: heroTilt.active && !reducedMotion ? 1 : 0,
-                    background: `radial-gradient(420px circle at ${heroTilt.gx}% ${heroTilt.gy}%, rgba(255, 236, 102, 0.16), rgba(134, 82, 168, 0.14) 45%, transparent 72%)`,
-                  }}
+                <CaseShowcaseMockup
+                  variant={isDocpath ? 'docpath' : 'zrsoc'}
+                  lang={lang}
+                  theme={theme}
+                  reducedMotion={reducedMotion}
+                  mode="hero"
                 />
-                <div className="relative aspect-[16/11] w-full overflow-hidden rounded-xl bg-[#14151C]">
-                  <img
-                    src={data.heroImage}
-                    alt={data.heroImageAlt}
-                    referrerPolicy="no-referrer"
-                    className={`h-full w-full object-cover object-center transition-transform duration-700 ${
-                      heroTilt.active && !reducedMotion ? 'scale-[1.03]' : 'scale-100'
-                    }`}
-                  />
-                </div>
                 <div
-                  className="mt-2.5 flex items-center justify-between gap-3 px-1.5 pt-1 font-mono-tech text-[11px]"
+                  className="mt-3 flex items-center justify-between gap-3 px-1 font-mono-tech text-[11px]"
                   style={{ color: 'var(--text-muted)' }}
                 >
                   <span className="truncate">{data.heroImageAlt}</span>
@@ -434,7 +510,10 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
                   <button
                     key={item.index}
                     type="button"
-                    onClick={() => setActivePillar(idx)}
+                    onClick={() => {
+                      lastManualAtRef.current = Date.now();
+                      setActivePillar(idx);
+                    }}
                     className="rounded-full px-3.5 py-1 font-mono-tech text-xs transition-all duration-200 cursor-pointer"
                     style={{
                       backgroundColor: active ? 'var(--accent)' : 'transparent',
@@ -448,7 +527,11 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div
+            className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start"
+            onMouseEnter={() => setPillarsPaused(true)}
+            onMouseLeave={() => setPillarsPaused(false)}
+          >
             {/* Left Open Interactive Rows (Zero Cards) */}
             <div className="lg:col-span-6 space-y-2">
               {data.whatIDidItems.map((item, idx) => {
@@ -457,7 +540,10 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
                   <button
                     key={item.index}
                     type="button"
-                    onClick={() => setActivePillar(idx)}
+                    onClick={() => {
+                      lastManualAtRef.current = Date.now();
+                      setActivePillar(idx);
+                    }}
                     onMouseEnter={() => setActivePillar(idx)}
                     className="case-pillar-row group w-full text-left py-6 transition-all duration-300 cursor-pointer"
                     style={{
@@ -553,7 +639,10 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
                   <>
                     {/* DOCPATH PILLAR 01: Interactive Figma Component States */}
                     {activePillar === 0 && (
-                      <div className="relative z-10 flex flex-col items-center gap-6 px-6 text-center">
+                      <div
+                        key="docpath-p0"
+                        className="relative z-10 flex flex-col items-center gap-6 px-6 text-center animate-prototype-enter"
+                      >
                         <div className="flex flex-wrap items-center justify-center gap-1.5">
                           {DOCPATH_STATES.map((st, idx) => (
                             <button
@@ -561,6 +650,7 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
+                                lastManualAtRef.current = Date.now();
                                 setUiStateIdx(idx);
                               }}
                               className="rounded-full px-3 py-1 font-mono-tech text-[11px] transition-colors cursor-pointer"
@@ -630,7 +720,10 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
 
                     {/* DOCPATH PILLAR 02: Interactive LATAM HubSpot Constellation */}
                     {activePillar === 1 && (
-                      <div className="relative z-10 h-full w-full flex items-center justify-center">
+                      <div
+                        key="docpath-p1"
+                        className="relative z-10 h-full w-full flex items-center justify-center animate-prototype-enter"
+                      >
                         {LATAM_HUBS.map((hub, idx) => {
                           const selected = activeLatamIdx === idx;
                           return (
@@ -639,6 +732,7 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
+                                lastManualAtRef.current = Date.now();
                                 setActiveLatamIdx(idx);
                               }}
                               className={`absolute ${hub.pos} rounded-full px-3.5 py-2 font-mono-tech text-xs font-bold transition-all duration-300 cursor-pointer`}
@@ -673,7 +767,10 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
 
                     {/* DOCPATH PILLAR 03: Interactive AI Visual Pipeline */}
                     {activePillar === 2 && (
-                      <div className="relative z-10 flex flex-col items-center gap-5 px-6">
+                      <div
+                        key="docpath-p2"
+                        className="relative z-10 flex flex-col items-center gap-5 px-6 animate-prototype-enter"
+                      >
                         <div className="relative flex items-center justify-center h-44 w-72">
                           {['Gemini Concept', 'Leonardo AI', 'Envato Brand Polish'].map(
                             (label, idx) => {
@@ -684,6 +781,7 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
+                                    lastManualAtRef.current = Date.now();
                                     setAiLayerIdx(idx);
                                   }}
                                   className="absolute w-52 rounded-xl px-4 py-3.5 text-left font-mono-tech text-xs font-semibold transition-all duration-300 cursor-pointer"
@@ -720,7 +818,10 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
                   <>
                     {/* ZRSOC PILLAR 01: Interactive Atomic Design Explorer */}
                     {activePillar === 0 && (
-                      <div className="relative z-10 flex flex-col items-center gap-5 px-6 text-center">
+                      <div
+                        key="zrsoc-p0"
+                        className="relative z-10 flex flex-col items-center gap-5 px-6 text-center animate-prototype-enter"
+                      >
                         <div className="flex items-center gap-1.5">
                           {ZRSOC_ATOM_LEVELS.map((lvl, idx) => (
                             <button
@@ -728,6 +829,7 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
+                                lastManualAtRef.current = Date.now();
                                 setAtomIdx(idx);
                               }}
                               className="rounded-full px-3.5 py-1 font-mono-tech text-[11px] transition-colors cursor-pointer"
@@ -802,12 +904,16 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
 
                     {/* ZRSOC PILLAR 02: Interactive Grid & Layout Harmony */}
                     {activePillar === 1 && (
-                      <div className="relative z-10 flex flex-col items-center gap-5 px-6">
+                      <div
+                        key="zrsoc-p1"
+                        className="relative z-10 flex flex-col items-center gap-5 px-6 animate-prototype-enter"
+                      >
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
+                              lastManualAtRef.current = Date.now();
                               setGridColumns(12);
                             }}
                             className="rounded-full px-3 py-1 font-mono-tech text-[11px] cursor-pointer"
@@ -823,6 +929,7 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
+                              lastManualAtRef.current = Date.now();
                               setGridColumns(4);
                             }}
                             className="rounded-full px-3 py-1 font-mono-tech text-[11px] cursor-pointer"
@@ -861,7 +968,10 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
 
                     {/* ZRSOC PILLAR 03: Interactive YouTube & Social Format Composer */}
                     {activePillar === 2 && (
-                      <div className="relative z-10 flex flex-col items-center gap-5 px-6">
+                      <div
+                        key="zrsoc-p2"
+                        className="relative z-10 flex flex-col items-center gap-5 px-6 animate-prototype-enter"
+                      >
                         <div className="flex flex-wrap items-center justify-center gap-1.5">
                           {ZRSOC_FORMATS.map((fmt, idx) => (
                             <button
@@ -869,6 +979,7 @@ export function CaseStudyPage({ theme, data, reducedMotion, onNavigateRoute }: C
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
+                                lastManualAtRef.current = Date.now();
                                 setFormatIdx(idx);
                               }}
                               className="rounded-full px-3 py-1 font-mono-tech text-[11px] cursor-pointer"

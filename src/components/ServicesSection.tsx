@@ -23,6 +23,8 @@ export function ServicesSection({
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const [macTab, setMacTab] = useState(0);
   const [uiFlowActive, setUiFlowActive] = useState(1);
+  const [macPaused, setMacPaused] = useState(false);
+  const [uiFlowPaused, setUiFlowPaused] = useState(false);
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -54,15 +56,23 @@ export function ServicesSection({
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  // Subtle auto-cycle for MacBook mini-site & UI flow preview when motion allowed
+  // Subtle auto-cycle for interactive browser preview when motion allowed and not hovered
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || macPaused) return;
     const id = window.setInterval(() => {
       setMacTab((prev) => (prev + 1) % 3);
-      setUiFlowActive((prev) => (prev + 1) % 3);
-    }, 3600);
+    }, 3000);
     return () => window.clearInterval(id);
-  }, [reducedMotion]);
+  }, [reducedMotion, macPaused]);
+
+  // Subtle auto-cycle for UI flow states when motion allowed and not hovered
+  useEffect(() => {
+    if (reducedMotion || uiFlowPaused) return;
+    const id = window.setInterval(() => {
+      setUiFlowActive((prev) => (prev + 1) % 3);
+    }, 2600);
+    return () => window.clearInterval(id);
+  }, [reducedMotion, uiFlowPaused]);
 
   const [serviceWeb, serviceBrand, serviceUi] = copy.items;
 
@@ -148,7 +158,11 @@ export function ServicesSection({
               </div>
 
               {/* Right Interactive Browser / Explorer Window (No Laptop Hardware) */}
-              <div className="lg:col-span-6">
+              <div
+                className="lg:col-span-6"
+                onMouseEnter={() => setMacPaused(true)}
+                onMouseLeave={() => setMacPaused(false)}
+              >
                 <div
                   className="mx-auto max-w-[560px] rounded-[18px] overflow-hidden transition-transform duration-500 group-hover:scale-[1.015]"
                   style={{
@@ -208,7 +222,10 @@ export function ServicesSection({
                     </div>
 
                     {/* Taller Dynamic Explorer Canvas */}
-                    <div className="min-h-[188px] flex flex-col justify-between transition-all duration-300">
+                    <div
+                      key={macTab}
+                      className="min-h-[188px] flex flex-col justify-between animate-prototype-enter"
+                    >
                       {macTab === 0 && (
                         <div className="space-y-3.5 py-1">
                           <span className="inline-block font-mono-tech text-[10px] tracking-[0.12em] text-[#FFEC66] font-semibold">
@@ -418,7 +435,11 @@ export function ServicesSection({
                 </p>
 
                 {/* Animated Interactive UI Flow States (Stroke-free Depth Subsurface) */}
-                <div className="depth-subsurface rounded-2xl p-3.5 sm:p-4 grid grid-cols-3 gap-2 mb-7">
+                <div
+                  onMouseEnter={() => setUiFlowPaused(true)}
+                  onMouseLeave={() => setUiFlowPaused(false)}
+                  className="depth-subsurface rounded-2xl p-3.5 sm:p-4 grid grid-cols-3 gap-2 mb-7"
+                >
                   {['Wireframe', 'UI System', 'Prototype'].map((label, idx) => {
                     const active = uiFlowActive === idx;
                     return (

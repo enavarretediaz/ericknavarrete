@@ -28,6 +28,7 @@ export function TrajectorySection({
   const [glyphIdx, setGlyphIdx] = useState(0);
   const [activeLayer, setActiveLayer] = useState(1);
   const [selectedArtboard, setSelectedArtboard] = useState(0);
+  const [stagePaused, setStagePaused] = useState(false);
   const [clickRipple, setClickRipple] = useState<{ x: number; y: number; id: number } | null>(null);
 
   useEffect(() => {
@@ -77,6 +78,21 @@ export function TrajectorySection({
 
     return () => ctx.revert();
   }, [reducedMotion]);
+
+  // Auto-cycle interactive stage specimens in a loop when not hovered
+  useEffect(() => {
+    if (reducedMotion || stagePaused) return;
+    const id = window.setInterval(() => {
+      if (activeStep === 0) {
+        setGlyphIdx((g) => (g + 1) % GLYPHS.length);
+      } else if (activeStep === 1) {
+        setActiveLayer((l) => (l + 1) % 3);
+      } else if (activeStep === 2) {
+        setSelectedArtboard((a) => (a + 1) % 3);
+      }
+    }, 2300);
+    return () => window.clearInterval(id);
+  }, [reducedMotion, stagePaused, activeStep]);
 
   const scrollToStep = (idx: number) => {
     setActiveStep(idx);
@@ -274,6 +290,8 @@ export function TrajectorySection({
 
               <div
                 onClick={handleStageCanvasClick}
+                onMouseEnter={() => setStagePaused(true)}
+                onMouseLeave={() => setStagePaused(false)}
                 className="relative w-full max-w-[480px] h-[340px] sm:h-[360px] flex items-center justify-center select-none overflow-hidden rounded-[28px]"
               >
                 {/* Interactive Click Ripple Feedback */}

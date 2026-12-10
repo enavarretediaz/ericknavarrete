@@ -205,6 +205,48 @@ const HERO_BADGE_COPY: Record<
   },
 };
 
+const HERO_BROWSER_LOOP: Array<{
+  view: 'redesigned' | 'legacy';
+  device: 'desktop' | 'mobile';
+  duration: number;
+}> = [
+  { view: 'redesigned', device: 'desktop', duration: 3200 },
+  { view: 'redesigned', device: 'mobile', duration: 2900 },
+  { view: 'legacy', device: 'desktop', duration: 2900 },
+  { view: 'legacy', device: 'mobile', duration: 2700 },
+];
+
+const PROCESS_LOOP_STEPS: Array<{
+  step: number;
+  layer: number;
+  guides: boolean;
+  duration: number;
+}> = [
+  { step: 0, layer: 0, guides: false, duration: 2200 },
+  { step: 0, layer: 1, guides: false, duration: 2100 },
+  { step: 0, layer: 2, guides: false, duration: 2100 },
+  { step: 0, layer: 2, guides: true, duration: 2300 },
+  { step: 1, layer: 0, guides: true, duration: 2200 },
+  { step: 1, layer: 1, guides: false, duration: 2100 },
+  { step: 1, layer: 2, guides: false, duration: 2100 },
+  { step: 2, layer: 0, guides: false, duration: 2200 },
+  { step: 2, layer: 1, guides: false, duration: 2100 },
+  { step: 2, layer: 2, guides: false, duration: 2300 },
+];
+
+const MOBILE_JOURNEY_LOOP: Array<{
+  journey: 'good' | 'bad';
+  step: 0 | 1 | 2;
+  duration: number;
+}> = [
+  { journey: 'good', step: 0, duration: 2600 },
+  { journey: 'good', step: 1, duration: 3200 },
+  { journey: 'good', step: 2, duration: 2800 },
+  { journey: 'bad', step: 0, duration: 2500 },
+  { journey: 'bad', step: 1, duration: 2800 },
+  { journey: 'bad', step: 2, duration: 3000 },
+];
+
 export function WebsLanding({
   lang,
   theme,
@@ -225,12 +267,17 @@ export function WebsLanding({
   const costCardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const formSectionRef = useRef<HTMLElement | null>(null);
 
+  const lastHeroManualRef = useRef<number>(0);
+  const lastProcessManualRef = useRef<number>(0);
+  const lastMobileManualRef = useRef<number>(0);
+
   const uiCopy = MICRO_UI_COPY[lang];
 
   // Hero interactive browser state + live brand customizer
   const [browserView, setBrowserView] = useState<'legacy' | 'redesigned'>('redesigned');
   const [deviceMode, setDeviceMode] = useState<'desktop' | 'mobile'>('desktop');
   const [customBrandName, setCustomBrandName] = useState('');
+  const [heroBrowserPaused, setHeroBrowserPaused] = useState(false);
 
   // Section 01 parallax active card index
   const [activeCostIdx, setActiveCostIdx] = useState(0);
@@ -239,16 +286,21 @@ export function WebsLanding({
   const [activeProcessIdx, setActiveProcessIdx] = useState(0);
   const [activeLayerIdx, setActiveLayerIdx] = useState(0);
   const [showUiGuides, setShowUiGuides] = useState(false);
+  const [processPaused, setProcessPaused] = useState(false);
 
-  // Section 03 interactive fixed-size mobile mockup (defaults to step 1 = clean mobile hero layout)
+  // Section 03 interactive fixed-size mobile mockup (starts at step 0 = full good -> bad journey loop)
   const [mobileJourney, setMobileJourney] = useState<'good' | 'bad'>('good');
-  const [mobileStep, setMobileStep] = useState<0 | 1 | 2>(1);
+  const [mobileStep, setMobileStep] = useState<0 | 1 | 2>(0);
   const [phoneMenuOpen, setPhoneMenuOpen] = useState(false);
+  const [mobilePaused, setMobilePaused] = useState(false);
 
   // Section 04 Bento interactive micro-mockup states
-  const [activeDemoIdx, setActiveDemoIdx] = useState(1);
+  const [activeDemoIdx, setActiveDemoIdx] = useState(0);
   const [activeBentoMobileAction, setActiveBentoMobileAction] = useState<'call' | 'wa'>('wa');
   const [activeGoogleActionIdx, setActiveGoogleActionIdx] = useState(0);
+  const [bentoDemoPaused, setBentoDemoPaused] = useState(false);
+  const [bentoMobilePaused, setBentoMobilePaused] = useState(false);
+  const [bentoGooglePaused, setBentoGooglePaused] = useState(false);
 
   // Section 05 FAQ accordion state
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -268,9 +320,98 @@ export function WebsLanding({
     setSelectedType(data.formTypes[0] ?? 'Landing Page');
   }, [data.formTypes]);
 
+  // Auto-loop 1: Hero Browser Mockup (Well-ordered Desktop/Mobile -> Legacy Desktop/Mobile)
   useEffect(() => {
-    setActiveLayerIdx(0);
-  }, [activeProcessIdx]);
+    if (reducedMotion || heroBrowserPaused) return;
+    const currentIdx = HERO_BROWSER_LOOP.findIndex(
+      (item) => item.view === browserView && item.device === deviceMode
+    );
+    const activeCfg = HERO_BROWSER_LOOP[currentIdx >= 0 ? currentIdx : 0];
+    const cooldownLeft = Math.max(0, 5000 - (Date.now() - lastHeroManualRef.current));
+    const delay = Math.max(activeCfg.duration, cooldownLeft);
+
+    const timer = window.setTimeout(() => {
+      const next = HERO_BROWSER_LOOP[((currentIdx >= 0 ? currentIdx : 0) + 1) % HERO_BROWSER_LOOP.length];
+      setBrowserView(next.view);
+      setDeviceMode(next.device);
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [reducedMotion, heroBrowserPaused, browserView, deviceMode]);
+
+  // Auto-loop 2: Section 02 Process Browser Mockup (Phases 01->03 + Interactive Layers + UI Guides)
+  useEffect(() => {
+    if (reducedMotion || processPaused) return;
+    const stepCount = Math.max(1, data.processSteps.length);
+    const currentIdx = PROCESS_LOOP_STEPS.findIndex(
+      (item) =>
+        item.step === activeProcessIdx &&
+        item.layer === activeLayerIdx &&
+        item.guides === showUiGuides
+    );
+    const fallbackIdx = PROCESS_LOOP_STEPS.findIndex((item) => item.step === activeProcessIdx);
+    const resolvedIdx = currentIdx >= 0 ? currentIdx : fallbackIdx >= 0 ? fallbackIdx : 0;
+    const activeCfg = PROCESS_LOOP_STEPS[resolvedIdx];
+    const cooldownLeft = Math.max(0, 5000 - (Date.now() - lastProcessManualRef.current));
+    const delay = Math.max(activeCfg.duration, cooldownLeft);
+
+    const timer = window.setTimeout(() => {
+      const next = PROCESS_LOOP_STEPS[(resolvedIdx + 1) % PROCESS_LOOP_STEPS.length];
+      const nextStep = next.step % stepCount;
+      const maxLayers = data.processSteps[nextStep]?.interactiveItems.length ?? 3;
+      setActiveProcessIdx(nextStep);
+      setActiveLayerIdx(next.layer % Math.max(1, maxLayers));
+      setShowUiGuides(next.guides);
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [reducedMotion, processPaused, activeProcessIdx, activeLayerIdx, showUiGuides, data.processSteps]);
+
+  // Auto-loop 3: Section 03 Smartphone Mockup (Full Good Web Journey 1-2-3 -> Full Bad Web Journey 1-2-3)
+  useEffect(() => {
+    if (reducedMotion || mobilePaused) return;
+    const currentIdx = MOBILE_JOURNEY_LOOP.findIndex(
+      (item) => item.journey === mobileJourney && item.step === mobileStep
+    );
+    const resolvedIdx = currentIdx >= 0 ? currentIdx : 0;
+    const activeCfg = MOBILE_JOURNEY_LOOP[resolvedIdx];
+    const cooldownLeft = Math.max(0, 5000 - (Date.now() - lastMobileManualRef.current));
+    const delay = Math.max(activeCfg.duration, cooldownLeft);
+
+    const timer = window.setTimeout(() => {
+      const next = MOBILE_JOURNEY_LOOP[(resolvedIdx + 1) % MOBILE_JOURNEY_LOOP.length];
+      setPhoneMenuOpen(false);
+      setMobileJourney(next.journey);
+      setMobileStep(next.step);
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [reducedMotion, mobilePaused, mobileJourney, mobileStep]);
+
+  // Auto-loop 4: Section 04 Bento Micro-Mockups
+  useEffect(() => {
+    if (reducedMotion || bentoDemoPaused || data.bento.card1Pills.length < 2) return;
+    const id = window.setInterval(() => {
+      setActiveDemoIdx((prev) => (prev + 1) % data.bento.card1Pills.length);
+    }, 2600);
+    return () => window.clearInterval(id);
+  }, [reducedMotion, bentoDemoPaused, data.bento.card1Pills.length]);
+
+  useEffect(() => {
+    if (reducedMotion || bentoMobilePaused) return;
+    const id = window.setInterval(() => {
+      setActiveBentoMobileAction((prev) => (prev === 'call' ? 'wa' : 'call'));
+    }, 2400);
+    return () => window.clearInterval(id);
+  }, [reducedMotion, bentoMobilePaused]);
+
+  useEffect(() => {
+    if (reducedMotion || bentoGooglePaused || data.bento.card5Actions.length < 2) return;
+    const id = window.setInterval(() => {
+      setActiveGoogleActionIdx((prev) => (prev + 1) % data.bento.card5Actions.length);
+    }, 2200);
+    return () => window.clearInterval(id);
+  }, [reducedMotion, bentoGooglePaused, data.bento.card5Actions.length]);
 
   // Master GSAP + ScrollTrigger choreography + tactile microanimations
   useEffect(() => {
@@ -889,7 +1030,17 @@ export function WebsLanding({
             </div>
 
             {/* Columna Derecha: Marco elevado con profundidad + Navegador interactivo */}
-            <div className="webs-hero-stagger lg:col-span-6 tilt-stage relative">
+            <div
+              className="webs-hero-stagger lg:col-span-6 tilt-stage relative"
+              onMouseEnter={() => setHeroBrowserPaused(true)}
+              onMouseLeave={() => setHeroBrowserPaused(false)}
+              onFocusCapture={() => setHeroBrowserPaused(true)}
+              onBlurCapture={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                  setHeroBrowserPaused(false);
+                }
+              }}
+            >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-5 rounded-[36px] blur-3xl"
@@ -955,7 +1106,10 @@ export function WebsLanding({
                       <button
                         type="button"
                         aria-pressed={deviceMode === 'desktop'}
-                        onClick={() => setDeviceMode('desktop')}
+                        onClick={() => {
+                          lastHeroManualRef.current = Date.now();
+                          setDeviceMode('desktop');
+                        }}
                         className="inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono-tech text-[10px] font-medium transition-all duration-150 cursor-pointer"
                         style={{
                           backgroundColor: deviceMode === 'desktop' ? '#8652A8' : 'transparent',
@@ -968,7 +1122,10 @@ export function WebsLanding({
                       <button
                         type="button"
                         aria-pressed={deviceMode === 'mobile'}
-                        onClick={() => setDeviceMode('mobile')}
+                        onClick={() => {
+                          lastHeroManualRef.current = Date.now();
+                          setDeviceMode('mobile');
+                        }}
                         className="inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono-tech text-[10px] font-medium transition-all duration-150 cursor-pointer"
                         style={{
                           backgroundColor: deviceMode === 'mobile' ? '#8652A8' : 'transparent',
@@ -992,7 +1149,10 @@ export function WebsLanding({
                         type="button"
                         role="tab"
                         aria-selected={isLegacy}
-                        onClick={() => setBrowserView('legacy')}
+                        onClick={() => {
+                          lastHeroManualRef.current = Date.now();
+                          setBrowserView('legacy');
+                        }}
                         className="rounded-lg px-2.5 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center justify-center gap-1 active:scale-[0.98]"
                         style={{
                           backgroundColor: isLegacy ? 'rgba(255, 236, 102, 0.16)' : 'transparent',
@@ -1009,7 +1169,10 @@ export function WebsLanding({
                         type="button"
                         role="tab"
                         aria-selected={!isLegacy}
-                        onClick={() => setBrowserView('redesigned')}
+                        onClick={() => {
+                          lastHeroManualRef.current = Date.now();
+                          setBrowserView('redesigned');
+                        }}
                         className="rounded-lg px-2.5 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center justify-center gap-1 active:scale-[0.98]"
                         style={{
                           backgroundColor: !isLegacy ? '#8652A8' : 'transparent',
@@ -1483,7 +1646,11 @@ export function WebsLanding({
             </p>
           </div>
 
-          <div className="webs-process-stagger grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div
+            className="webs-process-stagger grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+            onMouseEnter={() => setProcessPaused(true)}
+            onMouseLeave={() => setProcessPaused(false)}
+          >
             {/* Selector de las 3 Fases */}
             <div className="lg:col-span-5 space-y-3.5">
               {data.processSteps.map((step, idx) => {
@@ -1496,7 +1663,11 @@ export function WebsLanding({
                     key={step.title}
                     type="button"
                     aria-pressed={isSelected}
-                    onClick={() => setActiveProcessIdx(idx)}
+                    onClick={() => {
+                      lastProcessManualRef.current = Date.now();
+                      setActiveProcessIdx(idx);
+                      setActiveLayerIdx(0);
+                    }}
                     className="w-full depth-card-lg rounded-[22px] p-5 sm:p-6 text-left transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99] cursor-pointer"
                     style={{
                       border: isSelected
@@ -1571,7 +1742,10 @@ export function WebsLanding({
                       <button
                         type="button"
                         aria-pressed={!showUiGuides}
-                        onClick={() => setShowUiGuides(false)}
+                        onClick={() => {
+                          lastProcessManualRef.current = Date.now();
+                          setShowUiGuides(false);
+                        }}
                         className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-mono-tech text-[10px] font-medium transition-colors cursor-pointer"
                         style={{
                           backgroundColor: !showUiGuides ? '#8652A8' : 'transparent',
@@ -1584,7 +1758,10 @@ export function WebsLanding({
                       <button
                         type="button"
                         aria-pressed={showUiGuides}
-                        onClick={() => setShowUiGuides(true)}
+                        onClick={() => {
+                          lastProcessManualRef.current = Date.now();
+                          setShowUiGuides(true);
+                        }}
                         className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-mono-tech text-[10px] font-medium transition-colors cursor-pointer"
                         style={{
                           backgroundColor: showUiGuides ? '#FFEC66' : 'transparent',
@@ -1644,7 +1821,10 @@ export function WebsLanding({
                             key={layer.id}
                             type="button"
                             aria-pressed={layerActive}
-                            onClick={() => setActiveLayerIdx(lIdx)}
+                            onClick={() => {
+                              lastProcessManualRef.current = Date.now();
+                              setActiveLayerIdx(lIdx);
+                            }}
                             className="webs-process-layer-chip rounded-xl p-3 text-left transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
                             style={{
                               backgroundColor: layerActive
@@ -1668,7 +1848,10 @@ export function WebsLanding({
 
                     {/* Detalle de Capa + Botón CTA */}
                     {activeLayerItem && (
-                      <div className="rounded-xl bg-[#16141C] border border-white/10 p-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div
+                        key={`${activeProcessIdx}-${activeLayerIdx}`}
+                        className="rounded-xl bg-[#16141C] border border-white/10 p-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-prototype-enter"
+                      >
                         <div>
                           <p className="font-mono-tech text-[10px] text-[#FFEC66] mb-1">
                             {showUiGuides
@@ -1701,7 +1884,11 @@ export function WebsLanding({
                         <button
                           key={step.tabLabel}
                           type="button"
-                          onClick={() => setActiveProcessIdx(sIdx)}
+                          onClick={() => {
+                            lastProcessManualRef.current = Date.now();
+                            setActiveProcessIdx(sIdx);
+                            setActiveLayerIdx(0);
+                          }}
                           className="text-left group cursor-pointer"
                         >
                           <span
@@ -1778,13 +1965,18 @@ export function WebsLanding({
               </div>
 
               {/* Botones Interactivos para Alternar Recorrido del Smartphone */}
-              <div className="webs-mobile-stagger flex flex-wrap items-center gap-2.5">
+              <div
+                className="webs-mobile-stagger flex flex-wrap items-center gap-2.5"
+                onMouseEnter={() => setMobilePaused(true)}
+                onMouseLeave={() => setMobilePaused(false)}
+              >
                 <button
                   type="button"
                   aria-pressed={mobileJourney === 'good'}
                   onClick={() => {
+                    lastMobileManualRef.current = Date.now();
                     setMobileJourney('good');
-                    setMobileStep(1);
+                    setMobileStep(0);
                     setPhoneMenuOpen(false);
                   }}
                   className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
@@ -1805,6 +1997,7 @@ export function WebsLanding({
                   type="button"
                   aria-pressed={mobileJourney === 'bad'}
                   onClick={() => {
+                    lastMobileManualRef.current = Date.now();
                     setMobileJourney('bad');
                     setMobileStep(0);
                     setPhoneMenuOpen(false);
@@ -1823,7 +2016,11 @@ export function WebsLanding({
             </div>
 
             {/* Columna Derecha: Segundo Mockup Mobile con Tamaño Fijo de iPhone */}
-            <div className="webs-mobile-stagger lg:col-span-6 relative">
+            <div
+              className="webs-mobile-stagger lg:col-span-6 relative"
+              onMouseEnter={() => setMobilePaused(true)}
+              onMouseLeave={() => setMobilePaused(false)}
+            >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-6 rounded-full opacity-20 blur-3xl"
@@ -1899,6 +2096,7 @@ export function WebsLanding({
                               key={s}
                               type="button"
                               onClick={() => {
+                                lastMobileManualRef.current = Date.now();
                                 setMobileStep(idx);
                                 setPhoneMenuOpen(false);
                               }}
@@ -2334,6 +2532,8 @@ export function WebsLanding({
           <div className="webs-bento-grid grid grid-cols-1 md:grid-cols-12 gap-5">
             {/* Tarjeta 1 (Ancha, 2 columnas, fondo oscuro de alto contraste #18161E) */}
             <div
+              onMouseEnter={() => setBentoDemoPaused(true)}
+              onMouseLeave={() => setBentoDemoPaused(false)}
               className="webs-bento-card md:col-span-8 rounded-[24px] p-6 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
               style={{
                 backgroundColor: '#18161E',
@@ -2385,6 +2585,8 @@ export function WebsLanding({
 
             {/* Tarjeta 2 (1 columna: Hecha para el móvil.) */}
             <div
+              onMouseEnter={() => setBentoMobilePaused(true)}
+              onMouseLeave={() => setBentoMobilePaused(false)}
               className="webs-bento-card md:col-span-4 depth-card-lg rounded-[24px] p-6 sm:p-7 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
               style={{ border: '1px solid var(--border-hairline)' }}
             >
@@ -2593,6 +2795,8 @@ export function WebsLanding({
 
             {/* Tarjeta 5 (1 columna: Conectada con Google.) */}
             <div
+              onMouseEnter={() => setBentoGooglePaused(true)}
+              onMouseLeave={() => setBentoGooglePaused(false)}
               className="webs-bento-card md:col-span-4 depth-card-lg rounded-[24px] p-6 sm:p-7 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
               style={{ border: '1px solid var(--border-hairline)' }}
             >

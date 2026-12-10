@@ -29,7 +29,9 @@ export function HeroSection({
   const [activeDeliverableIdx, setActiveDeliverableIdx] = useState(0);
   const [typedLength, setTypedLength] = useState(0);
   const [tilt, setTilt] = useState({ rx: 3, ry: -6, gx: 50, gy: 50, active: false });
+  const [stagePaused, setStagePaused] = useState(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const lastManualInteractRef = useRef<number>(0);
 
   const activeSpecialty =
     copy.specialties.find((s) => s.id === selectedId) ?? copy.specialties[0];
@@ -59,6 +61,38 @@ export function HeroSection({
   useEffect(() => {
     setActiveDeliverableIdx(0);
   }, [selectedId]);
+
+  // Auto-loop through deliverables and specialties once typing completes
+  useEffect(() => {
+    if (reducedMotion || stagePaused) return;
+    if (typedLength < activeSpecialty.title.length) return;
+
+    const now = Date.now();
+    const cooldownLeft = Math.max(0, 4800 - (now - lastManualInteractRef.current));
+    const baseDelay =
+      activeDeliverableIdx < activeSpecialty.deliverables.length - 1 ? 1550 : 1900;
+    const delay = Math.max(baseDelay, cooldownLeft);
+
+    const timer = window.setTimeout(() => {
+      if (activeDeliverableIdx < activeSpecialty.deliverables.length - 1) {
+        setActiveDeliverableIdx((prev) => prev + 1);
+      } else {
+        const order: Array<'web' | 'brand' | 'uiux'> = ['web', 'brand', 'uiux'];
+        const nextIdx = (order.indexOf(selectedId) + 1) % order.length;
+        setSelectedId(order[nextIdx]);
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    reducedMotion,
+    stagePaused,
+    typedLength,
+    activeSpecialty.title.length,
+    activeSpecialty.deliverables.length,
+    activeDeliverableIdx,
+    selectedId,
+  ]);
 
   const displayedTitle = reducedMotion
     ? activeSpecialty.title
@@ -149,7 +183,11 @@ export function HeroSection({
           </div>
 
           {/* Right Column: Interactive 3D Computer Mockup with Typewriter + Interactive Workspace */}
-          <div className="lg:col-span-6 flex flex-col gap-5">
+          <div
+            className="lg:col-span-6 flex flex-col gap-5"
+            onMouseEnter={() => setStagePaused(true)}
+            onMouseLeave={() => setStagePaused(false)}
+          >
             <div
               ref={stageRef}
               className="tilt-stage relative"
@@ -239,7 +277,10 @@ export function HeroSection({
                           <button
                             key={spec.id}
                             type="button"
-                            onClick={() => setSelectedId(spec.id)}
+                            onClick={() => {
+                              lastManualInteractRef.current = Date.now();
+                              setSelectedId(spec.id);
+                            }}
                             className="rounded-lg px-2.5 py-1 font-mono-tech text-[10px] transition-colors cursor-pointer"
                             style={{
                               backgroundColor: active
@@ -286,7 +327,10 @@ export function HeroSection({
                               <button
                                 key={item}
                                 type="button"
-                                onClick={() => setActiveDeliverableIdx(idx)}
+                                onClick={() => {
+                                  lastManualInteractRef.current = Date.now();
+                                  setActiveDeliverableIdx(idx);
+                                }}
                                 className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all duration-150 cursor-pointer"
                                 style={{
                                   backgroundColor: active
@@ -347,7 +391,10 @@ export function HeroSection({
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    onClick={() => setSelectedId(spec.id)}
+                    onClick={() => {
+                      lastManualInteractRef.current = Date.now();
+                      setSelectedId(spec.id);
+                    }}
                     className="rounded-full px-2.5 py-2 text-center text-xs font-semibold transition-all duration-150 cursor-pointer truncate"
                     style={{
                       backgroundColor: isActive ? 'var(--accent)' : 'transparent',

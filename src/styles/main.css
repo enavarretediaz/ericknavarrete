@@ -270,6 +270,17 @@ body {
   }
 }
 
+@keyframes prototypeFadeIn {
+  0% {
+    opacity: 0.25;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-float-gentle {
   animation: floatGentle 5.5s ease-in-out infinite;
 }
@@ -288,6 +299,10 @@ body {
 
 .animate-cursor-design {
   animation: cursorDesignWander 8.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-prototype-enter {
+  animation: prototypeFadeIn 320ms var(--ease-editorial) both;
 }
 
 .micro-sheen::after {

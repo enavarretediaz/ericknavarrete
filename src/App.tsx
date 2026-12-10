@@ -238,6 +238,7 @@ export default function App() {
 
       {/* Sección 2: Proyectos / Casos (Pinned GSAP Slides + Links a /caso-docpath y /caso-zrsoc) */}
       <ProjectsSection
+        lang={lang}
         copy={copy.projects}
         caseLabels={{
           docpath: internalCopy.homeLinks.viewCaseDocpath,
@@ -316,6 +317,7 @@ export default function App() {
             element={
               <CaseStudyPage
                 key="docpath"
+                lang={lang}
                 theme={theme}
                 data={internalCopy.docpath}
                 reducedMotion={reducedMotion}
@@ -328,6 +330,7 @@ export default function App() {
             element={
               <CaseStudyPage
                 key="zrsoc"
+                lang={lang}
                 theme={theme}
                 data={internalCopy.zrsoc}
                 reducedMotion={reducedMotion}
