@@ -8,7 +8,7 @@ interface BrandMarkProps {
 
 const DARK_HEADER_LOGO_PATH = '/assets/aistudio/image_fb36bcd6.png';
 const LIGHT_HEADER_LOGO_PATH = '/assets/aistudio/image_6e1a4766.png';
-const FOOTER_LOGO_PATH = '/assets/aistudio/image_6128ecda.png';
+const FOOTER_LOGO_PATH = '/assets/aistudio/image_46cd4eef.png';
 
 export function BrandMark({ brandLogos, theme, size = 'header' }: BrandMarkProps) {
   if (size === 'footer') {
@@ -17,7 +17,8 @@ export function BrandMark({ brandLogos, theme, size = 'header' }: BrandMarkProps
       <img
         src={customFooter || FOOTER_LOGO_PATH}
         alt="Erick Navarrete"
-        className="h-11 sm:h-12 w-auto object-contain shrink-0"
+        referrerPolicy="no-referrer"
+        className="h-16 sm:h-[72px] w-auto object-contain shrink-0"
       />
     );
   }
@@ -33,6 +34,7 @@ export function BrandMark({ brandLogos, theme, size = 'header' }: BrandMarkProps
       <img
         src={imgSrc}
         alt="Erick Navarrete"
+        referrerPolicy="no-referrer"
         className={
           size === 'header'
             ? 'h-6 sm:h-7 w-auto max-w-[155px] object-contain shrink-0'

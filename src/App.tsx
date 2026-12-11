@@ -238,7 +238,6 @@ export default function App() {
 
       {/* Sección 2: Proyectos / Casos (Pinned GSAP Slides + Links a /caso-docpath y /caso-zrsoc) */}
       <ProjectsSection
-        lang={lang}
         copy={copy.projects}
         caseLabels={{
           docpath: internalCopy.homeLinks.viewCaseDocpath,
@@ -379,11 +378,16 @@ export default function App() {
 
       {/* Footer */}
       <Footer
+        lang={lang}
         brandLogos={BRAND_LOGOS}
         theme={theme}
+        currentRoute={route}
+        reducedMotion={reducedMotion}
         footerCopy={copy.footer}
+        routeNavCopy={internalCopy.nav}
         legalLinks={internalCopy.footerLegal}
-        onNavigateTop={() => handleNavigateRoute('/', 'top')}
+        onNavigateRoute={handleNavigateRoute}
+        onScrollTop={() => scrollToElementId('top')}
       />
     </div>
   );

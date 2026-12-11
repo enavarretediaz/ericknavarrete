@@ -281,6 +281,34 @@ body {
   }
 }
 
+@keyframes footerLineSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes footerAuraDrift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(26px, -12px, 0) scale(1.06);
+    opacity: 0.85;
+  }
+}
+
 .animate-float-gentle {
   animation: floatGentle 5.5s ease-in-out infinite;
 }
@@ -303,6 +331,14 @@ body {
 
 .animate-prototype-enter {
   animation: prototypeFadeIn 320ms var(--ease-editorial) both;
+}
+
+.animate-footer-sweep {
+  animation: footerLineSweep 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-footer-aura {
+  animation: footerAuraDrift 12s ease-in-out infinite;
 }
 
 .micro-sheen::after {

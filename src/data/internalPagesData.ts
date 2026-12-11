@@ -1141,20 +1141,21 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         {
           title: '3. Legitimación',
           paragraphs: [
-            'La base jurídica que legitima el tratamiento es tu consentimiento expreso como interesado (artículo 6.1.a del RGPD), otorgado mediante la marcación de la casilla de aceptación de la Política de Privacidad y el envío voluntario de tu consulta o mensaje directo.',
+            'La base jurídica que legitima el tratamiento es la aplicación de medidas precontractuales a petición del interesado (artículo 6.1.b del RGPD) para gestionar tu consulta o presupuesto, así como tu consentimiento expreso (artículo 6.1.a del RGPD), otorgado mediante la marcación de la casilla de aceptación de esta Política de Privacidad y el envío voluntario de tus datos.',
           ],
         },
         {
           title: '4. Conservación de los datos',
           paragraphs: [
-            'Los datos se conservarán durante el tiempo estrictamente necesario para responder a tu consulta, gestionar la comunicación o mantener la relación profesional derivada, y posteriormente bloqueados durante los plazos legalmente exigibles para atender posibles responsabilidades ([p. ej., hasta 12 meses para consultas no contratadas]).',
+            'Los datos se conservarán durante el tiempo estrictamente necesario para responder a tu consulta, gestionar la comunicación o mantener la relación profesional derivada, y posteriormente bloqueados durante los plazos legalmente exigibles para atender posibles responsabilidades.',
           ],
         },
         {
-          title: '5. Destinatarios y encargados de tratamiento',
+          title: '5. Destinatarios, encargados del tratamiento y transferencias internacionales',
           paragraphs: [
             'No se ceden ni comunican datos personales a terceros, salvo obligación legal expresa.',
-            'Para el funcionamiento técnico del sitio web y la recepción de comunicaciones pueden intervenir proveedores tecnológicos que actúan como encargados del tratamiento bajo garantías adecuadas de seguridad y privacidad ([proveedor de alojamiento web / infraestructura, p. ej. Vercel, y servicio de correo electrónico utilizado por el titular]).',
+            'Para el funcionamiento técnico del sitio web y la recepción de comunicaciones intervienen proveedores tecnológicos que actúan como encargados del tratamiento bajo garantías adecuadas de seguridad y privacidad, incluido el servicio técnico Web3Forms —utilizado exclusivamente para retransmitir de forma segura los datos de los formularios hacia el correo electrónico del titular— y el proveedor de alojamiento web y correo electrónico.',
+            'En caso de que la infraestructura técnica de Web3Forms o de los proveedores tecnológicos implique el tratamiento o tránsito de datos fuera del Espacio Económico Europeo, dicho tratamiento se realiza al amparo de las garantías adecuadas previstas en el RGPD (como cláusulas contractuales tipo aprobadas por la Comisión Europea o marcos de adecuación vigentes).',
           ],
         },
         {
@@ -1165,9 +1166,9 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
           ],
         },
         {
-          title: '7. Uso de cookies',
+          title: '7. Uso de cookies y almacenamiento local',
           paragraphs: [
-            'Este sitio web no utiliza cookies publicitarias, de perfilado ni de rastreo de terceros. Las preferencias visuales locales de idioma y tema (modo claro/oscuro) funcionan de forma estrictamente local en tu sesión de navegador sin seguimiento personal.',
+            'Este sitio web no utiliza cookies publicitarias, analíticas, de perfilado ni de rastreo de terceros. Las preferencias visuales locales de idioma y tema (modo claro/oscuro) funcionan de forma estrictamente local en tu navegador (mediante almacenamiento técnico necesario para la sesión) sin realizar seguimiento personal.',
           ],
         },
       ],
@@ -1953,37 +1954,41 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         {
           title: '2. Purpose of Processing',
           paragraphs: [
-            'Personal data provided via contact forms, email, or direct messaging is used solely to reply to your inquiry, assess your project, and prepare a tailored quote.',
+            'Personal data provided via contact forms, email, or direct messaging (name, email, optional phone, and project or inquiry details) is processed solely to handle your request, answer your inquiry, and, where applicable, prepare and send you a tailored quote or professional proposal.',
+            'Your data is never used for bulk marketing communications or automated commercial profiling.',
           ],
         },
         {
           title: '3. Legal Basis',
           paragraphs: [
-            'Processing is based on your explicit consent (Article 6.1.a GDPR) provided by checking the Privacy Policy box and voluntarily submitting your inquiry.',
+            'Processing is based on taking pre-contractual steps at the request of the data subject (Article 6.1.b GDPR) to handle your inquiry or quote, as well as your explicit consent (Article 6.1.a GDPR) provided by checking the Privacy Policy acceptance box and voluntarily submitting your data.',
           ],
         },
         {
           title: '4. Data Retention',
           paragraphs: [
-            'Data is kept only as long as necessary to address your inquiry or professional relationship and comply with applicable legal obligations ([e.g., up to 12 months for inquiries that do not lead to engagement]).',
+            'Data is kept strictly for the time necessary to respond to your inquiry, manage communications, or maintain any resulting professional relationship, and thereafter blocked for the statutory periods required to address potential legal liabilities.',
           ],
         },
         {
-          title: '5. Recipients & Technical Processors',
+          title: '5. Recipients, Processors & International Transfers',
           paragraphs: [
-            'Personal data is never sold or shared with third parties unless required by law. Essential technical hosting and email providers may process communications strictly under GDPR safeguards ([hosting/email infrastructure provider, e.g., Vercel / Google Workspace]).',
+            'Personal data is never sold or disclosed to third parties unless required by law.',
+            'For the technical operation of the website and communication delivery, technology providers act as data processors under appropriate security and privacy safeguards, including the technical service Web3Forms—used solely to securely relay form submissions to the owner’s email address—and the web hosting and email provider.',
+            'Where the technical infrastructure of Web3Forms or technology providers involves processing or transit of data outside the European Economic Area, such processing takes place under appropriate GDPR safeguards (such as European Commission Standard Contractual Clauses or applicable adequacy frameworks).',
           ],
         },
         {
           title: '6. Your Rights',
           paragraphs: [
-            'You may exercise your rights of access, rectification, erasure, restriction, objection, and portability by writing to info@ericknavarrete.com or enavarretediaz@gmail.com, and you may lodge a complaint with the Spanish Data Protection Agency (www.aepd.es).',
+            'You may exercise your rights of access, rectification, erasure, restriction of processing, objection, and portability at any time by writing to info@ericknavarrete.com or enavarretediaz@gmail.com.',
+            'Likewise, if you believe that processing does not comply with applicable regulations, you have the right to lodge a complaint with the Spanish Data Protection Agency (AEPD, www.aepd.es).',
           ],
         },
         {
-          title: '7. Cookies',
+          title: '7. Cookies & Local Storage',
           paragraphs: [
-            'This website uses no advertising, profiling, or third-party tracking cookies. Language and theme preferences operate strictly locally in your browser.',
+            'This website uses no advertising, analytics, profiling, or third-party tracking cookies. Local visual preferences for language and theme (light/dark mode) operate strictly locally in your browser (using technical storage necessary for the session) without personal tracking.',
           ],
         },
       ],
@@ -2762,44 +2767,48 @@ export const INTERNAL_PAGES_DATA: Record<'es' | 'en' | 'ca', InternalPagesLangua
         {
           title: '1. Responsable del tractament',
           paragraphs: [
-            'Responsable: Enrique Navarrete Díaz (Erick Navarrete) · NIF: Z3620217E · Localitat: Oliva, València.',
-            'Correu de contacte: info@ericknavarrete.com (o enavarretediaz@gmail.com).',
+            'Responsable: Enrique Navarrete Díaz (Erick Navarrete) · NIF: Z3620217E · Localitat: Oliva, València (Espanya).',
+            'Correu de contacte per a privacitat i exercici de drets: info@ericknavarrete.com (també disponible a enavarretediaz@gmail.com).',
           ],
         },
         {
           title: '2. Finalitat del tractament',
           paragraphs: [
-            'Atendre la teua consulta, respondre a la sol·licitud i elaborar, si escau, un pressupost personalitzat.',
+            'Les dades personals facilitades a través dels formularis de contacte, correu electrònic o missatgeria directa (nom, correu electrònic, telèfon opcional i descripció del projecte o consulta) es tracten exclusivament per a atendre la teua sol·licitud, respondre a la teua consulta i, si escau, elaborar i enviar-te un pressupost o proposta professional personalitzada.',
+            'No s’utilitzen les teues dades per a enviaments publicitaris massius ni per a elaborar perfils comercials automatitzats.',
           ],
         },
         {
           title: '3. Legitimació',
           paragraphs: [
-            'El teu consentiment exprés en marcar la casella d’acceptació de la Política de Privacitat i enviar la consulta (art. 6.1.a RGPD).',
+            'La base jurídica que legitima el tractament és l’aplicació de mesures precontractuals a petició de la persona interessada (article 6.1.b del RGPD) per a gestionar la teua consulta o pressupost, així com el teu consentiment exprés (article 6.1.a del RGPD), atorgat en marcar la casella d’acceptació d’aquesta Política de Privacitat i enviar voluntàriament les teues dades.',
           ],
         },
         {
           title: '4. Conservació de les dades',
           paragraphs: [
-            'Durant el temps necessari per a gestionar la consulta o relació professional i complir obligacions legals ([p. ex., fins a 12 mesos per a consultes no contractades]).',
+            'Les dades es conservaran durant el temps estrictament necessari per a respondre a la teua consulta, gestionar la comunicació o mantindre la relació professional derivada, i posteriorment bloquejades durant els terminis legalment exigibles per a atendre possibles responsabilitats.',
           ],
         },
         {
-          title: '5. Destinataris',
+          title: '5. Destinataris, encarregats del tractament i transferències internacionals',
           paragraphs: [
-            'No se cedeixen dades a tercers llevat d’obligació legal, sense perjudici dels proveïdors tècnics d’allotjament o correu estrictament necessaris ([proveïdor d’allotjament / correu]).',
+            'No se cedeixen ni comuniquen dades personals a tercers, llevat d’obligació legal expressa.',
+            'Per al funcionament tècnic del lloc web i la recepció de comunicacions intervenen proveïdors tecnològics que actuen com a encarregats del tractament sota garanties adequades de seguretat i privacitat, inclòs el servei tècnic Web3Forms —utilitzat exclusivament per a retransmetre de manera segura les dades dels formularis cap al correu electrònic del titular— i el proveïdor d’allotjament web i correu electrònic.',
+            'En cas que la infraestructura tècnica de Web3Forms o dels proveïdors tecnològics implique el tractament o trànsit de dades fora de l’Espai Econòmic Europeu, aquest tractament es realitza a l’empara de les garanties adequades previstes en el RGPD (com clàusules contractuals tipus aprovades per la Comissió Europea o marcs d’adequació vigents).',
           ],
         },
         {
           title: '6. Drets de l’usuari',
           paragraphs: [
-            'Pots exercir els drets d’accés, rectificació, supressió, limitació, oposició i portabilitat escrivint a info@ericknavarrete.com, i reclamar davant l’AEPD (www.aepd.es).',
+            'Pots exercir en qualsevol moment els teus drets d’accés, rectificació, supressió, limitació del tractament, oposició i portabilitat de les teues dades escrivint un correu electrònic a info@ericknavarrete.com o enavarretediaz@gmail.com indicant la teua sol·licitud.',
+            'Així mateix, si consideres que el tractament no s’ajusta a la normativa vigent, tens dret a presentar una reclamació davant l’Agència Espanyola de Protecció de Dades (AEPD, www.aepd.es).',
           ],
         },
         {
-          title: '7. Ús de cookies',
+          title: '7. Ús de cookies i emmagatzematge local',
           paragraphs: [
-            'Aquest lloc web no utilitza cookies publicitàries ni de rastreig de tercers.',
+            'Aquest lloc web no utilitza cookies publicitàries, analítiques, de perfilatge ni de rastreig de tercers. Les preferències visuals locals d’idioma i tema (mode clar/fosc) funcionen de manera estrictament local al teu navegador (mitjançant emmagatzematge tècnic necessari per a la sessió) sense fer seguiment personal.',
           ],
         },
       ],

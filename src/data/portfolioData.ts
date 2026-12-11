@@ -190,7 +190,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioCopy> = {
     },
     hero: {
       eyebrow: 'DISEÑO WEB · UI/UX · MARCA',
-      headline: 'Soy Erick. Diseño webs a medida y experiencias UI/UX claras para tu negocio.',
+      headline: 'Soy Erick. Diseño webs a medida y experiencias de usuario claras para tu negocio.',
       subtitle:
         '+10 años uniendo diseño gráfico y UI/UX para crear webs rápidas que explican bien lo que haces. Hablas directamente conmigo.',
       primaryCta: 'Pide tu propuesta',
@@ -466,7 +466,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioCopy> = {
     },
     hero: {
       eyebrow: 'WEB DESIGN · UI/UX · BRAND',
-      headline: "I'm Erick. I design custom websites and clear UI/UX experiences.",
+      headline: "I'm Erick. I design custom websites and clear user experiences for your business.",
       subtitle:
         '10+ years combining graphic craft and UI/UX to build fast websites that communicate clearly. Direct collaboration with me.',
       primaryCta: 'Request a proposal',
@@ -740,7 +740,7 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioCopy> = {
     hero: {
       eyebrow: 'DISSENY WEB · UI/UX · MARCA',
       headline:
-        'Soc Erick. Dissenye webs a mida i experiències UI/UX clares per al teu negoci.',
+        'Soc Erick. Dissenye webs a mida i experiències d’usuari clares per al teu negoci.',
       subtitle:
         '+10 anys unint disseny gràfic i UI/UX per a crear webs ràpides que expliquen bé el que fas. Parles directament amb mi.',
       primaryCta: 'Demana la teua proposta',

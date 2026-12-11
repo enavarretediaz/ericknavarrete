@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import type { Lang, PortfolioCopy } from '../data/portfolioData';
-import { CaseShowcaseMockup } from './CaseShowcaseMockup';
+import type { PortfolioCopy } from '../data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface ProjectsSectionProps {
-  lang?: Lang;
   copy: PortfolioCopy['projects'];
   caseLabels: {
     docpath: string;
@@ -19,7 +17,6 @@ interface ProjectsSectionProps {
 }
 
 export function ProjectsSection({
-  lang = 'es',
   copy,
   caseLabels,
   reducedMotion,
@@ -186,49 +183,17 @@ export function ProjectsSection({
                 backgroundColor: '#18181A',
               }}
             >
-              {project.id === 'docpath' || project.id === 'zrsoc' ? (
-                <>
-                  {/* Dark Atmospheric Studio Stage (No Third-Party Logos) */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        project.id === 'docpath'
-                          ? 'radial-gradient(circle at 72% 28%, rgba(134, 82, 168, 0.34), transparent 52%), radial-gradient(circle at 24% 68%, rgba(38, 55, 138, 0.28), transparent 55%), #14141A'
-                          : 'radial-gradient(circle at 74% 26%, rgba(36, 92, 150, 0.36), transparent 52%), radial-gradient(circle at 22% 70%, rgba(244, 213, 141, 0.14), transparent 52%), #111622',
-                    }}
-                  />
-
-                  {/* Interactive Case Mockup Stage */}
-                  <div
-                    className={`absolute inset-x-0 top-16 sm:top-20 z-20 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10 flex justify-center lg:justify-end ${
-                      idx === activeIndex ? 'pointer-events-auto' : 'pointer-events-none'
-                    }`}
-                  >
-                    <div className="w-full max-w-[520px] xl:max-w-[590px] origin-top scale-[0.94] sm:scale-100">
-                      <CaseShowcaseMockup
-                        variant={project.id}
-                        lang={lang}
-                        theme="dark"
-                        reducedMotion={reducedMotion}
-                        mode="slide"
-                      />
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <img
-                  src={project.imageUrl}
-                  alt={project.imageAlt}
-                  className="absolute inset-0 h-full w-full object-cover object-center"
-                />
-              )}
+              <img
+                src={project.imageUrl}
+                alt={project.imageAlt}
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
 
               {/* Clean Dark Contrast Scrim */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-20"
+                className="absolute inset-0"
                 style={{
                   background:
                     'linear-gradient(180deg, rgba(16,17,22,0.06) 0%, rgba(16,17,22,0.16) 44%, rgba(16,17,22,0.90) 76%, rgba(14,15,20,0.97) 100%)',
@@ -236,7 +201,7 @@ export function ProjectsSection({
               />
 
               {/* Bottom-Only Narrative & Highlights Frame */}
-              <div className="pointer-events-none relative z-30 mx-auto flex h-full max-w-[1360px] flex-col justify-end px-4 pb-24 sm:px-6 sm:pb-16 lg:px-10">
+              <div className="relative z-10 mx-auto flex h-full max-w-[1360px] flex-col justify-end px-4 pb-24 sm:px-6 sm:pb-16 lg:px-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-12">
                   {/* Bottom-Left: Kicker + Hint + Huge Title + Description + Direct Case Link */}
                   <div className="lg:col-span-7">
@@ -263,7 +228,7 @@ export function ProjectsSection({
                             e.preventDefault();
                             onOpenCase(caseRoute);
                           }}
-                          className="pointer-events-auto inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+                          className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
                           style={{
                             backgroundColor: '#8652A8',
                             color: '#FFFFFF',
