@@ -103,7 +103,7 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 280ms var(--ease-editorial), color 280ms var(--ease-editorial);
 }
 
@@ -375,5 +375,41 @@ body {
 
   .tilt-card {
     transform: none !important;
+  }
+}
+
+/* 16:9 Horizontal Deck Print / PDF Export */
+@media print {
+  @page {
+    size: 16in 9in landscape;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #141218 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .film-grain-overlay {
+    display: none !important;
+  }
+
+  .deck-print-slide {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .deck-print-slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
   }
 }

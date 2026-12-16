@@ -5,6 +5,7 @@ export type AppRoute =
   | '/caso-zrsoc'
   | '/trayectoria'
   | '/contacto'
+  | '/deck'
   | '/aviso-legal'
   | '/politica-privacidad';
 

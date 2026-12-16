@@ -27,6 +27,7 @@ import { ContactPage } from './components/ContactPage';
 import { WebsLanding } from './pages/WebsLanding';
 import { LegalNoticePage } from './pages/LegalNoticePage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { DeckPage } from './pages/DeckPage';
 import { Footer } from './components/Footer';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -44,6 +45,7 @@ function parseRoute(pathname: string): AppRoute {
     clean === '/caso-zrsoc' ||
     clean === '/trayectoria' ||
     clean === '/contacto' ||
+    clean === '/deck' ||
     clean === '/aviso-legal' ||
     clean === '/politica-privacidad'
   ) {
@@ -56,6 +58,7 @@ export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const route = parseRoute(location.pathname);
+  const isDeckRoute = route === '/deck';
 
   const [lang, setLang] = useState<Lang>('es');
   const [theme, setTheme] = useState<Theme>('dark');
@@ -84,21 +87,27 @@ export default function App() {
   // Sync <title> and <meta name="description"> dynamically per route and language
   useEffect(() => {
     const seo =
-      route === '/webs'
-        ? internalCopy.websPage.seo
-        : route === '/caso-docpath'
-          ? internalCopy.docpath.seo
-          : route === '/caso-zrsoc'
-            ? internalCopy.zrsoc.seo
-            : route === '/trayectoria'
-              ? internalCopy.trajectoryPage.seo
-              : route === '/contacto'
-                ? internalCopy.contactPage.seo
-                : route === '/aviso-legal'
-                  ? internalCopy.legalNoticePage.seo
-                  : route === '/politica-privacidad'
-                    ? internalCopy.privacyPolicyPage.seo
-                    : HOME_SEO[lang];
+      route === '/deck'
+        ? {
+            title: 'Deck & Portfolio 2026 | Erick Navarrete — Diseñador de Marca, Web & UI/UX',
+            description:
+              'Presentación interactiva de Erick Navarrete: proceso, +10 años de experiencia, casos de estudio (DocPath, ZRSOC, Sergio Noguerón, Bluni) y contacto.',
+          }
+        : route === '/webs'
+          ? internalCopy.websPage.seo
+          : route === '/caso-docpath'
+            ? internalCopy.docpath.seo
+            : route === '/caso-zrsoc'
+              ? internalCopy.zrsoc.seo
+              : route === '/trayectoria'
+                ? internalCopy.trajectoryPage.seo
+                : route === '/contacto'
+                  ? internalCopy.contactPage.seo
+                  : route === '/aviso-legal'
+                    ? internalCopy.legalNoticePage.seo
+                    : route === '/politica-privacidad'
+                      ? internalCopy.privacyPolicyPage.seo
+                      : HOME_SEO[lang];
 
     document.title = seo.title;
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -279,20 +288,22 @@ export default function App() {
   return (
     <div className="relative min-h-screen">
       {/* Subtle Fixed Cinematic Film Grain Overlay */}
-      <div className="film-grain-overlay" aria-hidden="true" />
+      {!isDeckRoute && <div className="film-grain-overlay" aria-hidden="true" />}
 
       {/* Cabecera / Menú */}
-      <Header
-        lang={lang}
-        onToggleLang={setLang}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
-        navCopy={copy.nav}
-        routeNavCopy={internalCopy.nav}
-        currentRoute={route}
-        brandLogos={BRAND_LOGOS}
-        onNavigateRoute={handleNavigateRoute}
-      />
+      {!isDeckRoute && (
+        <Header
+          lang={lang}
+          onToggleLang={setLang}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+          navCopy={copy.nav}
+          routeNavCopy={internalCopy.nav}
+          currentRoute={route}
+          brandLogos={BRAND_LOGOS}
+          onNavigateRoute={handleNavigateRoute}
+        />
+      )}
 
       <main>
         <Routes>
@@ -365,6 +376,15 @@ export default function App() {
             }
           />
           <Route
+            path="/deck"
+            element={
+              <DeckPage
+                reducedMotion={reducedMotion}
+                onNavigateRoute={handleNavigateRoute}
+              />
+            }
+          />
+          <Route
             path="/aviso-legal"
             element={<LegalNoticePage data={internalCopy.legalNoticePage} />}
           />
@@ -377,18 +397,20 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <Footer
-        lang={lang}
-        brandLogos={BRAND_LOGOS}
-        theme={theme}
-        currentRoute={route}
-        reducedMotion={reducedMotion}
-        footerCopy={copy.footer}
-        routeNavCopy={internalCopy.nav}
-        legalLinks={internalCopy.footerLegal}
-        onNavigateRoute={handleNavigateRoute}
-        onScrollTop={() => scrollToElementId('top')}
-      />
+      {!isDeckRoute && (
+        <Footer
+          lang={lang}
+          brandLogos={BRAND_LOGOS}
+          theme={theme}
+          currentRoute={route}
+          reducedMotion={reducedMotion}
+          footerCopy={copy.footer}
+          routeNavCopy={internalCopy.nav}
+          legalLinks={internalCopy.footerLegal}
+          onNavigateRoute={handleNavigateRoute}
+          onScrollTop={() => scrollToElementId('top')}
+        />
+      )}
     </div>
   );
 }
