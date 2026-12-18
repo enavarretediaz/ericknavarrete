@@ -943,7 +943,10 @@ export function WebsLanding({
       <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 lg:min-h-[78svh] flex flex-col justify-center">
         <InternalHeroBackdrop theme={theme} reducedMotion={reducedMotion} />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1260px] px-4 sm:px-6 lg:px-10">
+        <div
+          data-scroll-focus="exit-only"
+          className="relative z-10 mx-auto w-full max-w-[1260px] px-4 sm:px-6 lg:px-10"
+        >
           {/* Barra superior de regreso unificada */}
           <div className="webs-hero-stagger mb-8 sm:mb-10 flex flex-wrap items-center justify-between gap-4">
             <button
@@ -1622,6 +1625,7 @@ export function WebsLanding({
 
         {/* SECCIÓN 02 · SEGUNDO MOCKUP WEB INTERACTIVO CON MODO GUÍAS UI / FIGMA */}
         <section
+          data-scroll-focus="exit-only"
           className="webs-process-section py-16 sm:py-24"
           style={{ borderTop: '1px solid var(--border-hairline)' }}
         >
@@ -2514,7 +2518,7 @@ export function WebsLanding({
           className="webs-bento-section py-16 sm:py-24"
           style={{ borderTop: '1px solid var(--border-hairline)' }}
         >
-          <div className="webs-bento-header mb-10 sm:mb-12">
+          <div data-scroll-focus="exit-only" className="webs-bento-header mb-10 sm:mb-12">
             <p
               className="font-mono-tech text-xs font-medium tracking-[0.14em] mb-2"
               style={{ color: 'var(--accent-secondary)' }}
@@ -3054,7 +3058,7 @@ export function WebsLanding({
               </h2>
             </div>
 
-            <div className="lg:col-span-8 space-y-3">
+            <div data-scroll-focus="exit-only" className="lg:col-span-8 space-y-3">
               {data.faq.items.map((item, idx) => {
                 const isOpen = openFaqIdx === idx;
                 const panelId = `webs-faq-panel-${idx}`;
@@ -3135,6 +3139,7 @@ export function WebsLanding({
         <section
           ref={formSectionRef}
           id="presupuesto-web"
+          data-scroll-focus="exit-only"
           className="webs-form-section py-16 sm:py-22 scroll-mt-20"
           style={{ borderTop: '1px solid var(--border-hairline)' }}
         >

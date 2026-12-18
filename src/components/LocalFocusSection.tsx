@@ -56,7 +56,10 @@ export function LocalFocusSection({
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
         {/* Stroke-Free Depth Elevated Surface */}
-        <div className="depth-card-lg relative overflow-hidden rounded-[26px] p-7 sm:p-11 lg:p-14">
+        <div
+          data-scroll-focus="full"
+          className="depth-card-lg relative overflow-hidden rounded-[26px] p-7 sm:p-11 lg:p-14"
+        >
           {/* Ambient Glow */}
           <div
             aria-hidden="true"

@@ -56,23 +56,13 @@ export function TrajectorySection({
       );
 
       steps.forEach((stepEl, idx) => {
-        gsap.fromTo(
-          stepEl,
-          { opacity: 0.22, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.65,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: stepEl,
-              start: 'top 74%',
-              end: 'bottom 45%',
-              onEnter: () => setActiveStep(idx),
-              onEnterBack: () => setActiveStep(idx),
-            },
-          }
-        );
+        ScrollTrigger.create({
+          trigger: stepEl,
+          start: 'top 66%',
+          end: 'bottom 42%',
+          onEnter: () => setActiveStep(idx),
+          onEnterBack: () => setActiveStep(idx),
+        });
       });
     }, section);
 
@@ -122,7 +112,7 @@ export function TrajectorySection({
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
         {/* Top Heading + Interactive Stage Pills (Stroke-free depth) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 mb-14 sm:mb-20">
+        <div data-scroll-focus="full" className="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 mb-14 sm:mb-20">
           <div className="lg:col-span-7">
             <h2
               className="section-heading text-3xl sm:text-5xl font-bold mb-4"
@@ -204,6 +194,7 @@ export function TrajectorySection({
                 return (
                   <div
                     key={block.index}
+                    data-scroll-focus="full"
                     ref={(el) => {
                       stepRefs.current[idx] = el;
                     }}

@@ -6,6 +6,7 @@ export type AppRoute =
   | '/trayectoria'
   | '/contacto'
   | '/deck'
+  | '/tuwebrapido'
   | '/aviso-legal'
   | '/politica-privacidad';
 

@@ -104,7 +104,7 @@ export function Footer({
     <footer
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setPointerGlow((prev) => ({ ...prev, active: false }))}
-      className="relative overflow-hidden pt-16 pb-10 sm:pt-20 sm:pb-12 text-white"
+      className="relative z-10 overflow-hidden pt-16 pb-10 sm:pt-20 sm:pb-12 text-white"
       style={{
         background: isDarkTheme
           ? 'linear-gradient(180deg, rgba(11, 11, 15, 0.72) 0%, rgba(10, 10, 14, 0.96) 28%, #09090D 100%)'

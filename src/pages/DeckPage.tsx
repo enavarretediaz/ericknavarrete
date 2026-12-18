@@ -45,6 +45,7 @@ import {
   ZrsocLiveHomeMockup,
 } from '../components/DeckMockups';
 import { InternalHeroBackdrop } from '../components/InternalHeroBackdrop';
+import { useScrollFocusThread } from '../utils/useScrollFocusThread';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -256,51 +257,19 @@ export function DeckPage({ reducedMotion, onNavigateRoute }: DeckPageProps) {
     return () => window.clearInterval(timer);
   }, [reducedMotion, processPaused]);
 
-  // Continuous Single-Thread Scrollytelling Sync + ScrollReveal Microanimations
+  useScrollFocusThread({
+    rootRef: pageRef,
+    threadFillRef,
+    reducedMotion,
+    onProgress: setScrollProgress,
+  });
+
+  // Sync active beat + sticky mockup showcase indices
   useEffect(() => {
     const root = pageRef.current;
     if (!root) return;
 
     const ctx = gsap.context(() => {
-      // Top progress + glowing story spine scrub
-      ScrollTrigger.create({
-        trigger: root,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: true,
-        onUpdate: (self) => {
-          const p = Math.max(0.03, Math.min(1, self.progress));
-          setScrollProgress(p);
-          if (threadFillRef.current) {
-            gsap.set(threadFillRef.current, { scaleY: p });
-          }
-        },
-      });
-
-      // Reveal microanimations along the thread
-      if (!reducedMotion) {
-        const reveals = gsap.utils.toArray<HTMLElement>('.story-reveal');
-        reveals.forEach((node) => {
-          gsap.fromTo(
-            node,
-            { opacity: 0, y: 24 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.68,
-              ease: 'power3.out',
-              clearProps: 'transform',
-              scrollTrigger: {
-                trigger: node,
-                start: 'top 86%',
-                once: true,
-              },
-            }
-          );
-        });
-      }
-
-      // Sync active beat + sticky mockup showcase indices
       DECK_SLIDES_META.forEach((_, idx) => {
         const beatEl = document.getElementById(`deck-beat-${formatNum(idx)}`);
         if (!beatEl) return;

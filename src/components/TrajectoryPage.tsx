@@ -244,7 +244,10 @@ export function TrajectoryPage({
           </div>
 
           {/* Hero 12-Col Asymmetric Split */}
-          <header className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <header
+            data-scroll-focus="exit-only"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+          >
             <div className="lg:col-span-6">
               <p
                 className="traj-hero-stagger font-mono-tech text-xs font-medium tracking-[0.14em] mb-5"
@@ -398,6 +401,7 @@ export function TrajectoryPage({
       <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-10">
         {/* 01 · Valor Inmediato — Open Typographic Strip (Zero Cards) */}
         <section
+          data-scroll-focus="exit-only"
           className="traj-value-strip py-14 sm:py-16"
           style={{ borderTop: '1px solid var(--border-hairline)' }}
         >
@@ -446,6 +450,7 @@ export function TrajectoryPage({
 
         {/* 02 · Experiencia Profesional Completa — Open Timeline Rows + Scrubbed Rail (Zero Cards) */}
         <section
+          data-scroll-focus="exit-only"
           className="py-14 sm:py-16"
           style={{ borderTop: '1px solid var(--border-hairline)' }}
         >
@@ -620,6 +625,7 @@ export function TrajectoryPage({
 
         {/* 03 · Stack Técnico, Metodologías y Formación — Interactive Filter Matrix (Zero Cards) */}
         <section
+          data-scroll-focus="exit-only"
           className="traj-stack-section py-14 sm:py-16"
           style={{ borderTop: '1px solid var(--border-hairline)' }}
         >
@@ -754,7 +760,7 @@ export function TrajectoryPage({
         </section>
 
         {/* CTA Final — Interactive Depth Card with Hover Glow & Micro-Animations */}
-        <section className="pt-8">
+        <section data-scroll-focus="exit-only" className="pt-8">
           <InteractiveDepthCard
             reducedMotion={reducedMotion}
             className="traj-cta-band p-8 sm:p-12 lg:p-14"

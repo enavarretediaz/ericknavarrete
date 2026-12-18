@@ -316,7 +316,10 @@ export function CaseStudyPage({
           </div>
 
           {/* Hero Block 12-Col Asymmetric Split */}
-          <header className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <header
+            data-scroll-focus="exit-only"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+          >
             <div className="lg:col-span-6">
               <p
                 className="case-hero-stagger font-mono-tech text-xs font-medium tracking-[0.14em] mb-5"
@@ -426,6 +429,7 @@ export function CaseStudyPage({
       <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-10">
         {/* 01 Contexto & 02 El Reto — Open Editorial Split (Zero Cards) */}
         <section
+          data-scroll-focus="exit-only"
           className="case-context-section grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 py-14 sm:py-16"
           style={{ borderTop: '1px solid var(--border-hairline)' }}
         >
@@ -487,7 +491,10 @@ export function CaseStudyPage({
           className="case-pillars-section py-14 sm:py-18"
           style={{ borderTop: '1px solid var(--border-hairline)' }}
         >
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+          <div
+            data-scroll-focus="exit-only"
+            className="flex flex-wrap items-end justify-between gap-4 mb-12"
+          >
             <div>
               <p
                 className="font-mono-tech text-xs font-medium tracking-[0.14em] mb-2"
@@ -533,7 +540,7 @@ export function CaseStudyPage({
             onMouseLeave={() => setPillarsPaused(false)}
           >
             {/* Left Open Interactive Rows (Zero Cards) */}
-            <div className="lg:col-span-6 space-y-2">
+            <div data-scroll-focus="exit-only" className="lg:col-span-6 space-y-2">
               {data.whatIDidItems.map((item, idx) => {
                 const active = activePillar === idx;
                 return (
@@ -1042,6 +1049,7 @@ export function CaseStudyPage({
 
         {/* 04 Impacto y Resultados — Open Architectural Metric Strip (Zero Cards) */}
         <section
+          data-scroll-focus="exit-only"
           className="case-impact-strip py-14 sm:py-16"
           style={{ borderTop: '1px solid var(--border-hairline)' }}
         >
@@ -1093,7 +1101,7 @@ export function CaseStudyPage({
         </section>
 
         {/* CTA Final — Interactive Depth Card with Hover Glow & Micro-Animations */}
-        <section className="pt-8">
+        <section data-scroll-focus="exit-only" className="pt-8">
           <InteractiveDepthCard
             reducedMotion={reducedMotion}
             className="case-cta-band p-8 sm:p-12 lg:p-14"

@@ -632,7 +632,10 @@ export function ContactPage({
       {/* Internal Hero Backdrop */}
       <InternalHeroBackdrop theme={theme} reducedMotion={reducedMotion} />
 
-      <div className="relative z-10 mx-auto w-full max-w-[920px] px-4 sm:px-6 lg:px-10">
+      <div
+        data-scroll-focus="exit-only"
+        className="relative z-10 mx-auto w-full max-w-[920px] px-4 sm:px-6 lg:px-10"
+      >
         {/* Top Utility Strip: Back Home + Mockup Mode Switcher (Browser / PC) */}
         <div className="contact-page-stagger mb-8 flex flex-wrap items-center justify-between gap-4">
           <button

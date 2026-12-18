@@ -104,7 +104,10 @@ export function ProjectsSection({
       style={{ borderTop: '1px solid var(--border-hairline)' }}
     >
       {/* Section Header styled cleanly above the slider */}
-      <div className="mx-auto max-w-[1360px] px-4 pt-20 pb-10 sm:px-6 sm:pt-24 sm:pb-12 lg:px-10">
+      <div
+        data-scroll-focus="full"
+        className="mx-auto max-w-[1360px] px-4 pt-20 pb-10 sm:px-6 sm:pt-24 sm:pb-12 lg:px-10"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-6">
           <div className="lg:col-span-7">
             <p

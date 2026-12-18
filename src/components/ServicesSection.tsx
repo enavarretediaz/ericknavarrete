@@ -1,10 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useState } from 'react';
 import type { PortfolioCopy, Theme } from '../data/portfolioData';
 import { AmbientShaderCanvas } from '../webgl/AmbientShaderCanvas';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface ServicesSectionProps {
   copy: PortfolioCopy['services'];
@@ -19,42 +15,10 @@ export function ServicesSection({
   reducedMotion,
   onRequestProposal,
 }: ServicesSectionProps) {
-  const gridRef = useRef<HTMLDivElement | null>(null);
-  const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const [macTab, setMacTab] = useState(0);
   const [uiFlowActive, setUiFlowActive] = useState(1);
   const [macPaused, setMacPaused] = useState(false);
   const [uiFlowPaused, setUiFlowPaused] = useState(false);
-
-  useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid || reducedMotion) return;
-
-    const cards = cardRefs.current.filter((el): el is HTMLElement => el !== null);
-    if (cards.length === 0) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        cards,
-        { opacity: 0, y: 28 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.72,
-          stagger: 0.14,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: grid,
-            start: 'top 84%',
-            once: true,
-          },
-        }
-      );
-    }, grid);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
 
   // Subtle auto-cycle for interactive browser preview when motion allowed and not hovered
   useEffect(() => {
@@ -83,7 +47,7 @@ export function ServicesSection({
       style={{ borderTop: '1px solid var(--border-hairline)' }}
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
-        <div className="mb-10 sm:mb-14">
+        <div data-scroll-focus="full" className="mb-10 sm:mb-14">
           <h2
             className="section-heading text-3xl sm:text-4xl font-bold"
             style={{ color: 'var(--text-primary)' }}
@@ -93,14 +57,10 @@ export function ServicesSection({
         </div>
 
         {/* Row 1: Full-width Featured Card 01 | Row 2: Card 02 + Card 03 side by side */}
-        <div ref={gridRef} className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7">
           {/* Card 01: Full Width — Diseño web profesional a medida + Interactive Browser Interface */}
-          <article
-            ref={(el) => {
-              cardRefs.current[0] = el;
-            }}
-            className="depth-card-lg group relative overflow-hidden lg:col-span-12 rounded-[24px] p-6 sm:p-10 lg:p-12 lg:min-h-[420px] flex items-center transition-transform duration-300 hover:-translate-y-1"
-          >
+          <div data-scroll-focus="full" className="lg:col-span-12">
+            <article className="depth-card-lg group relative overflow-hidden rounded-[24px] p-6 sm:p-10 lg:p-12 lg:min-h-[420px] flex items-center transition-transform duration-300 hover:-translate-y-1">
             {/* Subtle Ambient Radial Violet Lift */}
             <div
               aria-hidden="true"
@@ -303,14 +263,11 @@ export function ServicesSection({
               </div>
             </div>
           </article>
+          </div>
 
           {/* Card 02: Bottom Left — Identidad visual, marca y diseño gráfico */}
-          <article
-            ref={(el) => {
-              cardRefs.current[1] = el;
-            }}
-            className="depth-card-lg group lg:col-span-6 flex flex-col justify-between rounded-[24px] p-6 sm:p-8 transition-transform duration-300 hover:-translate-y-1"
-          >
+          <div data-scroll-focus="full" className="lg:col-span-6 flex">
+            <article className="depth-card-lg group w-full flex flex-col justify-between rounded-[24px] p-6 sm:p-8 transition-transform duration-300 hover:-translate-y-1">
             <div>
               <div
                 className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 font-mono-tech text-xs"
@@ -398,14 +355,11 @@ export function ServicesSection({
               ))}
             </div>
           </article>
+          </div>
 
           {/* Card 03: Bottom Right — Diseño orientado a la experiencia de usuario y a interfaces limpias */}
-          <article
-            ref={(el) => {
-              cardRefs.current[2] = el;
-            }}
-            className="depth-card-lg group relative overflow-hidden lg:col-span-6 flex flex-col justify-between rounded-[24px] p-6 sm:p-8 transition-transform duration-300 hover:-translate-y-1"
-          >
+          <div data-scroll-focus="full" className="lg:col-span-6 flex">
+            <article className="depth-card-lg group relative overflow-hidden w-full flex flex-col justify-between rounded-[24px] p-6 sm:p-8 transition-transform duration-300 hover:-translate-y-1">
             <AmbientShaderCanvas theme={theme} reducedMotion={reducedMotion} />
 
             <div className="relative z-10 flex flex-col justify-between h-full">
@@ -491,6 +445,7 @@ export function ServicesSection({
               </div>
             </div>
           </article>
+          </div>
         </div>
       </div>
     </section>

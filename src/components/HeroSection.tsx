@@ -130,7 +130,7 @@ export function HeroSection({
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
           {/* Left Column: Direct Freelance Hierarchy & CTAs */}
-          <div className="lg:col-span-6 flex flex-col items-start">
+          <div data-scroll-focus="exit-only" className="lg:col-span-6 flex flex-col items-start">
             <p
               className="font-mono-tech text-xs font-medium tracking-[0.16em] mb-5 flex items-center gap-2.5"
               style={{ color: 'var(--accent-secondary)' }}
@@ -184,6 +184,7 @@ export function HeroSection({
 
           {/* Right Column: Interactive 3D Computer Mockup with Typewriter + Interactive Workspace */}
           <div
+            data-scroll-focus="exit-only"
             className="lg:col-span-6 flex flex-col gap-5"
             onMouseEnter={() => setStagePaused(true)}
             onMouseLeave={() => setStagePaused(false)}

@@ -28,7 +28,9 @@ import { WebsLanding } from './pages/WebsLanding';
 import { LegalNoticePage } from './pages/LegalNoticePage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { DeckPage } from './pages/DeckPage';
+import { TuWebRapidoPage } from './pages/TuWebRapidoPage';
 import { Footer } from './components/Footer';
+import { useSiteScrollFocus } from './utils/useScrollFocusThread';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -38,7 +40,16 @@ export const BRAND_LOGOS: BrandLogosConfig = {
 };
 
 function parseRoute(pathname: string): AppRoute {
-  const clean = pathname.replace(/\/+$/, '') || '/';
+  let decoded = pathname;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    decoded = pathname;
+  }
+  const clean = decoded.replace(/\/+$/, '').toLowerCase() || '/';
+  if (clean === '/tuwebrapido') {
+    return '/tuwebrapido';
+  }
   if (
     clean === '/webs' ||
     clean === '/caso-docpath' ||
@@ -59,6 +70,7 @@ export default function App() {
   const navigate = useNavigate();
   const route = parseRoute(location.pathname);
   const isDeckRoute = route === '/deck';
+  const isPromoRoute = route === '/tuwebrapido';
 
   const [lang, setLang] = useState<Lang>('es');
   const [theme, setTheme] = useState<Theme>('dark');
@@ -93,21 +105,27 @@ export default function App() {
             description:
               'Presentación interactiva de Erick Navarrete: proceso, +10 años de experiencia, casos de estudio (DocPath, ZRSOC, Sergio Noguerón, Bluni) y contacto.',
           }
-        : route === '/webs'
-          ? internalCopy.websPage.seo
-          : route === '/caso-docpath'
-            ? internalCopy.docpath.seo
-            : route === '/caso-zrsoc'
-              ? internalCopy.zrsoc.seo
-              : route === '/trayectoria'
-                ? internalCopy.trajectoryPage.seo
-                : route === '/contacto'
-                  ? internalCopy.contactPage.seo
-                  : route === '/aviso-legal'
-                    ? internalCopy.legalNoticePage.seo
-                    : route === '/politica-privacidad'
-                      ? internalCopy.privacyPolicyPage.seo
-                      : HOME_SEO[lang];
+        : route === '/tuwebrapido'
+          ? {
+              title: 'Tu Web Rápido · Convocatoria Local Oliva y Piles | Erick Navarrete',
+              description:
+                'Diseño la web de tu negocio local en Oliva o Piles a costo casi cero. 5 plazas limitadas con diseño a medida incluido.',
+            }
+          : route === '/webs'
+            ? internalCopy.websPage.seo
+            : route === '/caso-docpath'
+              ? internalCopy.docpath.seo
+              : route === '/caso-zrsoc'
+                ? internalCopy.zrsoc.seo
+                : route === '/trayectoria'
+                  ? internalCopy.trajectoryPage.seo
+                  : route === '/contacto'
+                    ? internalCopy.contactPage.seo
+                    : route === '/aviso-legal'
+                      ? internalCopy.legalNoticePage.seo
+                      : route === '/politica-privacidad'
+                        ? internalCopy.privacyPolicyPage.seo
+                        : HOME_SEO[lang];
 
     document.title = seo.title;
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -153,6 +171,8 @@ export default function App() {
       lenisRef.current = null;
     };
   }, [reducedMotion]);
+
+  useSiteScrollFocus(`${route}:${lang}`, reducedMotion, isDeckRoute || isPromoRoute);
 
   const scrollToElementId = useCallback(
     (id: string) => {
@@ -288,10 +308,10 @@ export default function App() {
   return (
     <div className="relative min-h-screen">
       {/* Subtle Fixed Cinematic Film Grain Overlay */}
-      {!isDeckRoute && <div className="film-grain-overlay" aria-hidden="true" />}
+      {!isDeckRoute && !isPromoRoute && <div className="film-grain-overlay" aria-hidden="true" />}
 
       {/* Cabecera / Menú */}
-      {!isDeckRoute && (
+      {!isDeckRoute && !isPromoRoute && (
         <Header
           lang={lang}
           onToggleLang={setLang}
@@ -384,6 +404,18 @@ export default function App() {
               />
             }
           />
+          <Route
+            path="/tuwebrapido"
+            element={
+              <TuWebRapidoPage
+                brandLogos={BRAND_LOGOS}
+                reducedMotion={reducedMotion}
+                onNavigateRoute={handleNavigateRoute}
+              />
+            }
+          />
+          <Route path="/disenotuweb" element={<Navigate to="/tuwebrapido" replace />} />
+          <Route path="/diseñotuweb" element={<Navigate to="/tuwebrapido" replace />} />
           <Route
             path="/aviso-legal"
             element={<LegalNoticePage data={internalCopy.legalNoticePage} />}

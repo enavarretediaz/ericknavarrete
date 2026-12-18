@@ -25,7 +25,11 @@ export function LegalNoticePage({ data }: LegalNoticePageProps) {
           </span>
         </div>
 
-        <header className="mb-12 pb-10" style={{ borderBottom: '1px solid var(--border-hairline)' }}>
+        <header
+          data-scroll-focus="full"
+          className="mb-12 pb-10"
+          style={{ borderBottom: '1px solid var(--border-hairline)' }}
+        >
           <p
             className="font-mono-tech text-xs font-medium tracking-[0.14em] mb-3"
             style={{ color: 'var(--accent-secondary)' }}
@@ -50,6 +54,7 @@ export function LegalNoticePage({ data }: LegalNoticePageProps) {
           {data.sections.map((section) => (
             <section
               key={section.title}
+              data-scroll-focus="full"
               className="pb-8"
               style={{ borderBottom: '1px solid var(--border-hairline)' }}
             >
@@ -74,7 +79,7 @@ export function LegalNoticePage({ data }: LegalNoticePageProps) {
           ))}
         </div>
 
-        <div className="mt-12">
+        <div data-scroll-focus="full" className="mt-12">
           <Link
             to="/"
             className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5"

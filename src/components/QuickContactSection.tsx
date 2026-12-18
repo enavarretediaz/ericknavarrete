@@ -133,7 +133,7 @@ export function QuickContactSection({ lang, copy }: QuickContactSectionProps) {
       <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left Column (Stroke-Free Depth Summary Box + Direct Links) */}
-          <div className="lg:col-span-5 flex flex-col">
+          <div data-scroll-focus="full" className="lg:col-span-5 flex flex-col">
             <p
               className="font-mono-tech text-xs font-medium tracking-wide mb-4"
               style={{ color: 'var(--accent-secondary)' }}
@@ -238,7 +238,7 @@ export function QuickContactSection({ lang, copy }: QuickContactSectionProps) {
           </div>
 
           {/* Right Column: 4-Step Wizard Card (Zero Outer Strokes, Pure Depth Elevation) */}
-          <div className="lg:col-span-7 relative">
+          <div data-scroll-focus="full" className="lg:col-span-7 relative">
             {/* Subtle Ambient Violet Halo Behind Wizard */}
             <div
               aria-hidden="true"
