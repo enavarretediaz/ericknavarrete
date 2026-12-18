@@ -107,9 +107,9 @@ export default function App() {
           }
         : route === '/tuwebrapido'
           ? {
-              title: 'Tu Web Rápido · Convocatoria Local Oliva y Piles | Erick Navarrete',
+              title: 'Tu Web Rápido · Convocatoria Local La Safor | Erick Navarrete',
               description:
-                'Diseño la web de tu negocio local en Oliva o Piles a costo casi cero. 5 plazas limitadas con diseño a medida incluido.',
+                'Diseño la web de tu negocio local en Oliva, Piles, Gandía, Bellreguard, Miramar, Daimús o Pego a costo casi cero. 5 plazas disponibles.',
             }
           : route === '/webs'
             ? internalCopy.websPage.seo
